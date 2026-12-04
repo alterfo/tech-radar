@@ -1,0 +1,8867 @@
+{
+ "generated": "2026-12-03T23:46:21Z",
+ "from": "2023-01-01",
+ "to": "2026-01-01",
+ "ecos": [
+  "c",
+  "go",
+  "java",
+  "js",
+  "python",
+  "rust"
+ ],
+ "repos": {
+  "AI": 19,
+  "Backend": 22,
+  "Build tools": 17,
+  "Data and ML": 28,
+  "Databases": 16,
+  "Dev tools": 19,
+  "Systems": 30,
+  "Testing": 16,
+  "UI kits": 20,
+  "Web frameworks": 20
+ },
+ "metrics": {
+  "AI": [
+   {
+    "id": "alembic",
+    "label": "Alembic",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "python",
+    "start": 0,
+    "end": 6.25,
+    "growth": 6.25,
+    "repos": 1,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "black",
+    "label": "Black",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 0,
+    "end": 18.75,
+    "growth": 18.75,
+    "repos": 3,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "cmake",
+    "label": "CMake",
+    "category": "build",
+    "slot": "build",
+    "eco": "c",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "click",
+    "label": "Click",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "python",
+    "start": 12.5,
+    "end": 12.5,
+    "growth": 0,
+    "repos": 2,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "cobra",
+    "label": "Cobra",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "cypress",
+    "label": "Cypress",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 40,
+    "growth": 40,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "fastapi",
+    "label": "FastAPI",
+    "category": "server",
+    "slot": "server",
+    "eco": "python",
+    "start": 0,
+    "end": 18.75,
+    "growth": 18.75,
+    "repos": 3,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 15.384615384615385,
+    "impGrowth": 15.384615384615385,
+    "impRepos": 2,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "gin",
+    "label": "Gin",
+    "category": "server",
+    "slot": "server",
+    "eco": "go",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "jinja",
+    "label": "Jinja",
+    "category": "templ",
+    "slot": "templ",
+    "eco": "python",
+    "start": 12.5,
+    "end": 18.75,
+    "growth": 6.25,
+    "repos": 3,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 15.384615384615385,
+    "impGrowth": 15.384615384615385,
+    "impRepos": 2,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "langchain-py",
+    "label": "LangChain",
+    "category": "ai",
+    "slot": "ai",
+    "eco": "python",
+    "start": 0,
+    "end": 12.5,
+    "growth": 12.5,
+    "repos": 2,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 0,
+    "impGrowth": -25,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "langchain-js",
+    "label": "LangChain JS",
+    "category": "ai",
+    "slot": "ai",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "numpy",
+    "label": "NumPy",
+    "category": "data",
+    "slot": "data",
+    "eco": "python",
+    "start": 0,
+    "end": 18.75,
+    "growth": 18.75,
+    "repos": 3,
+    "denom": 16,
+    "impStart": 50,
+    "impEnd": 23.076923076923077,
+    "impGrowth": -26.923076923076923,
+    "impRepos": 3,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "openai-py",
+    "label": "OpenAI SDK",
+    "category": "ai",
+    "slot": "ai",
+    "eco": "python",
+    "start": 0,
+    "end": 12.5,
+    "growth": 12.5,
+    "repos": 2,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 30.76923076923077,
+    "impGrowth": 5.76923076923077,
+    "impRepos": 4,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "playwright",
+    "label": "Playwright",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 60,
+    "growth": 60,
+    "repos": 3,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "pydantic",
+    "label": "Pydantic",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "python",
+    "start": 12.5,
+    "end": 43.75,
+    "growth": 31.25,
+    "repos": 7,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 53.84615384615385,
+    "impGrowth": 28.846153846153847,
+    "impRepos": 7,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "ruff",
+    "label": "Ruff",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 4,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "sqlalchemy",
+    "label": "SQLAlchemy",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "python",
+    "start": 0,
+    "end": 12.5,
+    "growth": 12.5,
+    "repos": 2,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 15.384615384615385,
+    "impGrowth": 15.384615384615385,
+    "impRepos": 2,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "scipy",
+    "label": "SciPy",
+    "category": "data",
+    "slot": "data",
+    "eco": "python",
+    "start": 0,
+    "end": 12.5,
+    "growth": 12.5,
+    "repos": 2,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 0,
+    "impGrowth": -25,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "starlette",
+    "label": "Starlette",
+    "category": "server",
+    "slot": "server",
+    "eco": "python",
+    "start": 0,
+    "end": 12.5,
+    "growth": 12.5,
+    "repos": 2,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 15.384615384615385,
+    "impGrowth": -9.615384615384615,
+    "impRepos": 2,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "svelte",
+    "label": "Svelte",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "sveltekit",
+    "label": "SvelteKit",
+    "category": "meta",
+    "slot": "meta",
+    "eco": "js",
+    "start": 0,
+    "end": 40,
+    "growth": 40,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "tailwind",
+    "label": "Tailwind",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 0,
+    "end": 40,
+    "growth": 40,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "transformers",
+    "label": "Transformers",
+    "category": "ml",
+    "slot": "ml",
+    "eco": "python",
+    "start": 0,
+    "end": 6.25,
+    "growth": 6.25,
+    "repos": 1,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 23.076923076923077,
+    "impGrowth": -1.9230769230769234,
+    "impRepos": 3,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "typeorm",
+    "label": "TypeORM",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 0,
+    "end": 80,
+    "growth": 80,
+    "repos": 4,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "typer",
+    "label": "Typer",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "python",
+    "start": 0,
+    "end": 12.5,
+    "growth": 12.5,
+    "repos": 2,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 15.384615384615385,
+    "impGrowth": 15.384615384615385,
+    "impRepos": 2,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "vite",
+    "label": "Vite",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "vitest",
+    "label": "Vitest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 0,
+    "end": 40,
+    "growth": 40,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "boto3",
+    "label": "boto3",
+    "category": "cloud",
+    "slot": "cloud",
+    "eco": "python",
+    "start": 0,
+    "end": 12.5,
+    "growth": 12.5,
+    "repos": 2,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 15.384615384615385,
+    "impGrowth": 15.384615384615385,
+    "impRepos": 2,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "esbuild",
+    "label": "esbuild",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "flake8",
+    "label": "flake8",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 0,
+    "end": 6.25,
+    "growth": 6.25,
+    "repos": 1,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "httpx",
+    "label": "httpx/aiohttp",
+    "category": "http",
+    "slot": "http",
+    "eco": "python",
+    "start": 0,
+    "end": 37.5,
+    "growth": 37.5,
+    "repos": 6,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 46.15384615384615,
+    "impGrowth": 21.153846153846153,
+    "impRepos": 6,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "jsoniter",
+    "label": "json-iterator",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "mypy",
+    "label": "mypy",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 0,
+    "end": 37.5,
+    "growth": 37.5,
+    "repos": 6,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "pandas",
+    "label": "pandas",
+    "category": "data",
+    "slot": "data",
+    "eco": "python",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 4,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 7.6923076923076925,
+    "impGrowth": -17.307692307692307,
+    "impRepos": 1,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "pnpm",
+    "label": "pnpm",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "psycopg",
+    "label": "psycopg",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "python",
+    "start": 0,
+    "end": 6.25,
+    "growth": 6.25,
+    "repos": 1,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "pytest",
+    "label": "pytest",
+    "category": "test",
+    "slot": "test",
+    "eco": "python",
+    "start": 0,
+    "end": 37.5,
+    "growth": 37.5,
+    "repos": 6,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 46.15384615384615,
+    "impGrowth": 46.15384615384615,
+    "impRepos": 6,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "redis-py",
+    "label": "redis",
+    "category": "cache",
+    "slot": "cache",
+    "eco": "python",
+    "start": 0,
+    "end": 6.25,
+    "growth": 6.25,
+    "repos": 1,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "requests",
+    "label": "requests",
+    "category": "http",
+    "slot": "http",
+    "eco": "python",
+    "start": 0,
+    "end": 18.75,
+    "growth": 18.75,
+    "repos": 3,
+    "denom": 16,
+    "impStart": 25,
+    "impEnd": 0,
+    "impGrowth": -25,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "sonic",
+    "label": "sonic",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "testify",
+    "label": "testify",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "testimonials",
+    "label": "testify/mock",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "undici",
+    "label": "undici",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "uvicorn",
+    "label": "uvicorn",
+    "category": "async",
+    "slot": "async",
+    "eco": "python",
+    "start": 0,
+    "end": 18.75,
+    "growth": 18.75,
+    "repos": 3,
+    "denom": 16,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "AI"
+    ]
+   },
+   {
+    "id": "validator",
+    "label": "validator",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "go",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "AI"
+    ]
+   }
+  ],
+  "Backend": [
+   {
+    "id": "cargo",
+    "label": "Cargo",
+    "category": "build",
+    "slot": "build",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "cobra",
+    "label": "Cobra",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 0,
+    "end": 9.090909090909092,
+    "growth": 9.090909090909092,
+    "repos": 1,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "django",
+    "label": "Django",
+    "category": "server",
+    "slot": "server",
+    "eco": "python",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 100,
+    "end": 66.66666666666666,
+    "growth": -33.33333333333334,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "gradle",
+    "label": "Gradle",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 2,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "gson",
+    "label": "Gson",
+    "category": "json",
+    "slot": "json",
+    "eco": "java",
+    "start": 16.666666666666664,
+    "end": 16.666666666666664,
+    "growth": 0,
+    "repos": 1,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "junit",
+    "label": "JUnit",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 66.66666666666666,
+    "end": 50,
+    "growth": -16.666666666666657,
+    "repos": 3,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "jinja",
+    "label": "Jinja",
+    "category": "templ",
+    "slot": "templ",
+    "eco": "python",
+    "start": 66.66666666666666,
+    "end": 33.33333333333333,
+    "growth": -33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "log4j",
+    "label": "Log4j",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 2,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "logback",
+    "label": "Logback",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 16.666666666666664,
+    "end": 16.666666666666664,
+    "growth": 0,
+    "repos": 1,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "maven",
+    "label": "Maven",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 66.66666666666666,
+    "end": 66.66666666666666,
+    "growth": 0,
+    "repos": 4,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "mocha",
+    "label": "Mocha",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 50,
+    "end": 33.33333333333333,
+    "growth": -16.66666666666667,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "mockito",
+    "label": "Mockito",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 66.66666666666666,
+    "end": 50,
+    "growth": -16.666666666666657,
+    "repos": 3,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "otelgo",
+    "label": "OpenTelemetry",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "go",
+    "start": 18.181818181818183,
+    "end": 36.36363636363637,
+    "growth": 18.181818181818183,
+    "repos": 4,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 50,
+    "end": 33.33333333333333,
+    "growth": -16.66666666666667,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "promgo",
+    "label": "Prometheus",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "go",
+    "start": 18.181818181818183,
+    "end": 18.181818181818183,
+    "growth": 0,
+    "repos": 2,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "pydantic",
+    "label": "Pydantic",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "python",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 100,
+    "impEnd": 0,
+    "impGrowth": -100,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "quarkus",
+    "label": "Quarkus",
+    "category": "server",
+    "slot": "server",
+    "eco": "java",
+    "start": 16.666666666666664,
+    "end": 16.666666666666664,
+    "growth": 0,
+    "repos": 1,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "slf4j",
+    "label": "SLF4J",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 16.666666666666664,
+    "end": 16.666666666666664,
+    "growth": 0,
+    "repos": 1,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "sass",
+    "label": "Sass",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 50,
+    "end": 33.33333333333333,
+    "growth": -16.66666666666667,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "spring",
+    "label": "Spring Boot",
+    "category": "server",
+    "slot": "server",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 50,
+    "growth": 16.66666666666667,
+    "repos": 3,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "starlette",
+    "label": "Starlette",
+    "category": "server",
+    "slot": "server",
+    "eco": "python",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 50,
+    "end": 33.33333333333333,
+    "growth": -16.66666666666667,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "webpack",
+    "label": "Webpack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 50,
+    "end": 33.33333333333333,
+    "growth": -16.66666666666667,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "yarn",
+    "label": "Yarn",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "actix",
+    "label": "actix-web",
+    "category": "server",
+    "slot": "server",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "grpcgo",
+    "label": "gRPC",
+    "category": "rpc",
+    "slot": "rpc",
+    "eco": "go",
+    "start": 45.45454545454545,
+    "end": 36.36363636363637,
+    "growth": -9.090909090909086,
+    "repos": 4,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "muxgo",
+    "label": "gorilla/mux",
+    "category": "server",
+    "slot": "server",
+    "eco": "go",
+    "start": 9.090909090909092,
+    "end": 9.090909090909092,
+    "growth": 0,
+    "repos": 1,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "jsoniter",
+    "label": "json-iterator",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 36.36363636363637,
+    "end": 27.27272727272727,
+    "growth": -9.090909090909097,
+    "repos": 3,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "logrus",
+    "label": "logrus",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 18.181818181818183,
+    "end": 18.181818181818183,
+    "growth": 0,
+    "repos": 2,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "pgx",
+    "label": "pgx",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "go",
+    "start": 9.090909090909092,
+    "end": 9.090909090909092,
+    "growth": 0,
+    "repos": 1,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "requests",
+    "label": "requests",
+    "category": "http",
+    "slot": "http",
+    "eco": "python",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "testify",
+    "label": "testify",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 36.36363636363637,
+    "end": 45.45454545454545,
+    "growth": 9.090909090909086,
+    "repos": 5,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "testimonials",
+    "label": "testify/mock",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 36.36363636363637,
+    "end": 36.36363636363637,
+    "growth": 0,
+    "repos": 4,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "urfave",
+    "label": "urfave/cli",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 27.27272727272727,
+    "end": 27.27272727272727,
+    "growth": 0,
+    "repos": 3,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "uvicorn",
+    "label": "uvicorn",
+    "category": "async",
+    "slot": "async",
+    "eco": "python",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Backend"
+    ]
+   },
+   {
+    "id": "zap",
+    "label": "zap",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 18.181818181818183,
+    "end": 9.090909090909092,
+    "growth": -9.090909090909092,
+    "repos": 1,
+    "denom": 11,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 11,
+    "collections": [
+     "Backend"
+    ]
+   }
+  ],
+  "Build tools": [
+   {
+    "id": "biome",
+    "label": "Biome",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 10,
+    "growth": 10,
+    "repos": 1,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "cmake",
+    "label": "CMake",
+    "category": "build",
+    "slot": "build",
+    "eco": "c",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "cargo",
+    "label": "Cargo",
+    "category": "build",
+    "slot": "build",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 5,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 5,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "gradle",
+    "label": "Gradle",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "gson",
+    "label": "Gson",
+    "category": "json",
+    "slot": "json",
+    "eco": "java",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "junit",
+    "label": "JUnit",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "jest",
+    "label": "Jest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 50,
+    "end": 40,
+    "growth": -10,
+    "repos": 4,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "mocha",
+    "label": "Mocha",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 30,
+    "end": 30,
+    "growth": 0,
+    "repos": 3,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "preact",
+    "label": "Preact",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 10,
+    "end": 10,
+    "growth": 0,
+    "repos": 1,
+    "denom": 10,
+    "impStart": 14.285714285714285,
+    "impEnd": 25,
+    "impGrowth": 10.714285714285715,
+    "impRepos": 1,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 50,
+    "end": 70,
+    "growth": 20,
+    "repos": 7,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "puppeteer",
+    "label": "Puppeteer",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 10,
+    "end": 10,
+    "growth": 0,
+    "repos": 1,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "react",
+    "label": "React",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 20,
+    "end": 30,
+    "growth": 10,
+    "repos": 3,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "rollup",
+    "label": "Rollup",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 30,
+    "end": 30,
+    "growth": 0,
+    "repos": 3,
+    "denom": 10,
+    "impStart": 14.285714285714285,
+    "impEnd": 25,
+    "impGrowth": 10.714285714285715,
+    "impRepos": 1,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "sass",
+    "label": "Sass",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 20,
+    "end": 20,
+    "growth": 0,
+    "repos": 2,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "serde",
+    "label": "Serde",
+    "category": "json",
+    "slot": "json",
+    "eco": "rust",
+    "start": 60,
+    "end": 100,
+    "growth": 40,
+    "repos": 5,
+    "denom": 5,
+    "impStart": 100,
+    "impEnd": 66.66666666666666,
+    "impGrowth": -33.33333333333334,
+    "impRepos": 2,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "tailwind",
+    "label": "Tailwind",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 0,
+    "end": 10,
+    "growth": 10,
+    "repos": 1,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 50,
+    "end": 60,
+    "growth": 10,
+    "repos": 6,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "vite",
+    "label": "Vite",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 10,
+    "growth": 10,
+    "repos": 1,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "vue",
+    "label": "Vue",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 0,
+    "end": 10,
+    "growth": 10,
+    "repos": 1,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "webpack",
+    "label": "Webpack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 10,
+    "growth": 10,
+    "repos": 1,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "yarn",
+    "label": "Yarn",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 20,
+    "end": 40,
+    "growth": 20,
+    "repos": 4,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "anyhow",
+    "label": "anyhow/thiserror",
+    "category": "errors",
+    "slot": "errors",
+    "eco": "rust",
+    "start": 60,
+    "end": 80,
+    "growth": 20,
+    "repos": 4,
+    "denom": 5,
+    "impStart": 100,
+    "impEnd": 66.66666666666666,
+    "impGrowth": -33.33333333333334,
+    "impRepos": 2,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "axios",
+    "label": "axios",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 10,
+    "end": 20,
+    "growth": 10,
+    "repos": 2,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "axum",
+    "label": "axum",
+    "category": "server",
+    "slot": "server",
+    "eco": "rust",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 33.33333333333333,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "chrono",
+    "label": "chrono",
+    "category": "time",
+    "slot": "time",
+    "eco": "rust",
+    "start": 20,
+    "end": 40,
+    "growth": 20,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 100,
+    "impEnd": 33.33333333333333,
+    "impGrowth": -66.66666666666667,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "clap",
+    "label": "clap",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "rust",
+    "start": 20,
+    "end": 60,
+    "growth": 40,
+    "repos": 3,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 66.66666666666666,
+    "impGrowth": 66.66666666666666,
+    "impRepos": 2,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "dotenv",
+    "label": "dotenv",
+    "category": "config",
+    "slot": "config",
+    "eco": "js",
+    "start": 10,
+    "end": 10,
+    "growth": 0,
+    "repos": 1,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "esbuild",
+    "label": "esbuild",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 30,
+    "end": 20,
+    "growth": -10,
+    "repos": 2,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "pnpm",
+    "label": "pnpm",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 10,
+    "end": 20,
+    "growth": 10,
+    "repos": 2,
+    "denom": 10,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "rayon",
+    "label": "rayon",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "reqwest",
+    "label": "reqwest",
+    "category": "http",
+    "slot": "http",
+    "eco": "rust",
+    "start": 20,
+    "end": 20,
+    "growth": 0,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 33.33333333333333,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "tokio",
+    "label": "tokio",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 20,
+    "end": 40,
+    "growth": 20,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 33.33333333333333,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   },
+   {
+    "id": "tracing",
+    "label": "tracing",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 40,
+    "end": 80,
+    "growth": 40,
+    "repos": 4,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 66.66666666666666,
+    "impGrowth": 66.66666666666666,
+    "impRepos": 2,
+    "impDenom": 3,
+    "collections": [
+     "Build tools"
+    ]
+   }
+  ],
+  "Data and ML": [
+   {
+    "id": "black",
+    "label": "Black",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 9.090909090909092,
+    "end": 11.538461538461538,
+    "growth": 2.4475524475524466,
+    "repos": 3,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "cmake",
+    "label": "CMake",
+    "category": "build",
+    "slot": "build",
+    "eco": "c",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "cargo",
+    "label": "Cargo",
+    "category": "build",
+    "slot": "build",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "celery",
+    "label": "Celery",
+    "category": "async",
+    "slot": "async",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 3.8461538461538463,
+    "growth": -0.6993006993006996,
+    "repos": 1,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "click",
+    "label": "Click",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "python",
+    "start": 9.090909090909092,
+    "end": 15.384615384615385,
+    "growth": 6.293706293706293,
+    "repos": 4,
+    "denom": 26,
+    "impStart": 20,
+    "impEnd": 27.77777777777778,
+    "impGrowth": 7.777777777777779,
+    "impRepos": 5,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "django",
+    "label": "Django",
+    "category": "server",
+    "slot": "server",
+    "eco": "python",
+    "start": 0,
+    "end": 7.6923076923076925,
+    "growth": 7.6923076923076925,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 11.11111111111111,
+    "impGrowth": 11.11111111111111,
+    "impRepos": 2,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 100,
+    "end": 66.66666666666666,
+    "growth": -33.33333333333334,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "emotion",
+    "label": "Emotion",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "flask",
+    "label": "Flask",
+    "category": "server",
+    "slot": "server",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 7.6923076923076925,
+    "growth": 3.1468531468531467,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "gson",
+    "label": "Gson",
+    "category": "json",
+    "slot": "json",
+    "eco": "java",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "junit",
+    "label": "JUnit",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "jackson",
+    "label": "Jackson",
+    "category": "json",
+    "slot": "json",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "jest",
+    "label": "Jest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 66.66666666666666,
+    "end": 66.66666666666666,
+    "growth": 0,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "jinja",
+    "label": "Jinja",
+    "category": "templ",
+    "slot": "templ",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 7.6923076923076925,
+    "growth": 3.1468531468531467,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 20,
+    "impEnd": 11.11111111111111,
+    "impGrowth": -8.88888888888889,
+    "impRepos": 2,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "koa",
+    "label": "Koa",
+    "category": "server",
+    "slot": "server",
+    "eco": "js",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "log4j",
+    "label": "Log4j",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "logback",
+    "label": "Logback",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "maven",
+    "label": "Maven",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "mobx",
+    "label": "MobX",
+    "category": "state",
+    "slot": "state",
+    "eco": "js",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "mockito",
+    "label": "Mockito",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "netty",
+    "label": "Netty",
+    "category": "server",
+    "slot": "server",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "numpy",
+    "label": "NumPy",
+    "category": "data",
+    "slot": "data",
+    "eco": "python",
+    "start": 13.636363636363635,
+    "end": 11.538461538461538,
+    "growth": -2.0979020979020966,
+    "repos": 3,
+    "denom": 26,
+    "impStart": 10,
+    "impEnd": 11.11111111111111,
+    "impGrowth": 1.1111111111111107,
+    "impRepos": 2,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "openai-py",
+    "label": "OpenAI SDK",
+    "category": "ai",
+    "slot": "ai",
+    "eco": "python",
+    "start": 0,
+    "end": 3.8461538461538463,
+    "growth": 3.8461538461538463,
+    "repos": 1,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "preact",
+    "label": "Preact",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 100,
+    "end": 66.66666666666666,
+    "growth": -33.33333333333334,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "puppeteer",
+    "label": "Puppeteer",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "pydantic",
+    "label": "Pydantic",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "python",
+    "start": 0,
+    "end": 7.6923076923076925,
+    "growth": 7.6923076923076925,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 10,
+    "impEnd": 0,
+    "impGrowth": -10,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "react",
+    "label": "React",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 33.33333333333333,
+    "end": 66.66666666666666,
+    "growth": 33.33333333333333,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 100,
+    "impEnd": 0,
+    "impGrowth": -100,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "rspack",
+    "label": "Rspack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 66.66666666666666,
+    "growth": 66.66666666666666,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "ruff",
+    "label": "Ruff",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 19.230769230769234,
+    "growth": 14.685314685314687,
+    "repos": 5,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "slf4j",
+    "label": "SLF4J",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "sqlalchemy",
+    "label": "SQLAlchemy",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "python",
+    "start": 9.090909090909092,
+    "end": 15.384615384615385,
+    "growth": 6.293706293706293,
+    "repos": 4,
+    "denom": 26,
+    "impStart": 10,
+    "impEnd": 16.666666666666664,
+    "impGrowth": 6.666666666666664,
+    "impRepos": 3,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "scipy",
+    "label": "SciPy",
+    "category": "data",
+    "slot": "data",
+    "eco": "python",
+    "start": 9.090909090909092,
+    "end": 7.6923076923076925,
+    "growth": -1.3986013986013992,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 5.555555555555555,
+    "impGrowth": 5.555555555555555,
+    "impRepos": 1,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "serde",
+    "label": "Serde",
+    "category": "json",
+    "slot": "json",
+    "eco": "rust",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "tanstack",
+    "label": "TanStack Query",
+    "category": "state",
+    "slot": "state",
+    "eco": "js",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "tornado",
+    "label": "Tornado",
+    "category": "server",
+    "slot": "server",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 7.6923076923076925,
+    "growth": 3.1468531468531467,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 3,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "webpack",
+    "label": "Webpack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 66.66666666666666,
+    "end": 33.33333333333333,
+    "growth": -33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "zod",
+    "label": "Zod",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "js",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "anyhow",
+    "label": "anyhow/thiserror",
+    "category": "errors",
+    "slot": "errors",
+    "eco": "rust",
+    "start": 100,
+    "end": 50,
+    "growth": -50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 100,
+    "impEnd": 0,
+    "impGrowth": -100,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "boto3",
+    "label": "boto3",
+    "category": "cloud",
+    "slot": "cloud",
+    "eco": "python",
+    "start": 0,
+    "end": 3.8461538461538463,
+    "growth": 3.8461538461538463,
+    "repos": 1,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 5.555555555555555,
+    "impGrowth": 5.555555555555555,
+    "impRepos": 1,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "chrono",
+    "label": "chrono",
+    "category": "time",
+    "slot": "time",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 50,
+    "impGrowth": 50,
+    "impRepos": 1,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "clap",
+    "label": "clap",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "esbuild",
+    "label": "esbuild",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "flake8",
+    "label": "flake8",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 7.6923076923076925,
+    "growth": 3.1468531468531467,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "httpx",
+    "label": "httpx/aiohttp",
+    "category": "http",
+    "slot": "http",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 7.6923076923076925,
+    "growth": 3.1468531468531467,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 20,
+    "impEnd": 16.666666666666664,
+    "impGrowth": -3.3333333333333357,
+    "impRepos": 3,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "mypy",
+    "label": "mypy",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 9.090909090909092,
+    "end": 23.076923076923077,
+    "growth": 13.986013986013985,
+    "repos": 6,
+    "denom": 26,
+    "impStart": 10,
+    "impEnd": 0,
+    "impGrowth": -10,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "pandas",
+    "label": "pandas",
+    "category": "data",
+    "slot": "data",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 7.6923076923076925,
+    "growth": 3.1468531468531467,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 5.555555555555555,
+    "impGrowth": 5.555555555555555,
+    "impRepos": 1,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "pnpm",
+    "label": "pnpm",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 0,
+    "end": 66.66666666666666,
+    "growth": 66.66666666666666,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "polars",
+    "label": "polars",
+    "category": "data",
+    "slot": "data",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 100,
+    "impEnd": 0,
+    "impGrowth": -100,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "polars-py",
+    "label": "polars",
+    "category": "data",
+    "slot": "data",
+    "eco": "python",
+    "start": 0,
+    "end": 3.8461538461538463,
+    "growth": 3.8461538461538463,
+    "repos": 1,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "psycopg",
+    "label": "psycopg",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 15.384615384615385,
+    "growth": 10.83916083916084,
+    "repos": 4,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 11.11111111111111,
+    "impGrowth": 11.11111111111111,
+    "impRepos": 2,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "pytest",
+    "label": "pytest",
+    "category": "test",
+    "slot": "test",
+    "eco": "python",
+    "start": 13.636363636363635,
+    "end": 42.30769230769231,
+    "growth": 28.671328671328673,
+    "repos": 11,
+    "denom": 26,
+    "impStart": 30,
+    "impEnd": 27.77777777777778,
+    "impGrowth": -2.2222222222222214,
+    "impRepos": 5,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "rayon",
+    "label": "rayon",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "redis-py",
+    "label": "redis",
+    "category": "cache",
+    "slot": "cache",
+    "eco": "python",
+    "start": 4.545454545454546,
+    "end": 7.6923076923076925,
+    "growth": 3.1468531468531467,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 5.555555555555555,
+    "impGrowth": 5.555555555555555,
+    "impRepos": 1,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "requests",
+    "label": "requests",
+    "category": "http",
+    "slot": "http",
+    "eco": "python",
+    "start": 0,
+    "end": 7.6923076923076925,
+    "growth": 7.6923076923076925,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 0,
+    "impEnd": 16.666666666666664,
+    "impGrowth": 16.666666666666664,
+    "impRepos": 3,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "reqwest",
+    "label": "reqwest",
+    "category": "http",
+    "slot": "http",
+    "eco": "rust",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "tokio",
+    "label": "tokio",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "tracing",
+    "label": "tracing",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Data and ML"
+    ]
+   },
+   {
+    "id": "uvicorn",
+    "label": "uvicorn",
+    "category": "async",
+    "slot": "async",
+    "eco": "python",
+    "start": 9.090909090909092,
+    "end": 7.6923076923076925,
+    "growth": -1.3986013986013992,
+    "repos": 2,
+    "denom": 26,
+    "impStart": 10,
+    "impEnd": 11.11111111111111,
+    "impGrowth": 1.1111111111111107,
+    "impRepos": 2,
+    "impDenom": 18,
+    "collections": [
+     "Data and ML"
+    ]
+   }
+  ],
+  "Databases": [
+   {
+    "id": "autotools",
+    "label": "Autotools",
+    "category": "build",
+    "slot": "build",
+    "eco": "c",
+    "start": 16.666666666666664,
+    "end": 16.666666666666664,
+    "growth": 0,
+    "repos": 1,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 5,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "bun",
+    "label": "Bun",
+    "category": "runtime",
+    "slot": "runtime",
+    "eco": "js",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "cmake",
+    "label": "CMake",
+    "category": "build",
+    "slot": "build",
+    "eco": "c",
+    "start": 83.33333333333334,
+    "end": 83.33333333333334,
+    "growth": 0,
+    "repos": 5,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 5,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "cargo",
+    "label": "Cargo",
+    "category": "build",
+    "slot": "build",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "cobra",
+    "label": "Cobra",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "gorm",
+    "label": "GORM",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "go",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "gin",
+    "label": "Gin",
+    "category": "server",
+    "slot": "server",
+    "eco": "go",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "gradle",
+    "label": "Gradle",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 20,
+    "end": 20,
+    "growth": 0,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "junit",
+    "label": "JUnit",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 40,
+    "end": 40,
+    "growth": 0,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "jackson",
+    "label": "Jackson",
+    "category": "json",
+    "slot": "json",
+    "eco": "java",
+    "start": 40,
+    "end": 40,
+    "growth": 0,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "log4j",
+    "label": "Log4j",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 40,
+    "end": 40,
+    "growth": 0,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "logback",
+    "label": "Logback",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 0,
+    "end": 20,
+    "growth": 20,
+    "repos": 1,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "maven",
+    "label": "Maven",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 80,
+    "end": 80,
+    "growth": 0,
+    "repos": 4,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "mockito",
+    "label": "Mockito",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 40,
+    "end": 40,
+    "growth": 0,
+    "repos": 2,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "openssl",
+    "label": "OpenSSL",
+    "category": "crypto",
+    "slot": "crypto",
+    "eco": "c",
+    "start": 33.33333333333333,
+    "end": 16.666666666666664,
+    "growth": -16.666666666666664,
+    "repos": 1,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 5,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "otelgo",
+    "label": "OpenTelemetry",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "promgo",
+    "label": "Prometheus",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "slf4j",
+    "label": "SLF4J",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 40,
+    "end": 60,
+    "growth": 20,
+    "repos": 3,
+    "denom": 5,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "sqlite",
+    "label": "SQLite",
+    "category": "lib",
+    "slot": "lib",
+    "eco": "c",
+    "start": 16.666666666666664,
+    "end": 16.666666666666664,
+    "growth": 0,
+    "repos": 1,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 5,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "serde",
+    "label": "Serde",
+    "category": "json",
+    "slot": "json",
+    "eco": "rust",
+    "start": 50,
+    "end": 100,
+    "growth": 50,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 100,
+    "impEnd": 100,
+    "impGrowth": 0,
+    "impRepos": 2,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "viper",
+    "label": "Viper",
+    "category": "config",
+    "slot": "config",
+    "eco": "go",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "anyhow",
+    "label": "anyhow/thiserror",
+    "category": "errors",
+    "slot": "errors",
+    "eco": "rust",
+    "start": 50,
+    "end": 100,
+    "growth": 50,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 50,
+    "impEnd": 100,
+    "impGrowth": 50,
+    "impRepos": 2,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "chrono",
+    "label": "chrono",
+    "category": "time",
+    "slot": "time",
+    "eco": "rust",
+    "start": 50,
+    "end": 100,
+    "growth": 50,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 50,
+    "impEnd": 0,
+    "impGrowth": -50,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "clap",
+    "label": "clap",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "rust",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 50,
+    "impEnd": 50,
+    "impGrowth": 0,
+    "impRepos": 1,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "grpcgo",
+    "label": "gRPC",
+    "category": "rpc",
+    "slot": "rpc",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "muxgo",
+    "label": "gorilla/mux",
+    "category": "server",
+    "slot": "server",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "jsoniter",
+    "label": "json-iterator",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "logr",
+    "label": "log",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "logrus",
+    "label": "logrus",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "pgx",
+    "label": "pgx",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "go",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "reqwest",
+    "label": "reqwest",
+    "category": "http",
+    "slot": "http",
+    "eco": "rust",
+    "start": 50,
+    "end": 100,
+    "growth": 50,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 50,
+    "impGrowth": 50,
+    "impRepos": 1,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "sonic",
+    "label": "sonic",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "testify",
+    "label": "testify",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "testimonials",
+    "label": "testify/mock",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "tokio",
+    "label": "tokio",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 50,
+    "end": 100,
+    "growth": 50,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 100,
+    "impEnd": 100,
+    "impGrowth": 0,
+    "impRepos": 2,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "tonic",
+    "label": "tonic",
+    "category": "rpc",
+    "slot": "rpc",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "tracing",
+    "label": "tracing",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "urfave",
+    "label": "urfave/cli",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "validator",
+    "label": "validator",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "go",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "zap",
+    "label": "zap",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Databases"
+    ]
+   },
+   {
+    "id": "zlib",
+    "label": "zlib",
+    "category": "compress",
+    "slot": "compress",
+    "eco": "c",
+    "start": 16.666666666666664,
+    "end": 16.666666666666664,
+    "growth": 0,
+    "repos": 1,
+    "denom": 6,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 5,
+    "collections": [
+     "Databases"
+    ]
+   }
+  ],
+  "Dev tools": [
+   {
+    "id": "anthropic-js",
+    "label": "Anthropic SDK",
+    "category": "ai",
+    "slot": "ai",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "biome",
+    "label": "Biome",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "bun",
+    "label": "Bun",
+    "category": "runtime",
+    "slot": "runtime",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "cmake",
+    "label": "CMake",
+    "category": "build",
+    "slot": "build",
+    "eco": "c",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "cargo",
+    "label": "Cargo",
+    "category": "build",
+    "slot": "build",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 7,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "cobra",
+    "label": "Cobra",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 50,
+    "end": 42.857142857142854,
+    "growth": -7.142857142857146,
+    "repos": 3,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "express",
+    "label": "Express",
+    "category": "server",
+    "slot": "server",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 25,
+    "impGrowth": 25,
+    "impRepos": 1,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "gorm",
+    "label": "GORM",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "go",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "jest",
+    "label": "Jest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 50,
+    "end": 14.285714285714285,
+    "growth": -35.714285714285715,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "mocha",
+    "label": "Mocha",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 50,
+    "end": 14.285714285714285,
+    "growth": -35.714285714285715,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "openai-js",
+    "label": "OpenAI SDK",
+    "category": "ai",
+    "slot": "ai",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "otelgo",
+    "label": "OpenTelemetry",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "go",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "playwright",
+    "label": "Playwright",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 42.857142857142854,
+    "growth": 42.857142857142854,
+    "repos": 3,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "promgo",
+    "label": "Prometheus",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "go",
+    "start": 25,
+    "end": 25,
+    "growth": 0,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "puppeteer",
+    "label": "Puppeteer",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 50,
+    "end": 14.285714285714285,
+    "growth": -35.714285714285715,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "serde",
+    "label": "Serde",
+    "category": "json",
+    "slot": "json",
+    "eco": "rust",
+    "start": 42.857142857142854,
+    "end": 57.14285714285714,
+    "growth": 14.285714285714285,
+    "repos": 4,
+    "denom": 7,
+    "impStart": 85.71428571428571,
+    "impEnd": 100,
+    "impGrowth": 14.285714285714292,
+    "impRepos": 4,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "tailwind",
+    "label": "Tailwind",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "turbo",
+    "label": "Turborepo",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 50,
+    "end": 85.71428571428571,
+    "growth": 35.71428571428571,
+    "repos": 6,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "viper",
+    "label": "Viper",
+    "category": "config",
+    "slot": "config",
+    "eco": "go",
+    "start": 25,
+    "end": 50,
+    "growth": 25,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "vitest",
+    "label": "Vitest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "webpack",
+    "label": "Webpack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 50,
+    "end": 14.285714285714285,
+    "growth": -35.714285714285715,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "yarn",
+    "label": "Yarn",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 50,
+    "end": 14.285714285714285,
+    "growth": -35.714285714285715,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "zod",
+    "label": "Zod",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 50,
+    "impGrowth": 50,
+    "impRepos": 2,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "anyhow",
+    "label": "anyhow/thiserror",
+    "category": "errors",
+    "slot": "errors",
+    "eco": "rust",
+    "start": 57.14285714285714,
+    "end": 85.71428571428571,
+    "growth": 28.57142857142857,
+    "repos": 6,
+    "denom": 7,
+    "impStart": 57.14285714285714,
+    "impEnd": 25,
+    "impGrowth": -32.14285714285714,
+    "impRepos": 1,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "asyncstd",
+    "label": "async-std",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "axios",
+    "label": "axios",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "chrono",
+    "label": "chrono",
+    "category": "time",
+    "slot": "time",
+    "eco": "rust",
+    "start": 28.57142857142857,
+    "end": 28.57142857142857,
+    "growth": 0,
+    "repos": 2,
+    "denom": 7,
+    "impStart": 28.57142857142857,
+    "impEnd": 0,
+    "impGrowth": -28.57142857142857,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "clap",
+    "label": "clap",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "rust",
+    "start": 42.857142857142854,
+    "end": 42.857142857142854,
+    "growth": 0,
+    "repos": 3,
+    "denom": 7,
+    "impStart": 42.857142857142854,
+    "impEnd": 50,
+    "impGrowth": 7.142857142857146,
+    "impRepos": 2,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "dotenv",
+    "label": "dotenv",
+    "category": "config",
+    "slot": "config",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 50,
+    "impGrowth": 50,
+    "impRepos": 2,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "esbuild",
+    "label": "esbuild",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 50,
+    "end": 42.857142857142854,
+    "growth": -7.142857142857146,
+    "repos": 3,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "grpcgo",
+    "label": "gRPC",
+    "category": "rpc",
+    "slot": "rpc",
+    "eco": "go",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "got",
+    "label": "got",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 50,
+    "end": 14.285714285714285,
+    "growth": -35.714285714285715,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "jsoniter",
+    "label": "json-iterator",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 25,
+    "end": 50,
+    "growth": 25,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "logr",
+    "label": "log",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 57.14285714285714,
+    "end": 57.14285714285714,
+    "growth": 0,
+    "repos": 4,
+    "denom": 7,
+    "impStart": 42.857142857142854,
+    "impEnd": 50,
+    "impGrowth": 7.142857142857146,
+    "impRepos": 2,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "logrus",
+    "label": "logrus",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 75,
+    "end": 75,
+    "growth": 0,
+    "repos": 3,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "pnpm",
+    "label": "pnpm",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "reqwest",
+    "label": "reqwest",
+    "category": "http",
+    "slot": "http",
+    "eco": "rust",
+    "start": 14.285714285714285,
+    "end": 14.285714285714285,
+    "growth": 0,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "sqlxgo",
+    "label": "sqlx (Go)",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "go",
+    "start": 25,
+    "end": 25,
+    "growth": 0,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "testify",
+    "label": "testify",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 4,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "testimonials",
+    "label": "testify/mock",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 75,
+    "end": 75,
+    "growth": 0,
+    "repos": 3,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "tokio",
+    "label": "tokio",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 14.285714285714285,
+    "end": 28.57142857142857,
+    "growth": 14.285714285714285,
+    "repos": 2,
+    "denom": 7,
+    "impStart": 14.285714285714285,
+    "impEnd": 25,
+    "impGrowth": 10.714285714285715,
+    "impRepos": 1,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "tracing",
+    "label": "tracing",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "undici",
+    "label": "undici",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 0,
+    "end": 14.285714285714285,
+    "growth": 14.285714285714285,
+    "repos": 1,
+    "denom": 7,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "urfave",
+    "label": "urfave/cli",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "zap",
+    "label": "zap",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 25,
+    "end": 25,
+    "growth": 0,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   },
+   {
+    "id": "zerolog",
+    "label": "zerolog",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 50,
+    "end": 25,
+    "growth": -25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 4,
+    "collections": [
+     "Dev tools"
+    ]
+   }
+  ],
+  "Systems": [
+   {
+    "id": "abseil",
+    "label": "Abseil",
+    "category": "lib",
+    "slot": "lib",
+    "eco": "c",
+    "start": 8.333333333333332,
+    "end": 8.333333333333332,
+    "growth": 0,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "autotools",
+    "label": "Autotools",
+    "category": "build",
+    "slot": "build",
+    "eco": "c",
+    "start": 16.666666666666664,
+    "end": 8.333333333333332,
+    "growth": -8.333333333333332,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "cmake",
+    "label": "CMake",
+    "category": "build",
+    "slot": "build",
+    "eco": "c",
+    "start": 83.33333333333334,
+    "end": 91.66666666666666,
+    "growth": 8.333333333333314,
+    "repos": 11,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "cobra",
+    "label": "Cobra",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 7,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "cypress",
+    "label": "Cypress",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 25,
+    "end": 25,
+    "growth": 0,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 50,
+    "end": 75,
+    "growth": 25,
+    "repos": 3,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "emotion",
+    "label": "Emotion",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 25,
+    "end": 25,
+    "growth": 0,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "gin",
+    "label": "Gin",
+    "category": "server",
+    "slot": "server",
+    "eco": "go",
+    "start": 0,
+    "end": 7.142857142857142,
+    "growth": 7.142857142857142,
+    "repos": 1,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "gradle",
+    "label": "Gradle",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "junit",
+    "label": "JUnit",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "jest",
+    "label": "Jest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 25,
+    "end": 25,
+    "growth": 0,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "log4j",
+    "label": "Log4j",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "maven",
+    "label": "Maven",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 66.66666666666666,
+    "end": 66.66666666666666,
+    "growth": 0,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "mockito",
+    "label": "Mockito",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "natsgo",
+    "label": "NATS",
+    "category": "rpc",
+    "slot": "rpc",
+    "eco": "go",
+    "start": 16.666666666666664,
+    "end": 14.285714285714285,
+    "growth": -2.3809523809523796,
+    "repos": 2,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "okhttp",
+    "label": "OkHttp",
+    "category": "http",
+    "slot": "http",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "openssl",
+    "label": "OpenSSL",
+    "category": "crypto",
+    "slot": "crypto",
+    "eco": "c",
+    "start": 0,
+    "end": 8.333333333333332,
+    "growth": 8.333333333333332,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "otelgo",
+    "label": "OpenTelemetry",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "go",
+    "start": 50,
+    "end": 85.71428571428571,
+    "growth": 35.71428571428571,
+    "repos": 12,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "playwright",
+    "label": "Playwright",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 50,
+    "end": 75,
+    "growth": 25,
+    "repos": 3,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "promgo",
+    "label": "Prometheus",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "go",
+    "start": 75,
+    "end": 71.42857142857143,
+    "growth": -3.5714285714285694,
+    "repos": 10,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "protobuf",
+    "label": "Protobuf",
+    "category": "serialization",
+    "slot": "serialization",
+    "eco": "c",
+    "start": 8.333333333333332,
+    "end": 8.333333333333332,
+    "growth": 0,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "react",
+    "label": "React",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 100,
+    "impEnd": 0,
+    "impGrowth": -100,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "redux",
+    "label": "Redux",
+    "category": "state",
+    "slot": "state",
+    "eco": "js",
+    "start": 25,
+    "end": 50,
+    "growth": 25,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 100,
+    "impEnd": 0,
+    "impGrowth": -100,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "slf4j",
+    "label": "SLF4J",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "java",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 2,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "sass",
+    "label": "Sass",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 75,
+    "end": 50,
+    "growth": -25,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "tanstack",
+    "label": "TanStack Query",
+    "category": "state",
+    "slot": "state",
+    "eco": "js",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 25,
+    "end": 75,
+    "growth": 50,
+    "repos": 3,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "viper",
+    "label": "Viper",
+    "category": "config",
+    "slot": "config",
+    "eco": "go",
+    "start": 8.333333333333332,
+    "end": 21.428571428571427,
+    "growth": 13.095238095238095,
+    "repos": 3,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "vite",
+    "label": "Vite",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "vitest",
+    "label": "Vitest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "webpack",
+    "label": "Webpack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 2,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "yarn",
+    "label": "Yarn",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 25,
+    "end": 25,
+    "growth": 0,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "zod",
+    "label": "Zod",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "js",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "chi",
+    "label": "chi",
+    "category": "server",
+    "slot": "server",
+    "eco": "go",
+    "start": 8.333333333333332,
+    "end": 7.142857142857142,
+    "growth": -1.1904761904761898,
+    "repos": 1,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "esbuild",
+    "label": "esbuild",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "grpcc",
+    "label": "gRPC",
+    "category": "rpc",
+    "slot": "rpc",
+    "eco": "c",
+    "start": 8.333333333333332,
+    "end": 8.333333333333332,
+    "growth": 0,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "grpcgo",
+    "label": "gRPC",
+    "category": "rpc",
+    "slot": "rpc",
+    "eco": "go",
+    "start": 91.66666666666666,
+    "end": 85.71428571428571,
+    "growth": -5.952380952380949,
+    "repos": 12,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "muxgo",
+    "label": "gorilla/mux",
+    "category": "server",
+    "slot": "server",
+    "eco": "go",
+    "start": 41.66666666666667,
+    "end": 42.857142857142854,
+    "growth": 1.1904761904761827,
+    "repos": 6,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "jsoniter",
+    "label": "json-iterator",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 50,
+    "end": 50,
+    "growth": 0,
+    "repos": 7,
+    "denom": 14,
+    "impStart": 11.11111111111111,
+    "impEnd": 7.6923076923076925,
+    "impGrowth": -3.418803418803418,
+    "impRepos": 1,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "libuv",
+    "label": "libuv",
+    "category": "lib",
+    "slot": "lib",
+    "eco": "c",
+    "start": 0,
+    "end": 8.333333333333332,
+    "growth": 8.333333333333332,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "logrus",
+    "label": "logrus",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 75,
+    "end": 64.28571428571429,
+    "growth": -10.714285714285708,
+    "repos": 9,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "pgx",
+    "label": "pgx",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "go",
+    "start": 8.333333333333332,
+    "end": 14.285714285714285,
+    "growth": 5.9523809523809526,
+    "repos": 2,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "pytest",
+    "label": "pytest",
+    "category": "test",
+    "slot": "test",
+    "eco": "python",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "requests",
+    "label": "requests",
+    "category": "http",
+    "slot": "http",
+    "eco": "python",
+    "start": 50,
+    "end": 33.33333333333333,
+    "growth": -16.66666666666667,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "sonic",
+    "label": "sonic",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 0,
+    "end": 7.142857142857142,
+    "growth": 7.142857142857142,
+    "repos": 1,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "sqlxgo",
+    "label": "sqlx (Go)",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "go",
+    "start": 8.333333333333332,
+    "end": 14.285714285714285,
+    "growth": 5.9523809523809526,
+    "repos": 2,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "testify",
+    "label": "testify",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 66.66666666666666,
+    "end": 71.42857142857143,
+    "growth": 4.761904761904773,
+    "repos": 10,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "testimonials",
+    "label": "testify/mock",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 83.33333333333334,
+    "end": 64.28571428571429,
+    "growth": -19.04761904761905,
+    "repos": 9,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "urfave",
+    "label": "urfave/cli",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "go",
+    "start": 50,
+    "end": 42.857142857142854,
+    "growth": -7.142857142857146,
+    "repos": 6,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "validator",
+    "label": "validator",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "go",
+    "start": 0,
+    "end": 7.142857142857142,
+    "growth": 7.142857142857142,
+    "repos": 1,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "zap",
+    "label": "zap",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 50,
+    "end": 64.28571428571429,
+    "growth": 14.285714285714292,
+    "repos": 9,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "zerolog",
+    "label": "zerolog",
+    "category": "logging",
+    "slot": "logging",
+    "eco": "go",
+    "start": 8.333333333333332,
+    "end": 7.142857142857142,
+    "growth": -1.1904761904761898,
+    "repos": 1,
+    "denom": 14,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 13,
+    "collections": [
+     "Systems"
+    ]
+   },
+   {
+    "id": "zlib",
+    "label": "zlib",
+    "category": "compress",
+    "slot": "compress",
+    "eco": "c",
+    "start": 16.666666666666664,
+    "end": 8.333333333333332,
+    "growth": -8.333333333333332,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Systems"
+    ]
+   }
+  ],
+  "Testing": [
+   {
+    "id": "angular",
+    "label": "Angular",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 0,
+    "end": 11.11111111111111,
+    "growth": 11.11111111111111,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "cypress",
+    "label": "Cypress",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 0,
+    "end": 11.11111111111111,
+    "growth": 11.11111111111111,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 75,
+    "end": 55.55555555555556,
+    "growth": -19.444444444444443,
+    "repos": 5,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "gradle",
+    "label": "Gradle",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "jackson",
+    "label": "Jackson",
+    "category": "json",
+    "slot": "json",
+    "eco": "java",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 1,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "jest",
+    "label": "Jest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 25,
+    "end": 11.11111111111111,
+    "growth": -13.88888888888889,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 16.666666666666664,
+    "impGrowth": 16.666666666666664,
+    "impRepos": 1,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "mocha",
+    "label": "Mocha",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 25,
+    "end": 11.11111111111111,
+    "growth": -13.88888888888889,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 25,
+    "end": 22.22222222222222,
+    "growth": -2.7777777777777786,
+    "repos": 2,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "puppeteer",
+    "label": "Puppeteer",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 12.5,
+    "end": 11.11111111111111,
+    "growth": -1.3888888888888893,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "react",
+    "label": "React",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 25,
+    "end": 22.22222222222222,
+    "growth": -2.7777777777777786,
+    "repos": 2,
+    "denom": 9,
+    "impStart": 25,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 8.333333333333329,
+    "impRepos": 2,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "rollup",
+    "label": "Rollup",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 25,
+    "end": 11.11111111111111,
+    "growth": -13.88888888888889,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 12.5,
+    "impEnd": 0,
+    "impGrowth": -12.5,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 75,
+    "end": 66.66666666666666,
+    "growth": -8.333333333333343,
+    "repos": 6,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "vite",
+    "label": "Vite",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 25,
+    "end": 11.11111111111111,
+    "growth": -13.88888888888889,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 12.5,
+    "impEnd": 0,
+    "impGrowth": -12.5,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "vitest",
+    "label": "Vitest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 12.5,
+    "end": 22.22222222222222,
+    "growth": 9.722222222222221,
+    "repos": 2,
+    "denom": 9,
+    "impStart": 12.5,
+    "impEnd": 0,
+    "impGrowth": -12.5,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "webpack",
+    "label": "Webpack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 12.5,
+    "end": 22.22222222222222,
+    "growth": 9.722222222222221,
+    "repos": 2,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "yarn",
+    "label": "Yarn",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 12.5,
+    "end": 11.11111111111111,
+    "growth": -1.3888888888888893,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "zod",
+    "label": "Zod",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "js",
+    "start": 0,
+    "end": 11.11111111111111,
+    "growth": 11.11111111111111,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "dotenv",
+    "label": "dotenv",
+    "category": "config",
+    "slot": "config",
+    "eco": "js",
+    "start": 12.5,
+    "end": 11.11111111111111,
+    "growth": -1.3888888888888893,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "esbuild",
+    "label": "esbuild",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 25,
+    "end": 11.11111111111111,
+    "growth": -13.88888888888889,
+    "repos": 1,
+    "denom": 9,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "mypy",
+    "label": "mypy",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "python",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "pytest",
+    "label": "pytest",
+    "category": "test",
+    "slot": "test",
+    "eco": "python",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 66.66666666666666,
+    "impEnd": 66.66666666666666,
+    "impGrowth": 0,
+    "impRepos": 2,
+    "impDenom": 3,
+    "collections": [
+     "Testing"
+    ]
+   },
+   {
+    "id": "testimonials",
+    "label": "testify/mock",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 66.66666666666666,
+    "end": 66.66666666666666,
+    "growth": 0,
+    "repos": 2,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Testing"
+    ]
+   }
+  ],
+  "UI kits": [
+   {
+    "id": "angular",
+    "label": "Angular",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 0,
+    "end": 5,
+    "growth": 5,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 9.090909090909092,
+    "impEnd": 14.285714285714285,
+    "impGrowth": 5.194805194805193,
+    "impRepos": 1,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "biome",
+    "label": "Biome",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 10,
+    "growth": 10,
+    "repos": 2,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "cargo",
+    "label": "Cargo",
+    "category": "build",
+    "slot": "build",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 2,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "cypress",
+    "label": "Cypress",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 5.88235294117647,
+    "end": 10,
+    "growth": 4.11764705882353,
+    "repos": 2,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 64.70588235294117,
+    "end": 40,
+    "growth": -24.705882352941174,
+    "repos": 8,
+    "denom": 20,
+    "impStart": 9.090909090909092,
+    "impEnd": 0,
+    "impGrowth": -9.090909090909092,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "emotion",
+    "label": "Emotion",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 17.647058823529413,
+    "end": 10,
+    "growth": -7.647058823529413,
+    "repos": 2,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "jest",
+    "label": "Jest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 41.17647058823529,
+    "end": 5,
+    "growth": -36.17647058823529,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "jotai",
+    "label": "Jotai",
+    "category": "state",
+    "slot": "state",
+    "eco": "js",
+    "start": 0,
+    "end": 5,
+    "growth": 5,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "next",
+    "label": "Next.js",
+    "category": "meta",
+    "slot": "meta",
+    "eco": "js",
+    "start": 5.88235294117647,
+    "end": 5,
+    "growth": -0.8823529411764701,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 28.57142857142857,
+    "impGrowth": 28.57142857142857,
+    "impRepos": 2,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "nuxt",
+    "label": "Nuxt",
+    "category": "meta",
+    "slot": "meta",
+    "eco": "js",
+    "start": 0,
+    "end": 5,
+    "growth": 5,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "playwright",
+    "label": "Playwright",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 23.52941176470588,
+    "end": 40,
+    "growth": 16.47058823529412,
+    "repos": 8,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "preact",
+    "label": "Preact",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 0,
+    "end": 5,
+    "growth": 5,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 64.70588235294117,
+    "end": 45,
+    "growth": -19.705882352941174,
+    "repos": 9,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "puppeteer",
+    "label": "Puppeteer",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 23.52941176470588,
+    "end": 10,
+    "growth": -13.52941176470588,
+    "repos": 2,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "qwik",
+    "label": "Qwik",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 0,
+    "end": 5,
+    "growth": 5,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 9.090909090909092,
+    "impEnd": 0,
+    "impGrowth": -9.090909090909092,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "react",
+    "label": "React",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 35.294117647058826,
+    "end": 40,
+    "growth": 4.705882352941174,
+    "repos": 8,
+    "denom": 20,
+    "impStart": 45.45454545454545,
+    "impEnd": 57.14285714285714,
+    "impGrowth": 11.688311688311686,
+    "impRepos": 4,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "rollup",
+    "label": "Rollup",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 41.17647058823529,
+    "end": 30,
+    "growth": -11.17647058823529,
+    "repos": 6,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "rspack",
+    "label": "Rspack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 5,
+    "growth": 5,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "swr",
+    "label": "SWR",
+    "category": "state",
+    "slot": "state",
+    "eco": "js",
+    "start": 0,
+    "end": 10,
+    "growth": 10,
+    "repos": 2,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "sass",
+    "label": "Sass",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 5.88235294117647,
+    "end": 5,
+    "growth": -0.8823529411764701,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "tailwind",
+    "label": "Tailwind",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 0,
+    "end": 15,
+    "growth": 15,
+    "repos": 3,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "turbo",
+    "label": "Turborepo",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 5.88235294117647,
+    "end": 5,
+    "growth": -0.8823529411764701,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 82.35294117647058,
+    "end": 75,
+    "growth": -7.35294117647058,
+    "repos": 15,
+    "denom": 20,
+    "impStart": 9.090909090909092,
+    "impEnd": 0,
+    "impGrowth": -9.090909090909092,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "vite",
+    "label": "Vite",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 29.411764705882355,
+    "end": 45,
+    "growth": 15.588235294117645,
+    "repos": 9,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "vitest",
+    "label": "Vitest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 5.88235294117647,
+    "end": 55.00000000000001,
+    "growth": 49.117647058823536,
+    "repos": 11,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "vue",
+    "label": "Vue",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 11.76470588235294,
+    "end": 5,
+    "growth": -6.76470588235294,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 9.090909090909092,
+    "impEnd": 14.285714285714285,
+    "impGrowth": 5.194805194805193,
+    "impRepos": 1,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "webpack",
+    "label": "Webpack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 17.647058823529413,
+    "end": 15,
+    "growth": -2.647058823529413,
+    "repos": 3,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "zod",
+    "label": "Zod",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "js",
+    "start": 11.76470588235294,
+    "end": 25,
+    "growth": 13.23529411764706,
+    "repos": 5,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "axios",
+    "label": "axios",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 0,
+    "end": 5,
+    "growth": 5,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "dotenv",
+    "label": "dotenv",
+    "category": "config",
+    "slot": "config",
+    "eco": "js",
+    "start": 5.88235294117647,
+    "end": 10,
+    "growth": 4.11764705882353,
+    "repos": 2,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "esbuild",
+    "label": "esbuild",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 41.17647058823529,
+    "end": 40,
+    "growth": -1.17647058823529,
+    "repos": 8,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 14.285714285714285,
+    "impGrowth": 14.285714285714285,
+    "impRepos": 1,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "logr",
+    "label": "log",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "oxlint",
+    "label": "oxlint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 0,
+    "end": 5,
+    "growth": 5,
+    "repos": 1,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "pnpm",
+    "label": "pnpm",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 11.76470588235294,
+    "end": 25,
+    "growth": 13.23529411764706,
+    "repos": 5,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "rayon",
+    "label": "rayon",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "tracing",
+    "label": "tracing",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 0,
+    "end": 50,
+    "growth": 50,
+    "repos": 1,
+    "denom": 2,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "UI kits"
+    ]
+   },
+   {
+    "id": "undici",
+    "label": "undici",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 11.76470588235294,
+    "end": 15,
+    "growth": 3.2352941176470598,
+    "repos": 3,
+    "denom": 20,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 7,
+    "collections": [
+     "UI kits"
+    ]
+   }
+  ],
+  "Web frameworks": [
+   {
+    "id": "bun",
+    "label": "Bun",
+    "category": "runtime",
+    "slot": "runtime",
+    "eco": "js",
+    "start": 0,
+    "end": 8.333333333333332,
+    "growth": 8.333333333333332,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "cargo",
+    "label": "Cargo",
+    "category": "build",
+    "slot": "build",
+    "eco": "rust",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 4,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "click",
+    "label": "Click",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "python",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 33.33333333333333,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "eslint",
+    "label": "ESLint",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 70,
+    "end": 58.333333333333336,
+    "growth": -11.666666666666664,
+    "repos": 7,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "emotion",
+    "label": "Emotion",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 0,
+    "end": 8.333333333333332,
+    "growth": 8.333333333333332,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "express",
+    "label": "Express",
+    "category": "server",
+    "slot": "server",
+    "eco": "js",
+    "start": 20,
+    "end": 16.666666666666664,
+    "growth": -3.3333333333333357,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 12.5,
+    "impEnd": 0,
+    "impGrowth": -12.5,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "fastify",
+    "label": "Fastify",
+    "category": "server",
+    "slot": "server",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "gradle",
+    "label": "Gradle",
+    "category": "build",
+    "slot": "build",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "junit",
+    "label": "JUnit",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "jackson",
+    "label": "Jackson",
+    "category": "json",
+    "slot": "json",
+    "eco": "java",
+    "start": 100,
+    "end": 100,
+    "growth": 0,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "jest",
+    "label": "Jest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 30,
+    "end": 8.333333333333332,
+    "growth": -21.666666666666668,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "jinja",
+    "label": "Jinja",
+    "category": "templ",
+    "slot": "templ",
+    "eco": "python",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 33.33333333333333,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "joi",
+    "label": "Joi",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "mocha",
+    "label": "Mocha",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 30,
+    "end": 16.666666666666664,
+    "growth": -13.333333333333336,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "mockito",
+    "label": "Mockito",
+    "category": "test",
+    "slot": "test",
+    "eco": "java",
+    "start": 0,
+    "end": 100,
+    "growth": 100,
+    "repos": 1,
+    "denom": 1,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 0,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "mongoose",
+    "label": "Mongoose",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "next",
+    "label": "Next.js",
+    "category": "meta",
+    "slot": "meta",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 12.5,
+    "impEnd": 0,
+    "impGrowth": -12.5,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "nuxt",
+    "label": "Nuxt",
+    "category": "meta",
+    "slot": "meta",
+    "eco": "js",
+    "start": 0,
+    "end": 8.333333333333332,
+    "growth": 8.333333333333332,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "playwright",
+    "label": "Playwright",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 20,
+    "end": 33.33333333333333,
+    "growth": 13.333333333333329,
+    "repos": 4,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "prettier",
+    "label": "Prettier",
+    "category": "lint",
+    "slot": "lint",
+    "eco": "js",
+    "start": 40,
+    "end": 33.33333333333333,
+    "growth": -6.666666666666671,
+    "repos": 4,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "puppeteer",
+    "label": "Puppeteer",
+    "category": "e2e",
+    "slot": "e2e",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "pydantic",
+    "label": "Pydantic",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "python",
+    "start": 0,
+    "end": 33.33333333333333,
+    "growth": 33.33333333333333,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 100,
+    "impEnd": 0,
+    "impGrowth": -100,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "react",
+    "label": "React",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "rollup",
+    "label": "Rollup",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 20,
+    "end": 16.666666666666664,
+    "growth": -3.3333333333333357,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "rspack",
+    "label": "Rspack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 0,
+    "end": 16.666666666666664,
+    "growth": 16.666666666666664,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "swr",
+    "label": "SWR",
+    "category": "state",
+    "slot": "state",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "sass",
+    "label": "Sass",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 20,
+    "end": 16.666666666666664,
+    "growth": -3.3333333333333357,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "serde",
+    "label": "Serde",
+    "category": "json",
+    "slot": "json",
+    "eco": "rust",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 33.33333333333333,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 0,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "starlette",
+    "label": "Starlette",
+    "category": "server",
+    "slot": "server",
+    "eco": "python",
+    "start": 50,
+    "end": 33.33333333333333,
+    "growth": -16.66666666666667,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "tailwind",
+    "label": "Tailwind",
+    "category": "styling",
+    "slot": "styling",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "turbo",
+    "label": "Turborepo",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 20,
+    "end": 8.333333333333332,
+    "growth": -11.666666666666668,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "typeorm",
+    "label": "TypeORM",
+    "category": "orm",
+    "slot": "orm",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "lang",
+    "slot": "lang",
+    "eco": "js",
+    "start": 60,
+    "end": 50,
+    "growth": -10,
+    "repos": 6,
+    "denom": 12,
+    "impStart": 12.5,
+    "impEnd": 16.666666666666664,
+    "impGrowth": 4.166666666666664,
+    "impRepos": 1,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "vite",
+    "label": "Vite",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 20,
+    "end": 16.666666666666664,
+    "growth": -3.3333333333333357,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 16.666666666666664,
+    "impGrowth": 16.666666666666664,
+    "impRepos": 1,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "vitest",
+    "label": "Vitest",
+    "category": "test",
+    "slot": "test",
+    "eco": "js",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 3,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "vue",
+    "label": "Vue",
+    "category": "ui",
+    "slot": "ui",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "webpack",
+    "label": "Webpack",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 10,
+    "end": 16.666666666666664,
+    "growth": 6.666666666666664,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "yup",
+    "label": "Yup",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "zod",
+    "label": "Zod",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "js",
+    "start": 10,
+    "end": 16.666666666666664,
+    "growth": 6.666666666666664,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "actix",
+    "label": "actix-web",
+    "category": "server",
+    "slot": "server",
+    "eco": "rust",
+    "start": 33.33333333333333,
+    "end": 25,
+    "growth": -8.333333333333329,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "anyhow",
+    "label": "anyhow/thiserror",
+    "category": "errors",
+    "slot": "errors",
+    "eco": "rust",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 33.33333333333333,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "chrono",
+    "label": "chrono",
+    "category": "time",
+    "slot": "time",
+    "eco": "rust",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "clap",
+    "label": "clap",
+    "category": "cli",
+    "slot": "cli",
+    "eco": "rust",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "esbuild",
+    "label": "esbuild",
+    "category": "bundler",
+    "slot": "bundler",
+    "eco": "js",
+    "start": 10,
+    "end": 33.33333333333333,
+    "growth": 23.33333333333333,
+    "repos": 4,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "ioredis",
+    "label": "ioredis",
+    "category": "cache",
+    "slot": "cache",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "jsoniter",
+    "label": "json-iterator",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "ky",
+    "label": "ky",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 10,
+    "end": 8.333333333333332,
+    "growth": -1.6666666666666679,
+    "repos": 1,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "pnpm",
+    "label": "pnpm",
+    "category": "pkg",
+    "slot": "pkg",
+    "eco": "js",
+    "start": 20,
+    "end": 16.666666666666664,
+    "growth": -3.3333333333333357,
+    "repos": 2,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "rayon",
+    "label": "rayon",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "reqwest",
+    "label": "reqwest",
+    "category": "http",
+    "slot": "http",
+    "eco": "rust",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 33.33333333333333,
+    "impGrowth": 33.33333333333333,
+    "impRepos": 1,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "sonic",
+    "label": "sonic",
+    "category": "json",
+    "slot": "json",
+    "eco": "go",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "testify",
+    "label": "testify",
+    "category": "test",
+    "slot": "test",
+    "eco": "go",
+    "start": 66.66666666666666,
+    "end": 100,
+    "growth": 33.33333333333334,
+    "repos": 3,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "tokio",
+    "label": "tokio",
+    "category": "async",
+    "slot": "async",
+    "eco": "rust",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 100,
+    "impEnd": 66.66666666666666,
+    "impGrowth": -33.33333333333334,
+    "impRepos": 2,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "tracing",
+    "label": "tracing",
+    "category": "obs",
+    "slot": "obs",
+    "eco": "rust",
+    "start": 0,
+    "end": 25,
+    "growth": 25,
+    "repos": 1,
+    "denom": 4,
+    "impStart": 0,
+    "impEnd": 66.66666666666666,
+    "impGrowth": 66.66666666666666,
+    "impRepos": 2,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "undici",
+    "label": "undici",
+    "category": "http",
+    "slot": "http",
+    "eco": "js",
+    "start": 10,
+    "end": 25,
+    "growth": 15,
+    "repos": 3,
+    "denom": 12,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 6,
+    "collections": [
+     "Web frameworks"
+    ]
+   },
+   {
+    "id": "validator",
+    "label": "validator",
+    "category": "validation",
+    "slot": "validation",
+    "eco": "go",
+    "start": 33.33333333333333,
+    "end": 33.33333333333333,
+    "growth": 0,
+    "repos": 1,
+    "denom": 3,
+    "impStart": 0,
+    "impEnd": 0,
+    "impGrowth": 0,
+    "impRepos": 0,
+    "impDenom": 3,
+    "collections": [
+     "Web frameworks"
+    ]
+   }
+  ]
+ }
+}

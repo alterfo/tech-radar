@@ -1,0 +1,213 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"sort"
+	"time"
+)
+
+type sphere struct {
+	Generated string              `json:"generated"`
+	From      string              `json:"from"`
+	To        string              `json:"to"`
+	Ecos      []string            `json:"ecos"`
+	Repos     map[string]int      `json:"repos"`
+	Missing   int                 `json:"missing,omitempty"`
+	Metrics   map[string][]metric `json:"metrics"`
+}
+
+type projTech struct {
+	ID       string `json:"id"`
+	Label    string `json:"label"`
+	Category string `json:"category"`
+	Eco      string `json:"eco"`
+	Repos    int    `json:"repos"`
+}
+
+type verdictRow struct {
+	ID        string  `json:"id"`
+	Label     string  `json:"label"`
+	Category  string  `json:"category"`
+	Slot      string  `json:"slot"`
+	Eco       string  `json:"eco"`
+	Mine      int     `json:"mine"`
+	Start     float64 `json:"start"`
+	End       float64 `json:"end"`
+	Growth    float64 `json:"growth"`
+	Denom     int     `json:"denom"`
+	ImpStart  float64 `json:"impStart"`
+	ImpEnd    float64 `json:"impEnd"`
+	ImpGrowth float64 `json:"impGrowth"`
+	ImpRepos  int     `json:"impRepos"`
+	ImpDenom  int     `json:"impDenom"`
+	Verdict   string  `json:"verdict"`
+}
+
+type scanResult struct {
+	Target        string         `json:"target"`
+	Sphere        string         `json:"sphere"`
+	Repos         int            `json:"repos"`
+	Pkgs          int            `json:"pkgs"`
+	Failed        []string       `json:"failed"`
+	Ecos          map[string]int `json:"ecos"`
+	Mine          []projTech     `json:"mine"`
+	Rows          []verdictRow   `json:"rows"`
+	SphereMetrics []metric       `json:"sphereMetrics"`
+	Baseline      string         `json:"baseline"`
+	Elapsed       string         `json:"elapsed"`
+}
+
+func buildBaseline(cfg config, from, to time.Time, workers int, refresh bool) sphere {
+	dates := spread(from, to, 7)
+	s := sphere{
+		Generated: time.Now().UTC().Format(time.RFC3339),
+		From:      from.Format("2006-01-02"),
+		To:        to.Format("2006-01-02"),
+		Repos:     map[string]int{},
+		Metrics:   map[string][]metric{},
+	}
+	seen := map[string]bool{}
+	for _, c := range cfg.Collections {
+		results := scanAll([]collection{c}, workers, refresh, dates)
+		p := compute(results, from, to)
+		if p.Techs == nil {
+			p.Techs = []metric{}
+		}
+		s.Metrics[c.Name] = p.Techs
+		s.Repos[c.Name] = p.Repos
+		for _, e := range p.Ecos {
+			if !seen[e] {
+				seen[e] = true
+				s.Ecos = append(s.Ecos, e)
+			}
+		}
+	}
+	uniq := map[string]bool{}
+	for _, c := range cfg.Collections {
+		for _, r := range c.Repos {
+			uniq[r] = true
+		}
+	}
+	got := 0
+	for _, n := range s.Repos {
+		got += n
+	}
+	if got < len(uniq) {
+		s.Missing = len(uniq) - got
+		fmt.Fprintf(os.Stderr, "baseline incomplete: %d of %d repositories\n", got, len(uniq))
+	}
+	sort.Strings(s.Ecos)
+	return s
+}
+
+func loadSphere(path string) (*sphere, error) {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var s sphere
+	if err := json.Unmarshal(b, &s); err != nil {
+		return nil, err
+	}
+	return &s, nil
+}
+
+func projectTechs(results []repoResult, to time.Time) []projTech {
+	count := map[string]int{}
+	for _, r := range results {
+		for _, t := range techs {
+			if len(ecoAt(r, t.Eco, to)) == 0 {
+				continue
+			}
+			ss := ecoAt(r, t.Eco, to)
+			if matchesAny(t, ss) {
+				count[t.ID]++
+			}
+		}
+	}
+	out := make([]projTech, 0, len(count))
+	for _, t := range techs {
+		if n, ok := count[t.ID]; ok {
+			out = append(out, projTech{ID: t.ID, Label: t.Label, Category: t.Category, Eco: t.Eco, Repos: n})
+		}
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if out[i].Eco != out[j].Eco {
+			return out[i].Eco < out[j].Eco
+		}
+		return out[i].Repos > out[j].Repos
+	})
+	return out
+}
+
+func join(sphereName string, s *sphere, mine []projTech, repos int, failed []string, ecos map[string]int, elapsed string) scanResult {
+	base := s.Metrics[sphereName]
+	byID := map[string]metric{}
+	for _, m := range base {
+		byID[m.ID] = m
+	}
+	res := scanResult{
+		Sphere:        sphereName,
+		Repos:         repos,
+		Failed:        failed,
+		Ecos:          map[string]int{},
+		Mine:          mine,
+		Baseline:      s.Generated,
+		Elapsed:       elapsed,
+		SphereMetrics: base,
+	}
+	mineIDs := map[string]int{}
+	for _, t := range mine {
+		mineIDs[t.ID] = t.Repos
+	}
+	for _, t := range techs {
+		m, known := byID[t.ID]
+		if !known && t.ID == "" {
+			continue
+		}
+		n := mineIDs[t.ID]
+		if n == 0 && !known {
+			continue
+		}
+		row := verdictRow{ID: t.ID, Label: t.Label, Category: t.Category, Slot: t.Slot, Eco: t.Eco, Mine: n, Denom: m.Denom, Start: m.Start, End: m.End, Growth: m.Growth,
+			ImpStart: m.ImpStart, ImpEnd: m.ImpEnd, ImpGrowth: m.ImpGrowth, ImpRepos: m.ImpRepos, ImpDenom: m.ImpDenom}
+		switch {
+		case n > 0 && known && m.Growth >= 5:
+			row.Verdict = "keep"
+		case n > 0 && known && m.Growth <= -5:
+			row.Verdict = "risk"
+		case n > 0 && (!known || m.End == 0):
+			row.Verdict = "local"
+		case n > 0:
+			row.Verdict = "hold"
+		case known && ecos[t.Eco] > 0 && m.Growth >= 8 && m.End >= 15:
+			row.Verdict = "gap"
+		default:
+			continue
+		}
+		res.Rows = append(res.Rows, row)
+	}
+	sort.SliceStable(res.Rows, func(i, j int) bool {
+		rank := func(v string) int {
+			switch v {
+			case "risk":
+				return 0
+			case "keep":
+				return 1
+			case "gap":
+				return 2
+			case "hold":
+				return 3
+			}
+			return 4
+		}
+		a, b := res.Rows[i], res.Rows[j]
+		if rank(a.Verdict) != rank(b.Verdict) {
+			return rank(a.Verdict) < rank(b.Verdict)
+		}
+		return a.Growth > b.Growth
+	})
+	return res
+}

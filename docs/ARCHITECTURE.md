@@ -1,0 +1,100 @@
+# Architecture
+
+Tech Radar compares a set of repositories against an open-source baseline of the same field.
+One Go binary, no database, no runtime dependencies. Everything fits in 1 vCPU, 1 GB RAM,
+10 GB disk.
+
+## Constraint box
+
+| Resource | Limit | Consequence |
+|---|---|---|
+| CPU | 1 core | scans run in 3–8 goroutines, never more |
+| RAM | 1024 MB | one repository in memory at a time, results streamed to cache files |
+| Disk | 10 GB | JSON files on disk, no PostgreSQL, no Redis |
+| Runtime | none installed | stdlib only, `//go:embed` for templates and static assets |
+| Network | GitHub REST | 5000 requests per hour per token, 60 without one |
+
+The box decides the shape: a single static binary, a directory of JSON cache files, and a
+baseline file rebuilt offline.
+
+## Units
+
+| Path | Role |
+|---|---|
+| `main.go` | flags, baseline dump, org listing, `-serve` entry |
+| `scan.go` | repository scan, manifest specs, cache read/write, import attachment |
+| `imports.go` | file tree, source sampling, import extraction per language |
+| `metrics.go` | technology catalog, penetration and growth computation |
+| `sphere.go` | sphere baseline, verdict rows, join of "mine" and "theirs" |
+| `server.go` | HTTP API, scan queue, quota accounting, monitor |
+| `monitor.go` | health, Prometheus metrics, GitHub quota state |
+| `suggest.go` | autocomplete for repositories and organisations |
+| `web/app.html` | the whole UI: form, table, radar chart, slots |
+| `repos.json` | ten collections, 198 unique repositories |
+| `baseline.json` | per-sphere metrics, generated offline, shipped read-only |
+
+`web/app.html` is embedded, so a template edit needs `go build` before it ships.
+
+## Data model
+
+```go
+sample  {Date, Eco, Deps, Imps, Name}          // one manifest reading at one date
+repoResult {Repo, Collection, Samples, Pkgs}   // all readings for one repository
+metric  {ID, Label, Category, Slot, Eco, Start, End, Growth,
+         Repos, Denom, ImpStart, ImpEnd, ImpGrowth, ImpRepos, ImpDenom}
+verdictRow {… metric fields …, Mine, Verdict}
+sphere  {Generated, From, To, Ecos, Repos, Metrics[sphere][]metric}
+```
+
+Two curves per technology: `Start/End` from manifests, `ImpStart/ImpEnd` from imports.
+The manifest curve trails, the import curve leads. A row is `risk` when the manifest falls,
+`gap` when the sphere grows and the user has nothing, `keep`, `hold`, `local` otherwise.
+
+## Scan pipeline
+
+1. Root listing (`contents/`) decides which manifests exist.
+2. Seven dates spread across the window.
+3. Per date per manifest: last commit touching the path, then the file at that commit from
+   `raw.githubusercontent.com` (no API quota).
+4. Monorepos: workspace markers, up to six package manifests from the tree, same seven dates.
+5. Imports: the tree and up to 24 source files at the first and the last date only.
+6. Results merge into `repoResult.Samples`, keyed by commit date.
+
+Cache file per repository: `.cache/<owner>__<repo>_v4_<from>_<to>.json`. Import samples live
+separately in `.cache/imps/`, so they can be recomputed without refetching manifests
+(`-imports-refresh`). Bump the `_vN_` marker whenever `sample` changes shape.
+
+## Serving
+
+```
+client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user radar)
+```
+
+- Reads `baseline.json` and `repos.json` at start, keeps them in memory.
+- Collection scans read the shipped cache, so an open-source set costs zero GitHub calls.
+- Own-repository scans hit the API; quota is charged only for uncached repositories.
+- Limits: body size, repositories per scan, scans per IP and globally, `owner/repo` regex.
+- `/api/health` reports uptime, last scan, jobs, quota. `/metrics` exports Prometheus text.
+
+## Data flow of one page
+
+1. `POST /api/scan` queues a job, the worker scans with four goroutines.
+2. `join()` pairs user technologies with the sphere baseline and derives verdicts.
+3. The browser renders chips, the table, the slot table and the radar chart from the JSON.
+4. The chart is drawn client-side as SVG from `sphereMetrics`; both tabs show it.
+
+## Failure modes and their guards
+
+| Failure | Guard |
+|---|---|
+| Quota death mid-run | `baseline incomplete: N of M` and a non-zero exit, never a silently smaller file |
+| Cold cache on a live host | ship `.cache/*_v4_*.json` with the binary, collection scans then cost nothing; a cache-key bump is a cache-shipping deploy, never a binary-only one |
+| Template edit not shipped | `//go:embed`, rebuild required |
+| Stale schema in cache | cache key version bump |
+| Vendor repository skew | self-exclusion of the technology a repository publishes |
+
+## Deployment
+
+`GOOS=freebsd GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w"`, `scp`, then one ssh:
+stop `radarsvc`, replace the binary, `service radarsvc start`. `daemon -r` re-execs the old
+inode otherwise. Logs go to syslog through `daemon`, rotated by newsyslog.

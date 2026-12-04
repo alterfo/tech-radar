@@ -1,0 +1,255 @@
+package main
+
+import (
+	"sort"
+	"strings"
+	"time"
+)
+
+type tech struct {
+	ID       string
+	Label    string
+	Category string
+	Slot     string
+	Eco      string
+	Names    []string
+}
+
+type metric struct {
+	ID          string   `json:"id"`
+	Label       string   `json:"label"`
+	Category    string   `json:"category"`
+	Slot        string   `json:"slot"`
+	Eco         string   `json:"eco"`
+	Start       float64  `json:"start"`
+	End         float64  `json:"end"`
+	Growth      float64  `json:"growth"`
+	Repos       int      `json:"repos"`
+	Denom       int      `json:"denom"`
+	ImpStart    float64  `json:"impStart"`
+	ImpEnd      float64  `json:"impEnd"`
+	ImpGrowth   float64  `json:"impGrowth"`
+	ImpRepos    int      `json:"impRepos"`
+	ImpDenom    int      `json:"impDenom"`
+	Collections []string `json:"collections"`
+}
+
+type payload struct {
+	Generated   string   `json:"generated"`
+	From        string   `json:"from"`
+	To          string   `json:"to"`
+	Repos       int      `json:"repos"`
+	Collections []string `json:"collections"`
+	Ecos        []string `json:"ecos"`
+	Techs       []metric `json:"techs"`
+}
+
+func depsSet(s sample) map[string]bool {
+	m := make(map[string]bool, len(s.Deps))
+	for _, d := range s.Deps {
+		m[d] = true
+	}
+	return m
+}
+
+func ecoAt(r repoResult, eco string, at time.Time) []sample {
+	var best time.Time
+	var out []sample
+	for _, s := range r.Samples {
+		if s.Eco != eco || s.Date.After(at) {
+			continue
+		}
+		if best.IsZero() || s.Date.After(best) {
+			best = s.Date
+			out = out[:0]
+		}
+		if s.Date.Equal(best) {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+func matchesAny(t tech, ss []sample) bool {
+	for _, s := range ss {
+		if t.isSelf(s.Name) {
+			continue
+		}
+		if t.matchDeps(depsSet(s)) {
+			return true
+		}
+	}
+	return false
+}
+
+func impsSet(s sample) map[string]bool {
+	m := make(map[string]bool, len(s.Imps))
+	for _, d := range s.Imps {
+		m[d] = true
+	}
+	return m
+}
+
+func matchesImps(t tech, ss []sample) bool {
+	for _, s := range ss {
+		if t.isSelf(s.Name) {
+			continue
+		}
+		if t.matchDeps(impsSet(s)) {
+			return true
+		}
+	}
+	return false
+}
+
+func compute(results []repoResult, from, to time.Time) payload {
+	p := payload{
+		Generated: to.Format("2006-01-02"),
+		From:      from.Format("2006-01-02"),
+		To:        to.Format("2006-01-02"),
+	}
+	seenColl := map[string]bool{}
+	seenEco := map[string]bool{}
+	for _, r := range results {
+		if len(r.Samples) == 0 {
+			continue
+		}
+		p.Repos++
+		if !seenColl[r.Collection] {
+			seenColl[r.Collection] = true
+			p.Collections = append(p.Collections, r.Collection)
+		}
+		for _, s := range r.Samples {
+			seenEco[s.Eco] = true
+		}
+	}
+	sort.Strings(p.Collections)
+	for e := range seenEco {
+		p.Ecos = append(p.Ecos, e)
+	}
+	sort.Strings(p.Ecos)
+
+	startDen := map[string]int{}
+	endDen := map[string]int{}
+	impStartDen := map[string]int{}
+	impEndDen := map[string]int{}
+	for _, r := range results {
+		for _, e := range p.Ecos {
+			s0, s1 := ecoAt(r, e, from), ecoAt(r, e, to)
+			if len(s0) > 0 {
+				startDen[e]++
+				if hasImps(s0) {
+					impStartDen[e]++
+				}
+			}
+			if len(s1) > 0 {
+				endDen[e]++
+				if hasImps(s1) {
+					impEndDen[e]++
+				}
+			}
+		}
+	}
+
+	collOf := map[string]string{}
+	for _, r := range results {
+		collOf[r.Repo] = r.Collection
+	}
+
+	for _, t := range techs {
+		var endN, startN int
+		colls := map[string]bool{}
+		for _, r := range results {
+			ss := ecoAt(r, t.Eco, to)
+			if len(ss) == 0 {
+				continue
+			}
+			if matchesAny(t, ss) {
+				endN++
+				colls[collOf[r.Repo]] = true
+			}
+			if s0 := ecoAt(r, t.Eco, from); len(s0) > 0 && matchesAny(t, s0) {
+				startN++
+			}
+		}
+		if endN == 0 {
+			continue
+		}
+		m := metric{ID: t.ID, Label: t.Label, Category: t.Category, Slot: t.Slot, Eco: t.Eco, Repos: endN, Denom: endDen[t.Eco]}
+		if endDen[t.Eco] > 0 {
+			m.End = float64(endN) / float64(endDen[t.Eco]) * 100
+		}
+		if startDen[t.Eco] > 0 {
+			m.Start = float64(startN) / float64(startDen[t.Eco]) * 100
+		}
+		m.Growth = m.End - m.Start
+		var impEnd, impStart int
+		for _, r := range results {
+			if ss := ecoAt(r, t.Eco, to); len(ss) > 0 && hasImps(ss) && matchesImps(t, ss) {
+				impEnd++
+			}
+			if ss := ecoAt(r, t.Eco, from); len(ss) > 0 && hasImps(ss) && matchesImps(t, ss) {
+				impStart++
+			}
+		}
+		m.ImpRepos, m.ImpDenom = impEnd, impEndDen[t.Eco]
+		if impEndDen[t.Eco] > 0 {
+			m.ImpEnd = float64(impEnd) / float64(impEndDen[t.Eco]) * 100
+		}
+		if impStartDen[t.Eco] > 0 {
+			m.ImpStart = float64(impStart) / float64(impStartDen[t.Eco]) * 100
+		}
+		m.ImpGrowth = m.ImpEnd - m.ImpStart
+		for c := range colls {
+			m.Collections = append(m.Collections, c)
+		}
+		sort.Strings(m.Collections)
+		p.Techs = append(p.Techs, m)
+	}
+	sort.Slice(p.Techs, func(i, j int) bool { return p.Techs[i].Label < p.Techs[j].Label })
+	return p
+}
+
+func hasImps(ss []sample) bool {
+	for _, s := range ss {
+		if len(s.Imps) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+func (t tech) matchDeps(ds map[string]bool) bool {
+	for _, n := range t.Names {
+		if strings.HasSuffix(n, "*") && strings.HasPrefix(n, "*") {
+			mid := strings.Trim(n, "*")
+			for d := range ds {
+				if strings.Contains(d, mid) {
+					return true
+				}
+			}
+		} else if strings.HasSuffix(n, "*") {
+			p := strings.TrimSuffix(n, "*")
+			for d := range ds {
+				if strings.HasPrefix(d, p) {
+					return true
+				}
+			}
+		} else if ds[n] {
+			return true
+		}
+	}
+	return false
+}
+
+func (t tech) isSelf(name string) bool {
+	if name == "" {
+		return false
+	}
+	for _, n := range t.Names {
+		if n == name {
+			return true
+		}
+	}
+	return false
+}

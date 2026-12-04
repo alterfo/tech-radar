@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Radar — карта проекта</title>
+<style>
+  :root{
+    --bg:#080b10; --panel:#0f151d; --line:#1d2733; --text:#dfe6ee; --dim:#7c8896;
+    --acc:#f0b429; --keep:#3fb950; --risk:#f85149; --gap:#58a6ff; --hold:#8b949e;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+  header{padding:22px 28px 14px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:21px;letter-spacing:-.2px}
+  .sub{color:var(--dim);font-size:12.5px;margin-top:4px}
+  main{padding:18px 28px 40px;max-width:1480px;margin:0 auto}
+  form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+  input,select,button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+  input{flex:1;min-width:340px}
+  input::placeholder{color:#55616e}
+  button{background:#1b2430;cursor:pointer;font-weight:600}
+  button:hover{border-color:#2f3f52}
+  button:disabled{opacity:.5;cursor:default}
+  .hint{color:var(--dim);font-size:12px;margin:6px 0 18px}
+  #status{min-height:20px;font-size:13px;color:var(--acc);margin-bottom:14px}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:22px;align-items:start}
+  @media(max-width:1180px){.wrap{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card h2{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--dim);background:#0d131a}
+  .chip b{color:var(--text);font-weight:600}
+  .chip.risk b{color:var(--risk)} .chip.keep b{color:var(--keep)} .chip.gap b{color:var(--gap)}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  col.c1{width:32%} col.c2{width:8%} col.c3{width:20%} col.c5{width:7%} col.c6{width:15%} col.c4{width:18%}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  td.num,th.num{text-align:right}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+  .v{font-weight:600}
+  .v.keep{color:var(--keep)} .v.risk{color:var(--risk)} .v.gap{color:var(--gap)} .v.hold{color:var(--hold)}
+  .succ{color:var(--dim);font-size:11px;margin:2px 0 0 15px}
+  .succ.risk{color:var(--risk)}
+  .dim{color:#4d5865}
+  .grp{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding-top:14px}
+  svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:12px;margin-top:8px}
+  .err{color:var(--risk)}
+  .health{display:flex;gap:9px;align-items:center;font-size:12px;color:var(--dim);margin:0 0 16px;flex-wrap:wrap}
+  .hdot{width:8px;height:8px;border-radius:50%;background:var(--keep);flex:none}
+  .hdot.warn{background:var(--acc)} .hdot.bad{background:var(--risk)}
+  .foot{color:#4d5865;font-size:11.5px;margin-top:26px;line-height:1.6}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field.own{flex:1;min-width:340px}
+  .field.own input{width:100%;min-width:0}
+  .field .cap{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+  .field.own .cap{color:var(--acc)}
+  .badge{display:inline-block;font-size:10px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:8px;color:var(--dim);vertical-align:2px}
+  .badge.own{color:var(--acc);border-color:#4a3a12}
+  .note{color:var(--dim);font-size:11.5px;margin:-4px 0 10px;text-transform:none;letter-spacing:0;font-weight:400}
+  .explain{color:#9aa7b8;font-size:12.5px;margin:14px 0 8px;max-width:760px;line-height:1.55}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tab{background:#0d131a;border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:12.5px;color:var(--dim);cursor:pointer}
+  .tab.on{background:#1b2430;color:var(--text);border-color:#2f3f52;font-weight:600}
+  .cb{position:relative}
+  .sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#0d131a;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);max-height:340px;overflow:auto}
+  .sug li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+  .sug li[aria-selected="true"]{background:#17222e}
+  .sug .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sug .mt{color:var(--dim);font-size:11.5px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+  .eco{font-size:10px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:#9aa7b8}
+  .eco.js{color:#e8d44d;border-color:#3d3a1c} .eco.go{color:#4fc3f7;border-color:#1c3340}
+  .eco.rust{color:#e0a07a;border-color:#3d2a20} .eco.java{color:#e07a5f;border-color:#3d221c}
+  .eco.python{color:#6aa9e9;border-color:#1d2c40} .eco.c{color:#9aa7b8}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tech Radar</h1>
+  <div class="sub" id="sub">карта твоего проекта рядом с опенсорсом той же сферы</div>
+</header>
+<main>
+  <div class="health" id="health"></div>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab on" data-mode="own">Свои репозитории</button>
+    <button type="button" class="tab" data-mode="set">Готовый набор</button>
+  </div>
+  <form id="form">
+    <label class="field" id="f-set" hidden><span class="cap">готовый набор</span>
+      <select id="set"></select></label>
+    <label class="field own" id="f-own"><span class="cap">1 · твои репозитории</span>
+      <div class="cb">
+        <input id="target" placeholder="начни вводить: mui, gin, pandas" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+        <ul class="sug" id="sug" role="listbox" hidden></ul>
+      </div></label>
+    <label class="field" id="f-sphere"><span class="cap">2 · отрасль для сравнения</span>
+      <select id="sphere"></select></label>
+    <button id="go" type="submit">Построить</button>
+  </form>
+  <div class="explain">Введи свои репозитории или выбери готовый набор. Сервис покажет, какие технологии растут, а какие уходят.</div>
+  <div class="hint">Поддерживаются манифесты: package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, CMakeLists.txt, configure.ac. До 20 репозиториев.</div>
+  <div id="status"></div>
+  <div id="out"></div>
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+const ECO={js:["JS / TS","#e8d44d"],go:["Go","#4fc3f7"],rust:["Rust","#e0a07a"],java:["Java","#e07a5f"],python:["Python","#6aa9e9"],c:["C / C++","#9aa7b8"]};
+const SLOT={runtime:"рантайм",lang:"язык",ui:"UI",meta:"метафреймворк",server:"сервер",state:"состояние",orm:"ORM",cache:"кэш",test:"тесты",e2e:"e2e",bundler:"сборка",http:"HTTP",validation:"валидация",styling:"стили",lint:"линт",config:"конфиг",ai:"AI",logging:"логи",cli:"CLI",rpc:"RPC",obs:"наблюдаемость",json:"JSON",async:"асинхронность",data:"данные",ml:"ML",errors:"ошибки",time:"время",build:"сборка",cloud:"облако",templ:"шаблоны",lib:"библиотека",pkg:"пакетный менеджер"};
+const V={keep:["растёт","keep"],risk:["риск","risk"],gap:["пробел","gap"],hold:["стабильно","hold"],local:["нет в сфере","hold"]};
+const $=id=>document.getElementById(id);
+let timer=null;
+let mode="own";
+const setSel=$("set");
+const sug=$("sug");
+let sugTimer=null,sugItems=[],sugActive=-1,sugSeq=0;
+const ECONAME={js:"JS / TS",go:"Go",rust:"Rust",java:"Java",python:"Python",c:"C / C++"};
+
+function closeSug(){sug.hidden=true;sug.innerHTML="";sugItems=[];sugActive=-1;$("target").setAttribute("aria-expanded","false");}
+function openSug(){$("target").setAttribute("aria-expanded","true");sug.hidden=false;}
+
+function renderSug(){
+  if(!sugItems.length){closeSug();return;}
+  sug.innerHTML=sugItems.map((it,i)=>{
+    const eco=it.eco?`<span class="eco ${it.eco}">${ECONAME[it.eco]||it.eco}</span>`:"";
+    const where=it.known?sphereRu(it.sphere):(it.stars?`★ ${it.stars}`:"GitHub");
+    return `<li role="option" data-i="${i}" aria-selected="${i===sugActive}">
+      <span class="nm">${escapeHtml(it.full)}</span>
+      <span class="mt">${eco}<span>${escapeHtml(where)}</span></span></li>`;
+  }).join("");
+  openSug();
+}
+
+function askSug(){
+  const seg=$("target").value.split(",").pop().trim();
+  if(seg.length<2){closeSug();return;}
+  const seq=++sugSeq;
+  fetch("/api/suggest?q="+encodeURIComponent(seg)).then(r=>r.json()).then(d=>{
+    if(seq!==sugSeq)return;
+    sugItems=d.items||[];
+    sugActive=sugItems.length?0:-1;
+    renderSug();
+  }).catch(()=>{});
+}
+
+function pick(full){
+  const parts=$("target").value.split(",");
+  parts[parts.length-1]=full;
+  $("target").value=parts.map(p=>p.trim()).filter(Boolean).join(", ");
+  closeSug();
+  $("target").focus();
+}
+
+$("target").addEventListener("input",()=>{clearTimeout(sugTimer);sugTimer=setTimeout(askSug,220);});
+$("target").addEventListener("focus",()=>{if($("target").value.trim().length>=2)askSug();});
+$("target").addEventListener("blur",()=>{setTimeout(closeSug,140);});
+$("target").addEventListener("keydown",e=>{
+  if(sug.hidden)return;
+  if(e.key==="ArrowDown"){e.preventDefault();sugActive=(sugActive+1)%sugItems.length;renderSug();}
+  else if(e.key==="ArrowUp"){e.preventDefault();sugActive=(sugActive-1+sugItems.length)%sugItems.length;renderSug();}
+  else if(e.key==="Enter"){if(sugActive>=0){e.preventDefault();pick(sugItems[sugActive].full);}}
+  else if(e.key==="Escape"){closeSug();}
+});
+sug.addEventListener("mousedown",e=>{
+  const li=e.target.closest("li[data-i]");
+  if(!li)return;
+  e.preventDefault();
+  pick(sugItems[+li.dataset.i].full);
+});
+const qs=new URLSearchParams(location.search);
+const SPH={};
+
+function health(){
+  fetch("/api/health").then(r=>r.json()).then(h=>{
+    const g=h.github||{};
+    const rem=g.known?g.remaining:-1;
+    const cls=rem<0?"warn":rem<20?"bad":rem<200?"warn":"ok";
+    const lim=(g.limit||0)>0?`/${g.limit}`:"";
+    const gh=rem<0?"GitHub: лимит неизвестен":`GitHub: осталось ${rem}${lim}`;
+    const err=(h.scans_err||0);
+    const errEl=err?`<span class="hdot bad"></span><span>ошибок ${err}</span>`:`<span class="hdot ok"></span><span>ошибок нет</span>`;
+    const last=h.last_error?`<span title="${escapeHtml(h.last_error.text)}">последняя: ${escapeHtml(h.last_error.text.slice(0,70))}</span>`:"";
+    $("health").innerHTML=`<span class="hdot ${cls}"></span><span>сервис ок</span>
+      <span>·</span><span>${gh}</span>
+      <span>·</span><span>очередь ${h.queued||0}</span>
+      <span>·</span><span>сканов ${h.scans||0}</span>
+      <span>·</span>${errEl}${last}`;
+  }).catch(()=>{
+    $("health").innerHTML=`<span class="hdot bad"></span><span>сервис не отвечает</span>`;
+  });
+}
+health();
+setInterval(health,60000);
+const SPHERE_RU={
+  "AI":["AI и агенты","LLM-приложения, SDK, агентные фреймворки"],
+  "Backend":["Бэкенд","серверные фреймворки, ORM, очереди"],
+  "Build tools":["Сборка","бандлеры, компиляторы, менеджеры пакетов"],
+  "Data and ML":["Данные и ML","pandas, torch, пайплайны, ноутбуки"],
+  "Databases":["Базы данных","SQL, key-value, аналитические движки"],
+  "Dev tools":["Чем пишут код","редакторы, линтеры, CLI-утилиты"],
+  "Systems":["Системный софт","серверы, прокси, сети, C/C++ библиотеки"],
+  "Testing":["Тестирование","юнит-тесты, e2e, моки"],
+  "UI kits":["UI-компоненты","дизайн-системы и компонентные библиотеки"],
+  "Web frameworks":["Веб-фреймворки","SSR, роутинг, серверный рендеринг"]
+};
+const sphereRu=n=>(SPHERE_RU[n]||[n,""])[0];
+
+fetch("/api/spheres").then(r=>r.json()).then(d=>{
+  d.spheres.forEach(s=>SPH[s]=d.repos[s]||0);
+  setSel.innerHTML=d.spheres.map(s=>`<option value="${s}">${sphereRu(s)} · ${d.repos[s]||0} репозиториев</option>`).join("");
+  $("sphere").innerHTML=d.spheres.map(s=>`<option value="${s}">${sphereRu(s)}</option>`).join("");
+  if(qs.get("q")&&!qs.get("target")){$("target").value=qs.get("q");setTimeout(askSug,300);}
+  if(qs.get("mode")==="set"){
+    [...document.querySelectorAll(".tab")].find(t=>t.dataset.mode==="set").click();
+    if(qs.get("sphere")&&[...setSel.options].some(o=>o.value===qs.get("sphere")))setSel.value=qs.get("sphere");
+    setTimeout(()=>$("form").dispatchEvent(new Event("submit")),300);
+  }
+  if(qs.get("target")){
+    $("target").value=qs.get("target");
+    if(qs.get("sphere")&&[...$("sphere").options].some(o=>o.value===qs.get("sphere"))) $("sphere").value=qs.get("sphere");
+    if(qs.get("focus")){$("target").focus();setTimeout(askSug,400);}
+    $("form").dispatchEvent(new Event("submit"));
+  }
+  $("foot").textContent=`Сфера: ${d.spheres.length} наборов, база от ${d.generated}. Свои данные приходят только из публичных манифестов GitHub.`;
+});
+
+$("tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab");
+  if(!b)return;
+  mode=b.dataset.mode;
+  [...document.querySelectorAll(".tab")].forEach(t=>t.classList.toggle("on",t===b));
+  const own=mode==="own";
+  $("f-own").hidden=!own; $("f-sphere").hidden=!own; $("f-set").hidden=own;
+  if(own)$("target").focus();
+});
+
+$("form").onsubmit=e=>{
+  e.preventDefault();
+  clearTimeout(timer);
+  $("out").innerHTML="";
+  $("status").className="";
+  $("status").textContent="ставлю в очередь…";
+  $("go").disabled=true;
+  const own=mode==="own";
+  const body=own?{target:$("target").value,sphere:$("sphere").value}
+                :{sphere:setSel.value,collection:true};
+  fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body)})
+  .then(async r=>({code:r.status,body:await r.json()}))
+  .then(({code,body})=>{
+    if(code!==200){throw new Error(body.error||("ошибка "+code));}
+    poll(body.id);
+  })
+  .catch(err=>{fail(err.message);});
+};
+
+function fail(msg){
+  $("go").disabled=false;
+  $("status").className="err";
+  $("status").textContent=msg;
+}
+
+function poll(id){
+  fetch("/api/job?id="+encodeURIComponent(id)).then(r=>r.json()).then(j=>{
+    if(j.state==="queued"||j.state==="running"){
+      $("status").textContent=(j.step||"сканирую")+"…";
+      timer=setTimeout(()=>poll(id),1200);
+      return;
+    }
+    $("go").disabled=false;
+    if(j.state==="error"){fail(j.error||"не получилось");return;}
+    if(!j.result){fail("пустой ответ сервера");return;}
+    const isSet=(j.result.target||"").startsWith("готовый набор");
+    $("status").textContent=`готово за ${j.result.elapsed}. ${isSet?"Репозиториев в наборе":"Твоих репозиториев"}: ${j.result.repos}.`;
+    health();
+    render(j.result);
+  }).catch(()=>{timer=setTimeout(()=>poll(id),2000);});
+}
+
+function render(r){
+  const isSet=(r.target||"").startsWith("готовый набор");
+  const rows=r.rows||[];
+  const sphere=r.sphereMetrics||[];
+  const slotKey=t=>t.eco+"|"+t.slot;
+  const bySlot={};
+  sphere.forEach(t=>{(bySlot[slotKey(t)]=bySlot[slotKey(t)]||[]).push(t)});
+  const successor=t=>{
+    const peers=(bySlot[slotKey(t)]||[]).filter(x=>x.id!==t.id&&x.growth>0);
+    peers.sort((a,b)=>b.growth-a.growth);
+    return peers[0]||null;
+  };
+  const cnt=v=>rows.filter(x=>x.verdict===v).length;
+  const chips=`<div class="chips">
+    ${cnt("risk")?`<span class="chip risk">риск <b>${cnt("risk")}</b></span>`:""}
+    ${cnt("keep")?`<span class="chip keep">растёт <b>${cnt("keep")}</b></span>`:""}
+    ${cnt("gap")?`<span class="chip gap">пробел <b>${cnt("gap")}</b></span>`:""}
+    <span class="chip">${isSet?"всего":"всего у тебя"} <b>${(r.mine||[]).length}</b></span>
+  </div>`;
+
+  const order=["risk","keep","gap","hold","local"];
+  const groups=order.map(v=>{
+    const items=rows.filter(x=>x.verdict===v);
+    if(!items.length)return "";
+    const title={risk:"сфера уходит — риск",keep:"сфера растёт — совпало",gap:"сфера растёт — у тебя нет",hold:"нейтрально",local:"вне сравнения"}[v];
+    return `<tr><td colspan="6" class="grp">${title}</td></tr>`+items.map(x=>{
+      const eco=ECO[x.eco]||["?","#888"];
+      const succ=x.growth<0?successor(x):null;
+      const codeFading=x.impDenom>0&&x.impGrowth<=-5&&x.growth>-2;
+      const codeCell=x.impDenom>0?`${x.impStart.toFixed(0)}→${x.impEnd.toFixed(0)} <span class="${x.impGrowth>0?"keep":x.impGrowth<0?"risk":""}">${x.impGrowth>0?"+":""}${x.impGrowth.toFixed(0)}</span>`:`<span class="dim" title="мало репозиториев с выборкой кода">—</span>`;
+      const codeNote=codeFading?`<div class="succ risk">исчезает из кода</div>`:"";
+      return `<tr>
+        <td><span class="dot" style="background:${eco[1]}"></span>${x.label}${succ?`<div class="succ">→ ${succ.label} ${succ.growth>0?"+":""}${succ.growth.toFixed(0)} п.п.</div>`:""}</td>
+        <td class="num">${x.mine||"—"}</td>
+        <td class="num">${x.start.toFixed(0)}% → ${x.end.toFixed(0)}%</td>
+        <td class="num ${x.growth>0?"keep":x.growth<0?"risk":""}">${x.growth>0?"+":""}${x.growth.toFixed(0)}</td>
+        <td class="num">${codeCell}${codeNote}</td>
+        <td class="num v ${x.verdict}">${V[x.verdict][0]}</td>
+      </tr>`;
+    }).join("");
+  }).join("");
+
+  const leftTitle=isSet?`Готовый набор · ${escapeHtml(sphereRu(r.sphere))}<span class="badge">${r.repos} репозиториев из базы</span>`
+                       :`Твои репозитории · ${escapeHtml(r.target)}<span class="badge own">свои данные</span>`+(r.pkgs>0?`<span class="badge">монорепо · ${r.pkgs} манифестов</span>`:"");
+  const leftNote=isSet?"Радар по набору открытых проектов, без твоих репозиториев."
+                      :(r.pkgs>0?"Сканирую корневой манифест и манифесты пакетов монорепозитория."
+                                :"Сканирую манифесты этих репозиториев.");
+  const chartTitle=isSet?"Все репозитории набора · "+escapeHtml(sphereRu(r.sphere))
+                           :"Демо-сфера · "+escapeHtml(sphereRu(r.sphere));
+  const chartBadge=isSet?`<span class="badge">${r.repos} репозиториев</span>`
+                        :`<span class="badge">${SPH[r.sphere]||0} чужих репозиториев</span>`;
+  const chartNote=isSet?`Каждая точка — технология в отобранных репозиториях. Кольцо — есть у тебя.`
+                       :`Что внутри: ${escapeHtml((SPHERE_RU[r.sphere]||["",""])[1])}. С ними и сравниваем.`;
+  const rightCard=`<div class="card">
+      <h2>${chartTitle}${chartBadge}</h2>
+      <div class="note">${chartNote}</div>
+      <div id="chart"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--keep)"></span>сфера растёт</span>
+        <span><span class="dot" style="background:var(--risk)"></span>сфера уходит</span>
+        <span><span class="dot" style="background:var(--hold)"></span>стабильно</span>
+        <span>кольцо — ${isSet?"есть в наборе":"есть у тебя"}</span>
+      </div>
+    </div>`;
+  $("out").innerHTML=`${chips}
+  <div class="wrap">
+    <div class="card">
+      <h2>${leftTitle}</h2>
+      <div class="note">${leftNote}</div>
+      <table>
+        <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c5"><col class="c6"><col class="c4"></colgroup>
+        <tr><th>Технология</th><th class="num">Реп.</th><th class="num">Манифест</th><th class="num">Δ</th><th class="num">В коде</th><th class="num">Вывод</th></tr>
+        ${groups||`<tr><td colspan="6" style="color:var(--dim)">Совпадений со сферой нет</td></tr>`}
+      </table>
+      ${r.failed&&r.failed.length?`<div class="hint" style="margin:12px 0 0">Без манифестов: ${escapeHtml(r.failed.join(", "))}</div>`:""}
+    </div>
+    <div>
+    ${rightCard}
+    <div class="card" style="margin-top:${isSet?"0":"14px"}">
+      <h2>Слоты · кто вместо</h2>
+      <div class="note">${isSet?"Замена считается по этому же набору.":"Замена считается по репозиториям демо-сферы, не по твоим."}</div>
+      ${slotTable(bySlot)}
+    </div>
+    </div>
+  </div>`;
+  radar(r.sphereMetrics&&r.sphereMetrics.length?r.sphereMetrics:rows, new Set((r.mine||[]).map(t=>t.id)));
+}
+
+function slotTable(bySlot){
+  const rows=[];
+  Object.entries(bySlot).forEach(([k,list])=>{
+    const alive=list.filter(t=>t.end>0||t.growth!==0);
+    if(alive.length<2) return;
+    const lead=alive.slice().sort((a,b)=>b.end-a.end)[0];
+    const grow=alive.slice().sort((a,b)=>b.growth-a.growth)[0];
+    const fall=alive.slice().sort((a,b)=>a.growth-b.growth)[0];
+    if(grow.growth<3) return;
+    if(fall.id===grow.id||fall.growth>=0) return;
+    rows.push({slot:lead.slot,eco:lead.eco,lead,grow,fall});
+  });
+  rows.sort((a,b)=>(b.grow.growth-b.fall.growth)-(a.grow.growth-a.fall.growth));
+  if(!rows.length) return `<div style="color:var(--dim);font-size:12.5px">В этой сфере пока нет пар технологий одного назначения.</div>`;
+  return `<table><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup>
+    <tr><th>Назначение</th><th>Растёт</th><th>Сдаёт</th></tr>`+
+    rows.slice(0,10).map(x=>`<tr>
+      <td>${SLOT[x.slot]||x.slot}</td>
+      <td><span class="dot" style="background:${(ECO[x.grow.eco]||["","#888"])[1]}"></span>${x.grow.label} <span class="keep">+${x.grow.growth.toFixed(0)}</span></td>
+      <td><span class="dot" style="background:${(ECO[x.fall.eco]||["","#888"])[1]}"></span>${x.fall.label} <span class="risk">${x.fall.growth.toFixed(0)}</span></td>
+    </tr>`).join("")+`</table>`;
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function radar(rows,mineSet){
+  const W=520,H=400,M={l:44,r:14,t:16,b:38};
+  const data=rows.slice().sort((a,b)=>b.repos-a.repos);
+  if(!data.length){
+    $("chart").innerHTML='<div style="color:var(--dim);font-size:12.5px;padding:24px 0">Недостаточно данных для диаграммы.</div>';
+    return;
+  }
+  const ns="http://www.w3.org/2000/svg";
+  const el=(n,a={})=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`});
+  const iw=W-M.l-M.r, ih=H-M.t-M.b;
+  const maxAbs=Math.max(10,Math.ceil(Math.max(...data.map(t=>Math.abs(t.growth)),1)/10)*10);
+  const x=p=>M.l+p/100*iw, y=g=>M.t+(maxAbs-g)/(2*maxAbs)*ih;
+  for(let p=0;p<=100;p+=25){
+    svg.appendChild(el("line",{x1:x(p),y1:M.t,x2:x(p),y2:M.t+ih,stroke:"#182029"}));
+    const t=el("text",{x:x(p),y:H-14,"text-anchor":"middle",fill:"#5b6673","font-size":10});
+    t.textContent=p+"%"; svg.appendChild(t);
+  }
+  for(const g of [-maxAbs,-maxAbs/2,0,maxAbs/2,maxAbs]){
+    svg.appendChild(el("line",{x1:M.l,y1:y(g),x2:M.l+iw,y2:y(g),stroke:"#182029"}));
+    const t=el("text",{x:M.l-7,y:y(g)+3,"text-anchor":"end",fill:"#5b6673","font-size":10});
+    t.textContent=(g>0?"+":"")+g.toFixed(0); svg.appendChild(t);
+  }
+  svg.appendChild(el("line",{x1:M.l,y1:y(0),x2:M.l+iw,y2:y(0),stroke:"#232f3d","stroke-dasharray":"3 3"}));
+  const labels=[];
+  data.forEach(t=>{
+    const c=t.growth>=8?"#3fb950":t.growth<=-5?"#f85149":"#8b949e";
+    const cx=x(t.end), cy=y(t.growth), r=3.5+Math.min(4,Math.log2((t.repos||1)+1));
+    svg.appendChild(el("circle",{cx,cy,r:r+2,fill:c,opacity:".14"}));
+    svg.appendChild(el("circle",{cx,cy,r,fill:c,opacity:".92"}));
+    if(mineSet.has(t.id)){
+      svg.appendChild(el("circle",{cx,cy,r:r+4,fill:"none",stroke:"#e6edf3","stroke-width":"1.3",opacity:".9"}));
+      labels.push({t,cx,cy,r});
+    }
+  });
+  const placed=[];
+  const free=(x0,y0,w,h)=>!placed.some(r=>x0<r.x+r.w&&x0+w>r.x&&y0<r.y+r.h&&y0+h>r.y);
+  labels.slice(0,12).forEach(({t,cx,cy,r})=>{
+    const w=t.label.length*5.6+2, h=11;
+    const tries=[[cx-w/2,cy-r-14,"middle",cx,cy-r-5],[cx-w/2,cy+r+3,"middle",cx,cy+r+12],
+                 [cx+r+4,cy-5,"start",cx+r+4,cy+4],[cx-r-4-w,cy-5,"end",cx-r-4,cy+4]];
+    for(const [bx,by,anchor,tx,ty] of tries){
+      if(free(bx,by,w,h)){
+        placed.push({x:bx,y:by,w,h});
+        const e=el("text",{x:tx,y:ty,"text-anchor":anchor,fill:"#c9d1d9","font-size":10});
+        e.textContent=t.label; svg.appendChild(e); break;
+      }
+    }
+  });
+  const box=$("chart");
+  box.innerHTML=""; box.appendChild(svg);
+}
+</script>
+</body>
+</html>

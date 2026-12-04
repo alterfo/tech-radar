@@ -1,0 +1,18 @@
+# build outputs
+/radar
+/radarsvc
+*.exe
+
+# generated report
+/radar.html
+/data.json
+
+# scan cache
+/.cache/
+
+# local state
+.DS_Store
+*.log
+*.local
+.env
+.env.*
