@@ -156,3 +156,34 @@ func TestTokenFromFile(t *testing.T) {
 		t.Fatalf("missing file token = %q, want empty", got)
 	}
 }
+
+func TestClassify(t *testing.T) {
+	repl := &metric{ID: "vitest", Label: "Vitest", Growth: 20}
+	cases := []struct {
+		name string
+		m    metric
+		want string
+	}{
+		{"standard", metric{End: 70, Growth: 1}, "standard"},
+		{"removed with replacement", metric{End: 20, Growth: -8, ImpDenom: 20, ImpGrowth: -10}, "removed"},
+		{"removed by manifests only", metric{End: 20, Growth: -14}, "removed"},
+		{"fading, manifests hold", metric{End: 40, Growth: -1, ImpDenom: 20, ImpGrowth: -9}, "fading"},
+		{"rising", metric{End: 20, Growth: 9}, "rising"},
+		{"niche", metric{End: 20, Growth: 1}, "niche"},
+	}
+	for _, c := range cases {
+		got, action := classify(c.m, repl)
+		if got != c.want {
+			t.Errorf("%s: state = %q, want %q", c.name, got, c.want)
+		}
+		if action == "" {
+			t.Errorf("%s: empty action", c.name)
+		}
+	}
+	if st, _ := classify(metric{End: 20, Growth: -8, ImpDenom: 20, ImpGrowth: -10}, repl); st != "removed" {
+		t.Errorf("state = %q", st)
+	}
+	if st, _ := classify(metric{End: 20, Growth: -8}, nil); st != "removed" {
+		t.Errorf("removed without replacement = %q", st)
+	}
+}

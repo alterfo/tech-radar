@@ -34,6 +34,10 @@ type metric struct {
 	ImpFiles    int      `json:"impFiles"`
 	Adopters    []string `json:"adopters,omitempty"`
 	Collections []string `json:"collections"`
+	State       string   `json:"state"`
+	Action      string   `json:"action"`
+	Replacement string   `json:"replacement,omitempty"`
+	ReplGrowth  float64  `json:"replGrowth,omitempty"`
 }
 
 type payload struct {
@@ -238,7 +242,56 @@ func compute(results []repoResult, from, to time.Time) payload {
 		p.Techs = append(p.Techs, m)
 	}
 	sort.Slice(p.Techs, func(i, j int) bool { return p.Techs[i].Label < p.Techs[j].Label })
+	classifyMetrics(p.Techs)
 	return p
+}
+
+const stateStandard = "standard"
+
+func classifyMetrics(ms []metric) {
+	bySlot := map[string][]int{}
+	for i := range ms {
+		k := ms[i].Eco + "|" + ms[i].Slot
+		bySlot[k] = append(bySlot[k], i)
+	}
+	for i := range ms {
+		m := &ms[i]
+		var repl *metric
+		if m.Growth < 0 || m.ImpGrowth < 0 {
+			best := -1e9
+			for _, j := range bySlot[m.Eco+"|"+m.Slot] {
+				c := &ms[j]
+				if c.ID == m.ID || c.Growth < 3 || c.End < 3 {
+					continue
+				}
+				if c.Growth > best {
+					best, repl = c.Growth, c
+				}
+			}
+		}
+		m.State, m.Action = classify(*m, repl)
+		if repl != nil && (m.State == "removed" || m.State == "fading") {
+			m.Replacement, m.ReplGrowth = repl.Label, repl.Growth
+		}
+	}
+}
+
+func classify(m metric, repl *metric) (string, string) {
+	codeFalls := m.ImpDenom >= 3 && m.ImpGrowth <= -5
+	switch {
+	case codeFalls && m.Growth > -5:
+		return "fading", "не добавлять новое"
+	case m.Growth <= -5:
+		if repl != nil {
+			return "removed", "заменить"
+		}
+		return "removed", "убрать"
+	case m.End >= 50 && m.Growth > -5:
+		return stateStandard, "оставить"
+	case m.Growth >= 8 && m.End >= 10:
+		return "rising", "можно брать"
+	}
+	return "niche", "по ситуации"
 }
 
 func hasImps(ss []sample) bool {

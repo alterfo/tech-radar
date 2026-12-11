@@ -199,7 +199,7 @@ func (s *scanner) run(p *pendingJob) {
 	}
 	s.set(p, "running", "сравниваю со сферой")
 	mine := projectTechs(results, s.to)
-	res := join(p.sphere, s.base, mine, okRepos, failed, ecos, time.Since(started).Round(time.Second).String())
+	res := join(p.sphere, s.base, mine, okRepos, failed, ecos, time.Since(started).Round(time.Second).String(), p.collection)
 	res.Pkgs = pkgs
 	res.Target = strings.Join(p.targets, ", ")
 	if p.collection {
@@ -210,7 +210,7 @@ func (s *scanner) run(p *pendingJob) {
 		oldDates := spread(s.from, p.compareTo, 7)
 		oldResults := scanAll([]collection{{Name: p.sphere, Repos: p.targets}}, 4, false, oldDates)
 		oldMine := projectTechs(oldResults, p.compareTo)
-		oldRes := join(p.sphere, s.base, oldMine, okRepos, nil, ecos, "")
+		oldRes := join(p.sphere, s.base, oldMine, okRepos, nil, ecos, "", p.collection)
 		res.CompareTo = p.compareTo.Format("2006-01-02")
 		res.Compare = diffRows(oldRes.Rows, res.Rows)
 	}

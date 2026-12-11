@@ -44,6 +44,11 @@
   .succ{color:var(--dim);font-size:11px;margin:2px 0 0 15px}
   .succ.risk{color:var(--risk)}
   .dim{color:#4d5865}
+  .actline{font-size:11.5px;color:#8b949e;margin-top:2px}
+  td.v{font-size:12.5px}
+  td.v.removed,td.v.fading{color:var(--risk)}
+  td.v.standard,td.v.rising{color:var(--keep)}
+  td.v.absent{color:var(--gap)}
   .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .act{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;color:#c9d1d9;background:#161b22;text-decoration:none;cursor:pointer}
   .act:hover{border-color:#3d4757;color:#e6edf3}
@@ -120,8 +125,13 @@
 <script>
 const ECO={js:["JS / TS","#e8d44d"],go:["Go","#4fc3f7"],rust:["Rust","#e0a07a"],java:["Java","#e07a5f"],python:["Python","#6aa9e9"],c:["C / C++","#9aa7b8"]};
 const SLOT={runtime:"рантайм",lang:"язык",ui:"UI",meta:"метафреймворк",server:"сервер",state:"состояние",orm:"ORM",cache:"кэш",test:"тесты",e2e:"e2e",bundler:"сборка",http:"HTTP",validation:"валидация",styling:"стили",lint:"линт",config:"конфиг",ai:"AI",logging:"логи",cli:"CLI",rpc:"RPC",obs:"наблюдаемость",json:"JSON",async:"асинхронность",data:"данные",ml:"ML",errors:"ошибки",time:"время",build:"сборка",cloud:"облако",templ:"шаблоны",lib:"библиотека",pkg:"пакетный менеджер"};
-const V={keep:["растёт","keep"],risk:["риск","risk"],gap:["пробел","gap"],hold:["стабильно","hold"],local:["нет в сфере","hold"]};
+const V={removed:["выпиливается","risk"],fading:["уходит тихо","risk"],absent:["нет у тебя","gap"],
+  standard:["стандарт","keep"],rising:["приходит","keep"],niche:["ниша","hold"],local:["вне сферы","hold"]};
 const $=id=>document.getElementById(id);
+window.addEventListener("error",function(ev){
+  var o=document.getElementById("out");
+  if(o&&!o.innerHTML){o.textContent="Ошибка отрисовки: "+(ev.message||"?")+" @"+(ev.filename||"")+":"+(ev.lineno||0);}
+});
 let timer=null;
 let mode="own";
 const setSel=$("set");
@@ -228,14 +238,14 @@ fetch("/api/spheres").then(r=>r.json()).then(d=>{
     if(qs.get("sphere")&&[...setSel.options].some(o=>o.value===qs.get("sphere")))setSel.value=qs.get("sphere");
     setTimeout(()=>$("form").dispatchEvent(new Event("submit")),300);
   }
-  if(qs.get("mode")==="changes"){
-    [...document.querySelectorAll(".tab")].find(t=>t.dataset.mode==="changes").click();
-  }
   if(qs.get("target")){
     $("target").value=qs.get("target");
     if(qs.get("sphere")&&[...$("sphere").options].some(o=>o.value===qs.get("sphere"))) $("sphere").value=qs.get("sphere");
     if(qs.get("focus")){$("target").focus();setTimeout(askSug,400);}
-    $("form").dispatchEvent(new Event("submit"));
+    setTimeout(()=>$("form").dispatchEvent(new Event("submit")),250);
+  }
+  if(qs.get("mode")==="changes"){
+    [...document.querySelectorAll(".tab")].find(t=>t.dataset.mode==="changes").click();
   }
   $("foot").textContent=`Сфера: ${d.spheres.length} наборов, база от ${d.generated}. Свои данные приходят только из публичных манифестов GitHub.`;
 });
@@ -336,40 +346,48 @@ function render(r){
     return peers[0]||null;
   };
   const cnt=v=>rows.filter(x=>x.verdict===v).length;
+  const chip=(v,cls)=>cnt(v)?`<span class="chip ${cls}">${V[v][0]} <b>${cnt(v)}</b></span>`:"";
   const chips=`<div class="chips">
-    ${cnt("risk")?`<span class="chip risk">риск <b>${cnt("risk")}</b></span>`:""}
-    ${cnt("keep")?`<span class="chip keep">растёт <b>${cnt("keep")}</b></span>`:""}
-    ${cnt("gap")?`<span class="chip gap">пробел <b>${cnt("gap")}</b></span>`:""}
-    <span class="chip">${isSet?"всего":"всего у тебя"} <b>${(r.mine||[]).length}</b></span>
+    ${chip("removed","risk")}${chip("fading","risk")}${chip("absent","gap")}
+    ${chip("standard","keep")}${chip("rising","keep")}${chip("niche","")}
+    <span class="chip">${isSet?"всего":"всего у тебя"} <b>${isSet?rows.length:(r.mine||[]).length}</b></span>
   </div>`;
 
-  const order=["risk","keep","gap","hold","local"];
+  const order=["removed","fading","absent","standard","rising","niche","local"];
+  const titles={
+    removed:"Выпиливается — есть замена",
+    fading:"Уходит тихо — манифест ещё держит, код уже нет",
+    absent:"Нет у тебя, а в сфере это норма",
+    standard:"Стандарт — так у большинства",
+    rising:"Приходит — растёт, но пока не стандарт",
+    niche:"Ниша — редко и стабильно",
+    local:"Вне сравнения — такой технологии в сфере нет"
+  };
   const groups=order.map(v=>{
     const items=rows.filter(x=>x.verdict===v);
     if(!items.length)return "";
-    const title={risk:"сфера уходит — риск",keep:"сфера растёт — совпало",gap:"сфера растёт — у тебя нет",hold:"нейтрально",local:"вне сравнения"}[v];
+    const title=titles[v];
     return `<tr><td colspan="6" class="grp">${title}</td></tr>`+items.map(x=>{
       const eco=ECO[x.eco]||["?","#888"];
-      const succ=x.growth<0?successor(x):null;
-      const codeFading=x.impDenom>0&&x.impGrowth<=-5&&x.growth>-2;
-      const codeCell=x.impDenom>0?`${x.impStart.toFixed(0)}→${x.impEnd.toFixed(0)} <span class="${x.impGrowth>0?"keep":x.impGrowth<0?"risk":""}">${x.impGrowth>0?"+":""}${x.impGrowth.toFixed(0)}</span>`:`<span class="dim" title="мало репозиториев с выборкой кода">—</span>`;
-      const codeNote=codeFading?`<div class="succ risk">исчезает из кода</div>`:"";
+      const filesNote=x.impFiles>0?`<div class="succ">${x.impFiles} файлов</div>`:"";
+      const codeCell=x.impDenom>0?`${x.impStart.toFixed(0)}→${x.impEnd.toFixed(0)} <span class="${x.impGrowth>0?"keep":x.impGrowth<0?"risk":""}">${x.impGrowth>0?"+":""}${x.impGrowth.toFixed(0)}</span>${filesNote}`:`<span class="dim" title="мало репозиториев с выборкой кода">—</span>`;
+      const repl=x.replacement?`<div class="succ">вместо него: ${escapeHtml(x.replacement)}${x.replGrowth>0?` +${x.replGrowth.toFixed(0)} п.п.`:""}</div>`:"";
+      const action=x.action?`<div class="actline">${escapeHtml(x.action)}</div>`:"";
       return `<tr>
-        <td><span class="dot" style="background:${eco[1]}"></span>${x.label}${succ?`<div class="succ">→ ${succ.label} ${succ.growth>0?"+":""}${succ.growth.toFixed(0)} п.п.</div>`:""}</td>
+        <td><span class="dot" style="background:${eco[1]}"></span>${x.label}${repl}</td>
         <td class="num">${x.mine||"—"}</td>
         <td class="num">${x.start.toFixed(0)}% → ${x.end.toFixed(0)}%</td>
         <td class="num ${x.growth>0?"keep":x.growth<0?"risk":""}">${x.growth>0?"+":""}${x.growth.toFixed(0)}</td>
-        <td class="num">${codeCell}${codeNote}</td>
-        <td class="num v ${x.verdict}">${V[x.verdict][0]}</td>
+        <td class="num">${codeCell}</td>
+        <td class="v ${x.verdict}">${V[x.verdict][0]}${action}</td>
       </tr>`;
     }).join("");
   }).join("");
 
   const leftTitle=isSet?`Готовый набор · ${escapeHtml(sphereRu(r.sphere))}<span class="badge">${r.repos} репозиториев из базы</span>`
                        :`Твои репозитории · ${escapeHtml(r.target)}<span class="badge own">свои данные</span>`+(r.pkgs>0?`<span class="badge">монорепо · ${r.pkgs} манифестов</span>`:"");
-  const leftNote=isSet?"Радар по набору открытых проектов, без твоих репозиториев."
-                      :(r.pkgs>0?"Сканирую корневой манифест и манифесты пакетов монорепозитория."
-                                :"Сканирую манифесты этих репозиториев.");
+  const leftNote=isSet?`Радар по набору открытых проектов: доля репозиториев, где технология есть в манифесте и в коде.`
+                      :`«Сейчас» — сколько твоих репозиториев используют технологию. «Сфера» — доля репозиториев сферы, с ними и сравниваем.`+(r.pkgs>0?" Читаю и пакеты монорепозитория.":"");
   const chartTitle=isSet?"Все репозитории набора · "+escapeHtml(sphereRu(r.sphere))
                            :"Демо-сфера · "+escapeHtml(sphereRu(r.sphere));
   const chartBadge=isSet?`<span class="badge">${r.repos} репозиториев</span>`
@@ -381,9 +399,11 @@ function render(r){
       <div class="note">${chartNote}</div>
       <div id="chart"></div>
       <div class="legend">
-        <span><span class="dot" style="background:var(--keep)"></span>сфера растёт</span>
-        <span><span class="dot" style="background:var(--risk)"></span>сфера уходит</span>
-        <span><span class="dot" style="background:var(--hold)"></span>стабильно</span>
+        <span><span class="dot" style="background:#3fb950"></span>стандарт</span>
+        <span><span class="dot" style="background:#58a6ff"></span>приходит</span>
+        <span><span class="dot" style="background:#d29922"></span>уходит тихо</span>
+        <span><span class="dot" style="background:#f85149"></span>выпиливается</span>
+        <span><span class="dot" style="background:#8b949e"></span>ниша</span>
         <span>кольцо — ${isSet?"есть в наборе":"есть у тебя"}</span>
       </div>
     </div>`;
@@ -393,8 +413,8 @@ function render(r){
       <h2>${leftTitle}</h2>
       <div class="note">${leftNote}</div>
       <table>
-        <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c5"><col class="c6"><col class="c4"></colgroup>
-        <tr><th>Технология</th><th class="num">Реп.</th><th class="num">Манифест</th><th class="num">Δ</th><th class="num">В коде</th><th class="num">Вывод</th></tr>
+        <colgroup><col style="width:29%"><col style="width:8%"><col style="width:17%"><col style="width:7%"><col style="width:15%"><col style="width:24%"></colgroup>
+        <tr><th>Технология</th><th class="num">${isSet?"Реп.":"Сейчас"}</th><th class="num">${isSet?"Манифест":"Сфера"}</th><th class="num">Δ</th><th class="num">В коде</th><th>Решение</th></tr>
         ${groups||`<tr><td colspan="6" style="color:var(--dim)">Совпадений со сферой нет</td></tr>`}
       </table>
       ${r.failed&&r.failed.length?`<div class="hint" style="margin:12px 0 0">Без манифестов: ${escapeHtml(r.failed.join(", "))}</div>`:""}
@@ -508,7 +528,7 @@ function radar(rows,mineSet){
   svg.appendChild(el("line",{x1:M.l,y1:y(0),x2:M.l+iw,y2:y(0),stroke:"#232f3d","stroke-dasharray":"3 3"}));
   const labels=[];
   data.forEach(t=>{
-    const c=t.growth>=8?"#3fb950":t.growth<=-5?"#f85149":"#8b949e";
+    const c=t.state==="standard"?"#3fb950":t.state==="rising"?"#58a6ff":t.state==="fading"?"#d29922":t.state==="removed"?"#f85149":"#8b949e";
     const cx=x(t.end), cy=y(t.growth), r=3.5+Math.min(4,Math.log2((t.repos||1)+1));
     svg.appendChild(el("circle",{cx,cy,r:r+2,fill:c,opacity:".14"}));
     svg.appendChild(el("circle",{cx,cy,r,fill:c,opacity:".92"}));

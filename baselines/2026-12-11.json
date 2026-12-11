@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T03:17:57Z",
+  "generated": "2026-12-11T20:54:24Z",
   "from": "2023-01-01",
   "to": "2026-01-01",
   "ecos": [
@@ -46,7 +46,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "anthropic-py",
@@ -71,7 +73,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "biome",
@@ -92,7 +96,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "black",
@@ -113,7 +119,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "cmake",
@@ -134,7 +142,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "click",
@@ -155,7 +165,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "cypress",
@@ -176,7 +188,11 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Playwright",
+        "replGrowth": 12.5
       },
       {
         "id": "eslint",
@@ -197,7 +213,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "fastapi",
@@ -223,7 +241,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "jest",
@@ -244,7 +264,11 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vitest",
+        "replGrowth": 37.5
       },
       {
         "id": "jinja",
@@ -269,7 +293,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "langchain-py",
@@ -290,7 +316,11 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "OpenAI SDK",
+        "replGrowth": 22.727272727272727
       },
       {
         "id": "llamaindex-py",
@@ -311,7 +341,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "numpy",
@@ -340,7 +372,11 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "pandas",
+        "replGrowth": 27.27272727272727
       },
       {
         "id": "openai-py",
@@ -367,7 +403,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "playwright",
@@ -388,7 +426,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "prettier",
@@ -409,7 +449,11 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "ESLint",
+        "replGrowth": 50
       },
       {
         "id": "pydantic",
@@ -438,7 +482,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "react",
@@ -462,7 +508,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "ruff",
@@ -483,7 +531,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "sqlalchemy",
@@ -509,7 +559,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "swr",
@@ -530,7 +582,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "scipy",
@@ -551,7 +605,11 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "pandas",
+        "replGrowth": 27.27272727272727
       },
       {
         "id": "starlette",
@@ -576,7 +634,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "svelte",
@@ -597,7 +657,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "sveltekit",
@@ -618,7 +680,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "tailwind",
@@ -639,7 +703,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "transformers",
@@ -666,7 +732,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "turbo",
@@ -687,7 +755,11 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vite",
+        "replGrowth": 25
       },
       {
         "id": "typescript",
@@ -708,7 +780,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "typer",
@@ -732,7 +806,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vite",
@@ -753,7 +829,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "vitest",
@@ -774,7 +852,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "zod",
@@ -799,7 +879,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "boto3",
@@ -824,7 +906,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "dotenv",
@@ -845,7 +929,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "flake8",
@@ -866,7 +952,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "httpx",
@@ -895,7 +983,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "mypy",
@@ -916,7 +1006,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "pandas",
@@ -941,7 +1033,11 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "NumPy",
+        "replGrowth": 22.727272727272727
       },
       {
         "id": "pnpm",
@@ -962,7 +1058,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "psycopg",
@@ -983,7 +1081,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pytest",
@@ -1010,7 +1110,9 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "redis-py",
@@ -1031,7 +1133,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "requests",
@@ -1055,7 +1159,11 @@
         ],
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "httpx/aiohttp",
+        "replGrowth": 36.36363636363637
       },
       {
         "id": "undici",
@@ -1076,7 +1184,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "uvicorn",
@@ -1097,7 +1207,9 @@
         "impFiles": 0,
         "collections": [
           "AI"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       }
     ],
     "Backend": [
@@ -1123,7 +1235,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "cobra",
@@ -1144,7 +1258,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "django",
@@ -1168,7 +1284,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "drizzle",
@@ -1192,7 +1310,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "eslint",
@@ -1213,7 +1333,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "express",
@@ -1238,7 +1360,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "gradle",
@@ -1259,7 +1383,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "gson",
@@ -1280,7 +1406,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "junit",
@@ -1301,7 +1429,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "jinja",
@@ -1322,7 +1452,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "joi",
@@ -1343,7 +1475,11 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Zod",
+        "replGrowth": 15.384615384615385
       },
       {
         "id": "log4j",
@@ -1364,7 +1500,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "logback",
@@ -1385,7 +1523,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "maven",
@@ -1406,7 +1546,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "mocha",
@@ -1427,7 +1569,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "mockito",
@@ -1448,7 +1592,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "mongoose",
@@ -1469,7 +1615,11 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "Drizzle",
+        "replGrowth": 7.6923076923076925
       },
       {
         "id": "next",
@@ -1495,7 +1645,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "otelgo",
@@ -1516,7 +1668,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "playwright",
@@ -1537,7 +1691,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "prettier",
@@ -1558,7 +1714,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "promgo",
@@ -1579,7 +1737,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pydantic",
@@ -1603,7 +1763,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "quarkus",
@@ -1624,7 +1786,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "react",
@@ -1650,7 +1814,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "redux",
@@ -1671,7 +1837,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "ruff",
@@ -1692,7 +1860,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "slf4j",
@@ -1713,7 +1883,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "sass",
@@ -1734,7 +1906,11 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Tailwind",
+        "replGrowth": 15.384615384615385
       },
       {
         "id": "spring",
@@ -1755,7 +1931,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "starlette",
@@ -1776,7 +1954,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "tailwind",
@@ -1797,7 +1977,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "tanstack",
@@ -1821,7 +2003,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "turbo",
@@ -1842,7 +2026,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "typescript",
@@ -1863,7 +2049,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "valibot",
@@ -1884,7 +2072,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "aisdk",
@@ -1905,7 +2095,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vite",
@@ -1926,7 +2118,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vitest",
@@ -1947,7 +2141,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "vue",
@@ -1968,7 +2164,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "webpack",
@@ -1989,7 +2187,11 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vite",
+        "replGrowth": 6.293706293706293
       },
       {
         "id": "yarn",
@@ -2010,7 +2212,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "yup",
@@ -2031,7 +2235,11 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "Zod",
+        "replGrowth": 15.384615384615385
       },
       {
         "id": "zod",
@@ -2052,7 +2260,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "axios",
@@ -2073,7 +2283,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "boto3",
@@ -2094,7 +2306,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "dotenv",
@@ -2115,7 +2329,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "grpcgo",
@@ -2136,7 +2352,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "muxgo",
@@ -2157,7 +2375,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "jsoniter",
@@ -2178,7 +2398,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "logrus",
@@ -2199,7 +2421,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pgjs",
@@ -2220,7 +2444,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pgx",
@@ -2241,7 +2467,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pnpm",
@@ -2262,7 +2490,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "psycopg",
@@ -2283,7 +2513,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pytest",
@@ -2304,7 +2536,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "redis-py",
@@ -2325,7 +2559,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "requests",
@@ -2349,7 +2585,9 @@
         ],
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "styled",
@@ -2370,7 +2608,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "testify",
@@ -2391,7 +2631,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "testimonials",
@@ -2412,7 +2654,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "urfave",
@@ -2433,7 +2677,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "uvicorn",
@@ -2454,7 +2700,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "zap",
@@ -2475,7 +2723,9 @@
         "impFiles": 0,
         "collections": [
           "Backend"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       }
     ],
     "Build tools": [
@@ -2498,7 +2748,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "biome",
@@ -2519,7 +2771,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "cargo",
@@ -2540,7 +2794,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "cypress",
@@ -2561,7 +2817,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "eslint",
@@ -2582,7 +2840,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "express",
@@ -2603,7 +2863,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "gradle",
@@ -2624,7 +2886,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "junit",
@@ -2645,7 +2909,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "jackson",
@@ -2666,7 +2932,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "jest",
@@ -2687,7 +2955,11 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vitest",
+        "replGrowth": 7.142857142857142
       },
       {
         "id": "logback",
@@ -2708,7 +2980,11 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "SLF4J",
+        "replGrowth": 16.666666666666657
       },
       {
         "id": "maven",
@@ -2729,7 +3005,11 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Gradle",
+        "replGrowth": 33.33333333333333
       },
       {
         "id": "mocha",
@@ -2750,7 +3030,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "mockito",
@@ -2771,7 +3053,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "nestjs",
@@ -2792,7 +3076,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "next",
@@ -2813,7 +3099,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "nuxt",
@@ -2834,7 +3122,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "openai-js",
@@ -2855,7 +3145,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "playwright",
@@ -2876,7 +3168,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "preact",
@@ -2900,7 +3194,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "prettier",
@@ -2924,7 +3220,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "react",
@@ -2945,7 +3243,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "redux",
@@ -2966,7 +3266,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "remix",
@@ -2987,7 +3289,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "rollup",
@@ -3011,7 +3315,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "rspack",
@@ -3032,7 +3338,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "slf4j",
@@ -3053,7 +3361,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "sass",
@@ -3074,7 +3384,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "serde",
@@ -3100,7 +3412,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "tailwind",
@@ -3121,7 +3435,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "typescript",
@@ -3142,7 +3458,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "vite",
@@ -3166,7 +3484,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vitest",
@@ -3187,7 +3507,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vue",
@@ -3208,7 +3530,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "webpack",
@@ -3229,7 +3553,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "yarn",
@@ -3250,7 +3576,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "anyhow",
@@ -3276,7 +3604,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "axios",
@@ -3297,7 +3627,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "axum",
@@ -3318,7 +3650,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "chrono",
@@ -3339,7 +3673,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "clap",
@@ -3363,7 +3699,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "dotenv",
@@ -3384,7 +3722,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "esbuild",
@@ -3405,7 +3745,11 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Rspack",
+        "replGrowth": 7.142857142857142
       },
       {
         "id": "npm",
@@ -3426,7 +3770,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pnpm",
@@ -3447,7 +3793,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "rayon",
@@ -3468,7 +3816,9 @@
         "impFiles": 0,
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "reqwest",
@@ -3492,7 +3842,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "tokio",
@@ -3516,7 +3868,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "tracing",
@@ -3542,7 +3896,9 @@
         ],
         "collections": [
           "Build tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       }
     ],
     "Data and ML": [
@@ -3565,7 +3921,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "black",
@@ -3586,7 +3944,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "celery",
@@ -3610,7 +3970,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "click",
@@ -3636,7 +3998,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "dask",
@@ -3660,7 +4024,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "django",
@@ -3684,7 +4050,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "eslint",
@@ -3705,7 +4073,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "emotion",
@@ -3726,7 +4096,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "fastapi",
@@ -3747,7 +4119,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "flask",
@@ -3768,7 +4142,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "jest",
@@ -3789,7 +4165,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "jinja",
@@ -3810,7 +4188,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "koa",
@@ -3831,7 +4211,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "langchain-py",
@@ -3852,7 +4234,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "mobx",
@@ -3873,7 +4257,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "numpy",
@@ -3898,7 +4284,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "openai-py",
@@ -3919,7 +4307,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "preact",
@@ -3940,7 +4330,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "prettier",
@@ -3961,7 +4353,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "puppeteer",
@@ -3982,7 +4376,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "torch",
@@ -4003,7 +4399,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pydantic",
@@ -4028,7 +4426,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "react",
@@ -4049,7 +4449,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "rspack",
@@ -4073,7 +4475,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "ruff",
@@ -4094,7 +4498,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "sqlalchemy",
@@ -4120,7 +4526,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "scipy",
@@ -4144,7 +4552,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "tanstack",
@@ -4165,7 +4575,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "tornado",
@@ -4186,7 +4598,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "transformers",
@@ -4207,7 +4621,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "typescript",
@@ -4228,7 +4644,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "typer",
@@ -4249,7 +4667,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "webpack",
@@ -4270,7 +4690,11 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Rspack",
+        "replGrowth": 66.66666666666666
       },
       {
         "id": "zod",
@@ -4291,7 +4715,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "boto3",
@@ -4316,7 +4742,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "esbuild",
@@ -4337,7 +4765,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "flake8",
@@ -4358,7 +4788,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "httpx",
@@ -4383,7 +4815,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "mypy",
@@ -4404,7 +4838,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "pandas",
@@ -4430,7 +4866,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "pnpm",
@@ -4451,7 +4889,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "polars-py",
@@ -4472,7 +4912,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "psycopg",
@@ -4496,7 +4938,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "pytest",
@@ -4524,7 +4968,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "redis-py",
@@ -4545,7 +4991,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "requests",
@@ -4569,7 +5017,11 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "httpx/aiohttp",
+        "replGrowth": 11.134453781512606
       },
       {
         "id": "sklearn",
@@ -4590,7 +5042,9 @@
         "impFiles": 0,
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "uvicorn",
@@ -4614,7 +5068,9 @@
         ],
         "collections": [
           "Data and ML"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       }
     ],
     "Databases": [
@@ -4637,7 +5093,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "biome",
@@ -4658,7 +5116,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "bun",
@@ -4679,7 +5139,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "cmake",
@@ -4700,7 +5162,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "cargo",
@@ -4721,7 +5185,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "cobra",
@@ -4742,7 +5208,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "eslint",
@@ -4763,7 +5231,11 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Biome",
+        "replGrowth": 20
       },
       {
         "id": "gorm",
@@ -4784,7 +5256,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "gin",
@@ -4805,7 +5279,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "gradle",
@@ -4826,7 +5302,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "gson",
@@ -4847,7 +5325,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "junit",
@@ -4868,7 +5348,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "jackson",
@@ -4889,7 +5371,11 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Gson",
+        "replGrowth": 14.285714285714285
       },
       {
         "id": "log4j",
@@ -4910,7 +5396,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "logback",
@@ -4931,7 +5419,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "maven",
@@ -4952,7 +5442,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "mocha",
@@ -4973,7 +5465,11 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vitest",
+        "replGrowth": 20
       },
       {
         "id": "mockito",
@@ -4994,7 +5490,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "openssl",
@@ -5015,7 +5513,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "otelgo",
@@ -5036,7 +5536,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "prettier",
@@ -5057,7 +5559,11 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Biome",
+        "replGrowth": 20
       },
       {
         "id": "promgo",
@@ -5078,7 +5584,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "slf4j",
@@ -5099,7 +5607,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "sqlite",
@@ -5120,7 +5630,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "serde",
@@ -5147,7 +5659,9 @@
         ],
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "turbo",
@@ -5168,7 +5682,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "typescript",
@@ -5189,7 +5705,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "viper",
@@ -5210,7 +5728,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "vitest",
@@ -5234,7 +5754,9 @@
         ],
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "zod",
@@ -5255,7 +5777,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "actix",
@@ -5276,7 +5800,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "anyhow",
@@ -5304,7 +5830,9 @@
         ],
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "chrono",
@@ -5329,7 +5857,9 @@
         ],
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "clap",
@@ -5355,7 +5885,9 @@
         ],
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "dotenv",
@@ -5376,7 +5908,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "grpcgo",
@@ -5397,7 +5931,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "muxgo",
@@ -5418,7 +5954,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "ioredis",
@@ -5439,7 +5977,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "jsoniter",
@@ -5460,7 +6000,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "logr",
@@ -5484,7 +6026,11 @@
         ],
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "tracing",
+        "replGrowth": 50
       },
       {
         "id": "logrus",
@@ -5505,7 +6051,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "pgjs",
@@ -5526,7 +6074,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "pgx",
@@ -5547,7 +6097,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pnpm",
@@ -5568,7 +6120,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "rayon",
@@ -5589,7 +6143,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "reqwest",
@@ -5610,7 +6166,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "sonic",
@@ -5631,7 +6189,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "testify",
@@ -5652,7 +6212,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "testimonials",
@@ -5673,7 +6235,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "tokio",
@@ -5700,7 +6264,9 @@
         ],
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "tonic",
@@ -5724,7 +6290,9 @@
         ],
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "tracing",
@@ -5745,7 +6313,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "urfave",
@@ -5766,7 +6336,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "validator",
@@ -5787,7 +6359,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "zap",
@@ -5808,7 +6382,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "zlib",
@@ -5829,7 +6405,9 @@
         "impFiles": 0,
         "collections": [
           "Databases"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       }
     ],
     "Dev tools": [
@@ -5852,7 +6430,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "autotools",
@@ -5873,7 +6453,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "biome",
@@ -5894,7 +6476,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "bun",
@@ -5915,7 +6499,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "cmake",
@@ -5936,7 +6522,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "cargo",
@@ -5957,7 +6545,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "cobra",
@@ -5978,7 +6568,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "cypress",
@@ -5999,7 +6591,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "eslint",
@@ -6023,7 +6617,11 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Biome",
+        "replGrowth": 12.5
       },
       {
         "id": "gorm",
@@ -6044,7 +6642,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "hono",
@@ -6065,7 +6665,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "jest",
@@ -6086,7 +6688,11 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vitest",
+        "replGrowth": 12.5
       },
       {
         "id": "mocha",
@@ -6107,7 +6713,11 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vitest",
+        "replGrowth": 12.5
       },
       {
         "id": "openai-js",
@@ -6128,7 +6738,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "otelgo",
@@ -6149,7 +6761,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "playwright",
@@ -6170,7 +6784,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "prettier",
@@ -6191,7 +6807,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "promgo",
@@ -6212,7 +6830,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "puppeteer",
@@ -6233,7 +6853,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "serde",
@@ -6257,12 +6879,14 @@
           "astral-sh/ruff",
           "denoland/deno",
           "helix-editor/helix",
-          "zed-industries/zed",
+          "jj-vcs/jj",
           "zellij-org/zellij"
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "solid",
@@ -6286,7 +6910,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "tailwind",
@@ -6307,7 +6933,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "typescript",
@@ -6328,7 +6956,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "aisdk",
@@ -6349,7 +6979,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "viper",
@@ -6370,7 +7002,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "vite",
@@ -6394,7 +7028,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "vitest",
@@ -6415,7 +7051,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "webpack",
@@ -6436,7 +7074,11 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vite",
+        "replGrowth": 12.5
       },
       {
         "id": "yarn",
@@ -6457,7 +7099,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "zod",
@@ -6481,7 +7125,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "anyhow",
@@ -6510,7 +7156,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "asyncstd",
@@ -6531,7 +7179,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "axios",
@@ -6552,7 +7202,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "chi",
@@ -6573,7 +7225,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "chrono",
@@ -6599,7 +7253,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "clap",
@@ -6628,7 +7284,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "esbuild",
@@ -6649,7 +7307,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "grpcgo",
@@ -6670,7 +7330,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "got",
@@ -6691,7 +7353,11 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "undici",
+        "replGrowth": 37.5
       },
       {
         "id": "jsoniter",
@@ -6712,7 +7378,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "curl",
@@ -6733,7 +7401,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "logr",
@@ -6760,7 +7430,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "logrus",
@@ -6781,7 +7453,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "rayon",
@@ -6806,7 +7480,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "reqwest",
@@ -6827,7 +7503,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "sqlxgo",
@@ -6848,7 +7526,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "testify",
@@ -6869,7 +7549,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "testimonials",
@@ -6890,7 +7572,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "tokio",
@@ -6911,7 +7595,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "tracing",
@@ -6935,7 +7621,9 @@
         ],
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "undici",
@@ -6956,7 +7644,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "urfave",
@@ -6977,7 +7667,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "zap",
@@ -6998,7 +7690,9 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "zerolog",
@@ -7019,7 +7713,11 @@
         "impFiles": 0,
         "collections": [
           "Dev tools"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "logrus",
+        "replGrowth": 20
       }
     ],
     "Systems": [
@@ -7042,7 +7740,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "autotools",
@@ -7063,7 +7763,11 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "CMake",
+        "replGrowth": 8.333333333333314
       },
       {
         "id": "cmake",
@@ -7084,7 +7788,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "cobra",
@@ -7105,7 +7811,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "cypress",
@@ -7126,7 +7834,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "eslint",
@@ -7147,7 +7857,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "emotion",
@@ -7168,7 +7880,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "gin",
@@ -7189,7 +7903,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "gradle",
@@ -7210,7 +7926,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "junit",
@@ -7231,7 +7949,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "jest",
@@ -7252,7 +7972,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "log4j",
@@ -7273,7 +7995,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "maven",
@@ -7294,7 +8018,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "mockito",
@@ -7315,7 +8041,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "natsgo",
@@ -7336,7 +8064,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "okhttp",
@@ -7357,7 +8087,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "openssl",
@@ -7378,7 +8110,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "otelgo",
@@ -7399,7 +8133,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "playwright",
@@ -7420,7 +8156,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "prettier",
@@ -7441,7 +8179,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "promgo",
@@ -7462,7 +8202,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "protobuf",
@@ -7483,7 +8225,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "react",
@@ -7504,7 +8248,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "redux",
@@ -7525,7 +8271,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "slf4j",
@@ -7546,7 +8294,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "sass",
@@ -7567,7 +8317,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "tanstack",
@@ -7588,7 +8340,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "typescript",
@@ -7609,7 +8363,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "viper",
@@ -7630,7 +8386,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "vite",
@@ -7651,7 +8409,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "vitest",
@@ -7672,7 +8432,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "webpack",
@@ -7693,7 +8455,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "yarn",
@@ -7714,7 +8478,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "zod",
@@ -7735,7 +8501,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "chi",
@@ -7756,7 +8524,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "esbuild",
@@ -7777,7 +8547,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "grpcc",
@@ -7798,7 +8570,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "grpcgo",
@@ -7819,7 +8593,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "muxgo",
@@ -7840,7 +8616,11 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Gin",
+        "replGrowth": 5.555555555555555
       },
       {
         "id": "jsoniter",
@@ -7861,7 +8641,11 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое",
+        "replacement": "sonic",
+        "replGrowth": 5.555555555555555
       },
       {
         "id": "libuv",
@@ -7882,7 +8666,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "logrus",
@@ -7903,7 +8689,11 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "zap",
+        "replGrowth": 11.111111111111114
       },
       {
         "id": "pgx",
@@ -7924,7 +8714,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "pytest",
@@ -7945,7 +8737,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "requests",
@@ -7966,7 +8760,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "sonic",
@@ -7987,7 +8783,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "sqlxgo",
@@ -8008,7 +8806,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "testify",
@@ -8029,7 +8829,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "testimonials",
@@ -8050,7 +8852,11 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "testify",
+        "replGrowth": 3.4722222222222143
       },
       {
         "id": "urfave",
@@ -8071,7 +8877,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "validator",
@@ -8092,7 +8900,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "zap",
@@ -8113,7 +8923,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "zerolog",
@@ -8134,7 +8946,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "zlib",
@@ -8155,7 +8969,9 @@
         "impFiles": 0,
         "collections": [
           "Systems"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       }
     ],
     "Testing": [
@@ -8178,7 +8994,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "eslint",
@@ -8199,7 +9017,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "express",
@@ -8223,7 +9043,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "flask",
@@ -8244,7 +9066,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "gradle",
@@ -8265,7 +9089,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "junit",
@@ -8286,7 +9112,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "jest",
@@ -8310,7 +9138,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "mocha",
@@ -8334,7 +9164,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "mockito",
@@ -8355,7 +9187,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "otelgo",
@@ -8376,7 +9210,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "playwright",
@@ -8401,7 +9237,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "prettier",
@@ -8422,7 +9260,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "promgo",
@@ -8443,7 +9283,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "puppeteer",
@@ -8464,7 +9306,11 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Playwright",
+        "replGrowth": 6.25
       },
       {
         "id": "react",
@@ -8489,7 +9335,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "rollup",
@@ -8513,7 +9361,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "ruff",
@@ -8534,7 +9384,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "slf4j",
@@ -8555,7 +9407,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "typescript",
@@ -8576,7 +9430,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "vite",
@@ -8600,7 +9456,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vitest",
@@ -8624,7 +9482,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "webpack",
@@ -8645,7 +9505,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "yarn",
@@ -8666,7 +9528,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "zod",
@@ -8687,7 +9551,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "axios",
@@ -8711,7 +9577,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "dotenv",
@@ -8732,7 +9600,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "esbuild",
@@ -8753,7 +9623,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "grpcgo",
@@ -8774,7 +9646,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "logrus",
@@ -8795,7 +9669,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "mypy",
@@ -8816,7 +9692,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "pnpm",
@@ -8837,7 +9715,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "psycopg",
@@ -8858,7 +9738,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "pytest",
@@ -8882,7 +9764,9 @@
         ],
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "requests",
@@ -8903,7 +9787,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "testify",
@@ -8924,7 +9810,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "testimonials",
@@ -8945,7 +9833,9 @@
         "impFiles": 0,
         "collections": [
           "Testing"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       }
     ],
     "UI kits": [
@@ -8971,7 +9861,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "astro",
@@ -8992,7 +9884,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "biome",
@@ -9013,7 +9907,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "cypress",
@@ -9034,7 +9930,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "eslint",
@@ -9055,7 +9953,11 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Biome",
+        "replGrowth": 10
       },
       {
         "id": "emotion",
@@ -9079,7 +9981,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "jest",
@@ -9100,7 +10004,11 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vitest",
+        "replGrowth": 28.97435897435897
       },
       {
         "id": "jotai",
@@ -9121,7 +10029,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "next",
@@ -9149,7 +10059,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "nuxt",
@@ -9170,7 +10082,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "playwright",
@@ -9191,7 +10105,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "preact",
@@ -9215,7 +10131,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "prettier",
@@ -9239,7 +10157,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "puppeteer",
@@ -9263,7 +10183,11 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Playwright",
+        "replGrowth": 15.12820512820513
       },
       {
         "id": "qwik",
@@ -9287,7 +10211,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "react",
@@ -9308,15 +10234,17 @@
         "impFiles": 44,
         "adopters": [
           "ant-design/ant-design",
-          "jgthms/bulma",
           "mantinedev/mantine",
           "mui/material-ui",
           "radix-ui/primitives",
+          "tailwindlabs/headlessui",
           "tremorlabs/tremor"
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "rollup",
@@ -9337,7 +10265,11 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vite",
+        "replGrowth": 7.435897435897434
       },
       {
         "id": "rspack",
@@ -9361,7 +10293,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "swr",
@@ -9382,7 +10316,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "sass",
@@ -9403,7 +10339,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "tailwind",
@@ -9427,7 +10365,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "turbo",
@@ -9448,7 +10388,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "typescript",
@@ -9469,7 +10411,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "vite",
@@ -9494,7 +10438,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vitest",
@@ -9518,7 +10464,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "vue",
@@ -9544,7 +10492,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "webpack",
@@ -9568,7 +10518,11 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vite",
+        "replGrowth": 7.435897435897434
       },
       {
         "id": "yarn",
@@ -9589,7 +10543,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "zod",
@@ -9614,7 +10570,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "axios",
@@ -9635,7 +10593,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "dotenv",
@@ -9659,7 +10619,9 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "esbuild",
@@ -9683,7 +10645,11 @@
         ],
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vite",
+        "replGrowth": 7.435897435897434
       },
       {
         "id": "oxlint",
@@ -9704,7 +10670,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pnpm",
@@ -9725,7 +10693,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "undici",
@@ -9746,7 +10716,9 @@
         "impFiles": 0,
         "collections": [
           "UI kits"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       }
     ],
     "Web frameworks": [
@@ -9769,7 +10741,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "bun",
@@ -9790,7 +10764,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "cargo",
@@ -9811,7 +10787,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "click",
@@ -9835,7 +10813,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "eslint",
@@ -9856,7 +10836,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "emotion",
@@ -9877,7 +10859,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "express",
@@ -9902,7 +10886,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "fastify",
@@ -9923,7 +10909,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "jest",
@@ -9944,7 +10932,11 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Vitest",
+        "replGrowth": 4.464285714285715
       },
       {
         "id": "jinja",
@@ -9968,7 +10960,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "joi",
@@ -9989,7 +10983,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "mocha",
@@ -10010,7 +11006,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "mongoose",
@@ -10031,7 +11029,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "next",
@@ -10055,7 +11055,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "nuxt",
@@ -10076,7 +11078,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "playwright",
@@ -10100,7 +11104,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "prettier",
@@ -10121,7 +11127,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "puppeteer",
@@ -10142,7 +11150,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pydantic",
@@ -10163,7 +11173,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "fading",
+        "action": "не добавлять новое"
       },
       {
         "id": "react",
@@ -10184,7 +11196,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "rollup",
@@ -10205,7 +11219,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "rspack",
@@ -10230,7 +11246,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "swr",
@@ -10251,7 +11269,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "sass",
@@ -10272,7 +11292,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "serde",
@@ -10296,7 +11318,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "starlette",
@@ -10317,7 +11341,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "tailwind",
@@ -10338,7 +11364,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "turbo",
@@ -10359,7 +11387,11 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "removed",
+        "action": "заменить",
+        "replacement": "Rspack",
+        "replGrowth": 12.5
       },
       {
         "id": "typeorm",
@@ -10380,7 +11412,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "typescript",
@@ -10401,7 +11435,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "vite",
@@ -10427,7 +11463,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vitest",
@@ -10448,7 +11486,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "vue",
@@ -10469,7 +11509,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "webpack",
@@ -10493,7 +11535,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "yup",
@@ -10514,7 +11558,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "zod",
@@ -10538,7 +11584,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "actix",
@@ -10559,7 +11607,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "removed",
+        "action": "убрать"
       },
       {
         "id": "anyhow",
@@ -10584,7 +11634,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "axios",
@@ -10608,7 +11660,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "chrono",
@@ -10629,7 +11683,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "clap",
@@ -10650,7 +11706,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "esbuild",
@@ -10671,7 +11729,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "ioredis",
@@ -10692,7 +11752,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "jsoniter",
@@ -10713,7 +11775,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "ky",
@@ -10734,7 +11798,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "pnpm",
@@ -10755,7 +11821,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "rayon",
@@ -10776,7 +11844,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "reqwest",
@@ -10801,7 +11871,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "sonic",
@@ -10822,7 +11894,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "testify",
@@ -10843,7 +11917,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "standard",
+        "action": "оставить"
       },
       {
         "id": "tokio",
@@ -10868,7 +11944,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "tracing",
@@ -10892,7 +11970,9 @@
         ],
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "rising",
+        "action": "можно брать"
       },
       {
         "id": "undici",
@@ -10913,7 +11993,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       },
       {
         "id": "validator",
@@ -10934,7 +12016,9 @@
         "impFiles": 0,
         "collections": [
           "Web frameworks"
-        ]
+        ],
+        "state": "niche",
+        "action": "по ситуации"
       }
     ]
   }

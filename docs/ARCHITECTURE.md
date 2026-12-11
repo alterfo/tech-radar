@@ -67,6 +67,15 @@ Cache file per repository: `.cache/<owner>__<repo>_v4_<from>_<to>.json`. Import 
 separately in `.cache/imps/`, so they can be recomputed without refetching manifests
 (`-imports-refresh`). Bump the `_vN_` marker whenever `sample` changes shape.
 
+## Verdict model
+
+`classify(metric, replacement)` lives in `metrics.go` and runs once per sphere in `compute()`, so
+`baseline.json` carries `state`, `action` and `replacement` for every technology. States:
+`standard` (share ≥ 50%, not falling), `removed` (manifest share −5 or worse), `fading` (code
+imports −5 while manifests hold), `rising` (+8 and share < 50%), `niche` (rest). `join()` maps a
+match to `absent` when the user lacks a technology the sphere treats as normal, and to `local`
+outside the sphere. The replacement is the fastest-growing peer in the same `eco|slot`.
+
 ## Serving
 
 ```

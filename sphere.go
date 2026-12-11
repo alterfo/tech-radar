@@ -43,8 +43,11 @@ type verdictRow struct {
 	ImpRepos  int      `json:"impRepos"`
 	ImpDenom  int      `json:"impDenom"`
 	ImpFiles  int      `json:"impFiles"`
-	Adopters  []string `json:"adopters,omitempty"`
-	Verdict   string   `json:"verdict"`
+	Adopters    []string `json:"adopters,omitempty"`
+	Verdict     string   `json:"verdict"`
+	Action      string   `json:"action"`
+	Replacement string   `json:"replacement,omitempty"`
+	ReplGrowth  float64  `json:"replGrowth,omitempty"`
 }
 
 type scanResult struct {
@@ -146,7 +149,7 @@ func projectTechs(results []repoResult, to time.Time) []projTech {
 	return out
 }
 
-func join(sphereName string, s *sphere, mine []projTech, repos int, failed []string, ecos map[string]int, elapsed string) scanResult {
+func join(sphereName string, s *sphere, mine []projTech, repos int, failed []string, ecos map[string]int, elapsed string, collection bool) scanResult {
 	base := s.Metrics[sphereName]
 	byID := map[string]metric{}
 	for _, m := range base {
@@ -166,6 +169,7 @@ func join(sphereName string, s *sphere, mine []projTech, repos int, failed []str
 	for _, t := range mine {
 		mineIDs[t.ID] = t.Repos
 	}
+	absentShown := 0
 	for _, t := range techs {
 		m, known := byID[t.ID]
 		if !known && t.ID == "" {
@@ -177,18 +181,29 @@ func join(sphereName string, s *sphere, mine []projTech, repos int, failed []str
 		}
 		row := verdictRow{ID: t.ID, Label: t.Label, Category: t.Category, Slot: t.Slot, Eco: t.Eco, Mine: n, Denom: m.Denom, Start: m.Start, End: m.End, Growth: m.Growth,
 			ImpStart: m.ImpStart, ImpEnd: m.ImpEnd, ImpGrowth: m.ImpGrowth, ImpRepos: m.ImpRepos, ImpDenom: m.ImpDenom,
-			ImpFiles: m.ImpFiles, Adopters: m.Adopters}
+			ImpFiles: m.ImpFiles, Adopters: m.Adopters, Action: m.Action,
+			Replacement: m.Replacement, ReplGrowth: m.ReplGrowth}
 		switch {
-		case n > 0 && known && m.Growth >= 5:
-			row.Verdict = "keep"
-		case n > 0 && known && m.Growth <= -5:
-			row.Verdict = "risk"
-		case n > 0 && (!known || m.End == 0):
+		case !known:
+			if n == 0 || collection {
+				continue
+			}
 			row.Verdict = "local"
+			row.Action = "решать самому"
 		case n > 0:
-			row.Verdict = "hold"
-		case known && ecos[t.Eco] > 0 && m.Growth >= 8 && m.End >= 15:
-			row.Verdict = "gap"
+			row.Verdict = m.State
+		case m.State == "removed" || m.State == "fading":
+			row.Verdict = m.State
+		case ecos[t.Eco] == 0 || absentShown >= 3:
+			continue
+		case m.State == stateStandard:
+			row.Verdict = "absent"
+			row.Action = "добавить"
+			absentShown++
+		case m.State == "rising":
+			row.Verdict = "absent"
+			row.Action = "брать, если нужен слот"
+			absentShown++
 		default:
 			continue
 		}
@@ -197,16 +212,20 @@ func join(sphereName string, s *sphere, mine []projTech, repos int, failed []str
 	sort.SliceStable(res.Rows, func(i, j int) bool {
 		rank := func(v string) int {
 			switch v {
-			case "risk":
+			case "removed":
 				return 0
-			case "keep":
+			case "fading":
 				return 1
-			case "gap":
+			case "absent":
 				return 2
-			case "hold":
+			case stateStandard:
 				return 3
+			case "rising":
+				return 4
+			case "niche":
+				return 5
 			}
-			return 4
+			return 6
 		}
 		a, b := res.Rows[i], res.Rows[j]
 		if rank(a.Verdict) != rank(b.Verdict) {

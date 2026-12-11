@@ -238,7 +238,7 @@ func sendMail(to, subject, body string) error {
 func riskList(rows []verdictRow) []string {
 	out := make([]string, 0, 8)
 	for _, r := range rows {
-		if r.Verdict == "risk" || (r.ImpGrowth <= -5 && r.ImpDenom >= 3) {
+		if r.Verdict == "removed" || r.Verdict == "fading" {
 			out = append(out, r.Label)
 		}
 	}
@@ -264,7 +264,7 @@ func (s *scanner) watchLoop(every time.Duration, store *watchStore) {
 					ecos[smp.Eco]++
 				}
 			}
-			res := join(e.Sphere, s.base, mine, len(targets), nil, ecos, "")
+			res := join(e.Sphere, s.base, mine, len(targets), nil, ecos, "", false)
 			risks := riskList(res.Rows)
 			fresh := make([]string, 0, len(risks))
 			known := map[string]bool{}
@@ -334,27 +334,27 @@ func sphereForRepo(cfg config, repo string) string {
 func commentBody(res scanResult) string {
 	var b strings.Builder
 	b.WriteString("**Tech Radar** — сравнение с открытыми проектами сферы «" + res.Sphere + "»\n\n")
-	risks, gaps := 0, 0
+	removed, fading := 0, 0
 	for _, r := range res.Rows {
 		switch r.Verdict {
-		case "risk":
-			risks++
-		case "gap":
-			gaps++
+		case "removed":
+			removed++
+		case "fading":
+			fading++
 		}
 	}
-	fmt.Fprintf(&b, "Рисков: %d, пробелов: %d, технологий сопоставлено: %d.\n\n", risks, gaps, len(res.Rows))
-	b.WriteString("| Технология | Манифест | В коде | Вывод |\n|---|---|---|---|\n")
+	fmt.Fprintf(&b, "Выпиливается: %d, тихо уходит из кода: %d, технологий сопоставлено: %d.\n\n", removed, fading, len(res.Rows))
+	b.WriteString("| Технология | Манифест | В коде | Решение |\n|---|---|---|---|\n")
 	n := 0
 	for _, r := range res.Rows {
-		if r.Verdict != "risk" && r.Verdict != "gap" {
+		if r.Verdict != "removed" && r.Verdict != "fading" {
 			continue
 		}
 		if n >= 8 {
 			break
 		}
 		n++
-		fmt.Fprintf(&b, "| %s | %.0f → %.0f | %.0f → %.0f | %s |\n", r.Label, r.Start, r.End, r.ImpStart, r.ImpEnd, r.Verdict)
+		fmt.Fprintf(&b, "| %s | %.0f → %.0f | %.0f → %.0f | %s |\n", r.Label, r.Start, r.End, r.ImpStart, r.ImpEnd, r.Action)
 	}
 	if n == 0 {
 		b.WriteString("| — | — | — | нет изменений |\n")
@@ -422,9 +422,9 @@ func sarifPayload(res scanResult) map[string]any {
 	for _, r := range res.Rows {
 		level := "note"
 		switch r.Verdict {
-		case "risk":
+		case "removed", "fading":
 			level = "warning"
-		case "gap":
+		case "absent":
 			level = "recommendation"
 		}
 		results = append(results, map[string]any{
@@ -600,22 +600,22 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 			w.Write(badgeSVG("tech radar", "unknown sphere", "#8b949e"))
 			return
 		}
-		risks, gaps := 0, 0
+		removed, standard := 0, 0
 		for _, m := range rows {
-			if m.Growth <= -5 {
-				risks++
+			if m.State == "removed" || m.State == "fading" {
+				removed++
 			}
-			if m.Growth >= 8 && m.End >= 15 {
-				gaps++
+			if m.State == stateStandard {
+				standard++
 			}
 		}
 		color := "#3fb950"
-		if risks > gaps {
+		if removed > 0 {
 			color = "#f85149"
 		}
 		w.Header().Set("Content-Type", "image/svg+xml")
 		w.Header().Set("Cache-Control", "public, max-age=300")
-		w.Write(badgeSVG("radar "+strings.ToLower(sphereName), fmt.Sprintf("%d risk / %d gap", risks, gaps), color))
+		w.Write(badgeSVG("radar "+strings.ToLower(sphereName), fmt.Sprintf("%d leaving / %d standard", removed, standard), color))
 	})
 
 	mux.HandleFunc("/sphere/", func(w http.ResponseWriter, r *http.Request) {
@@ -676,13 +676,27 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 		dates := spread(sc.from, sc.to, 7)
 		results := scanAll([]collection{{Name: sphereName, Repos: []string{p.Repository.FullName}}}, 2, false, dates)
 		mine := projectTechs(results, sc.to)
-		res := join(sphereName, sc.base, mine, 1, nil, map[string]int{}, "")
+		res := join(sphereName, sc.base, mine, 1, nil, map[string]int{}, "", false)
 		owner, repoName, _ := strings.Cut(p.Repository.FullName, "/")
 		if err := postComment(owner, repoName, p.Number, commentBody(res)); err != nil {
 			fmt.Println("webhook comment:", err)
 		}
 		w.WriteHeader(http.StatusAccepted)
 	})
+}
+
+func stateRu(s string) string {
+	switch s {
+	case "removed":
+		return "выпиливается"
+	case "fading":
+		return "уходит из кода"
+	case stateStandard:
+		return "стандарт"
+	case "rising":
+		return "приходит"
+	}
+	return "ниша"
 }
 
 func spherePage(name string, base *sphere) []byte {
@@ -699,15 +713,15 @@ table{border-collapse:collapse;width:100%%}th,td{text-align:left;padding:8px 10p
 th{color:#8b949e;font-weight:500}td.n{font-variant-numeric:tabular-nums}.up{color:#3fb950}.down{color:#f85149}
 a{color:#58a6ff}</style></head><body><main>
 <h1>Сфера: %s</h1><p class="lead">Данные из истории коммитов %s — %s. <a href="/">Открыть радар</a></p>
-<table><tr><th>Технология</th><th>Экосистема</th><th>Начало</th><th>Конец</th><th>Рост</th><th>В коде</th><th>Репозиториев</th></tr>`,
+<table><tr><th>Технология</th><th>Статус</th><th>Начало</th><th>Конец</th><th>Рост</th><th>В коде</th><th>Решение</th></tr>`,
 		html.EscapeString(name), html.EscapeString(name), sphereSlug(name), html.EscapeString(name), base.From, base.To)
 	for _, m := range rows {
 		cls := "up"
 		if m.Growth < 0 {
 			cls = "down"
 		}
-		fmt.Fprintf(&b, `<tr><td>%s</td><td>%s</td><td class="n">%.0f%%</td><td class="n">%.0f%%</td><td class="n %s">%+.0f</td><td class="n">%.0f%%</td><td class="n">%d/%d</td></tr>`,
-			html.EscapeString(m.Label), html.EscapeString(m.Eco), m.Start, m.End, cls, m.Growth, m.ImpEnd, m.ImpRepos, m.Denom)
+		fmt.Fprintf(&b, `<tr><td>%s</td><td>%s</td><td class="n">%.0f%%</td><td class="n">%.0f%%</td><td class="n %s">%+.0f</td><td class="n">%.0f%%</td><td>%s</td></tr>`,
+			html.EscapeString(m.Label), html.EscapeString(stateRu(m.State)), m.Start, m.End, cls, m.Growth, m.ImpEnd, html.EscapeString(m.Action))
 	}
 	b.WriteString("</table></main></body></html>")
 	return []byte(b.String())
