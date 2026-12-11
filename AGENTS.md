@@ -8,6 +8,11 @@ Rules for this project. Global rules live in `~/.agents/AGENTS.md`.
 - **The architecture doc states the constraint box first.** The 1 vCPU / 1 GB / 10 GB box is the reason for the design: single binary, JSON cache, no database. A proposal that ignores the box is rejected in writing.
 - **Every unit, cache key and failure mode appears in the doc.** A guard that exists only in code and in `AGENTS.md` is invisible to the next owner of the system.
 
+## Interface
+
+- **Read the token list before writing CSS.** The scale is `--space-1 2 3 4 6 8 12 16 24`, there is no `--space-5`; radii stop at `--radius-6`. `design_test.go` fails on a raw colour, an undefined `var()`, or a `px` value other than 1–2, so an invented name surfaces as a red test instead of a silent fallback. Evidence: the first component pass used `--space-5`, `4px` and `#888`; all three rendered, none existed.
+- **`web/tokens.css` is generated.** Refresh it with `make tokens`; never hand-edit. `web/components.css` is the only style layer, `web/app.html` holds no `<style>` and no colours.
+
 ## Data correctness
 
 - **Bump the cache key when `sample` changes shape.** `.cache/*.json` from an older schema unmarshals into zero values, so a new field silently reads as empty and the report is wrong without any error. Evidence: after adding `Eco`, every JS repo reported `eco: ""` and the radar showed 2 JS repositories until `-refresh`.

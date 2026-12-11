@@ -83,6 +83,8 @@ Three static files are embedded into the binary: `web/app.html`, `web/tokens.css
 upstream by `system/design-system`; `make tokens` copies the build output, so never edit
 `web/tokens.css` by hand. `web/components.css` is the only place that maps semantic tokens to
 classes; the page markup holds no colour values, and chart colours are `var(--success)` and peers.
+`design_test.go` is the gate: it fails on a raw colour, an undefined token, a px value above 2, a rem
+value in a spacing property, or a font size and radius that are not tokens.
 
 ## Serving
 

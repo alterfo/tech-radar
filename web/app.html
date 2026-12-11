@@ -52,7 +52,7 @@
   <footer class="foot" id="foot"></footer>
 </div>
 <script>
-const ECO={js:["JS / TS","#e8d44d"],go:["Go","#4fc3f7"],rust:["Rust","#e0a07a"],java:["Java","#e07a5f"],python:["Python","#6aa9e9"],c:["C / C++","#9aa7b8"]};
+const ECO={js:["JS / TS","var(--text-muted)"],go:["Go","var(--text-muted)"],rust:["Rust","var(--text-muted)"],java:["Java","var(--text-muted)"],python:["Python","var(--text-muted)"],c:["C / C++","var(--text-muted)"]};
 const SLOT={runtime:"рантайм",lang:"язык",ui:"UI",meta:"метафреймворк",server:"сервер",state:"состояние",orm:"ORM",cache:"кэш",test:"тесты",e2e:"e2e",bundler:"сборка",http:"HTTP",validation:"валидация",styling:"стили",lint:"линт",config:"конфиг",ai:"AI",logging:"логи",cli:"CLI",rpc:"RPC",obs:"наблюдаемость",json:"JSON",async:"асинхронность",data:"данные",ml:"ML",errors:"ошибки",time:"время",build:"сборка",cloud:"облако",templ:"шаблоны",lib:"библиотека",pkg:"пакетный менеджер"};
 const V={removed:["выпиливается","risk"],fading:["уходит тихо","risk"],absent:["нет у тебя","gap"],
   standard:["стандарт","keep"],rising:["приходит","keep"],niche:["ниша","hold"],local:["вне сферы","hold"]};
@@ -297,7 +297,7 @@ function render(r){
     if(!items.length)return "";
     const title=titles[v];
     return `<tr><td colspan="6" class="grp">${title}</td></tr>`+items.map(x=>{
-      const eco=ECO[x.eco]||["?","#888"];
+      const eco=ECO[x.eco]||["?",'var(--text-muted)'];
       const filesNote=x.impFiles>0?`<div class="succ">${x.impFiles} файлов</div>`:"";
       const codeCell=x.impDenom>0?`${x.impStart.toFixed(0)}→${x.impEnd.toFixed(0)} <span class="${x.impGrowth>0?"keep":x.impGrowth<0?"risk":""}">${x.impGrowth>0?"+":""}${x.impGrowth.toFixed(0)}</span>${filesNote}`:`<span class="dim" title="мало репозиториев с выборкой кода">—</span>`;
       const repl=x.replacement?`<div class="succ">вместо него: ${escapeHtml(x.replacement)}${x.replGrowth>0?` +${x.replGrowth.toFixed(0)} п.п.`:""}</div>`:"";
@@ -328,11 +328,11 @@ function render(r){
       <div class="note">${chartNote}</div>
       <div id="chart"></div>
       <div class="legend">
-        <span><span class="dot" style="background:#3fb950"></span>стандарт</span>
-        <span><span class="dot" style="background:#58a6ff"></span>приходит</span>
-        <span><span class="dot" style="background:#d29922"></span>уходит тихо</span>
-        <span><span class="dot" style="background:#f85149"></span>выпиливается</span>
-        <span><span class="dot" style="background:#8b949e"></span>ниша</span>
+        <span><span class="dot standard"></span>стандарт</span>
+        <span><span class="dot rising"></span>приходит</span>
+        <span><span class="dot fading"></span>уходит тихо</span>
+        <span><span class="dot removed"></span>выпиливается</span>
+        <span><span class="dot niche"></span></span>
         <span>кольцо — ${isSet?"есть в наборе":"есть у тебя"}</span>
       </div>
     </div>`;
@@ -379,8 +379,8 @@ function slotTable(bySlot){
     <tr><th>Назначение</th><th>Растёт</th><th>Сдаёт</th><th>Факты</th></tr>`+
     rows.slice(0,10).map(x=>`<tr>
       <td>${SLOT[x.slot]||x.slot}</td>
-      <td><span class="dot" style="background:${(ECO[x.grow.eco]||["","#888"])[1]}"></span>${x.grow.label} <span class="keep">+${x.grow.growth.toFixed(0)}</span></td>
-      <td><span class="dot" style="background:${(ECO[x.fall.eco]||["","#888"])[1]}"></span>${x.fall.label} <span class="risk">${x.fall.growth.toFixed(0)}</span></td>
+      <td><span class="dot" style="background:${(ECO[x.grow.eco]||["","var(--text-muted)"])[1]}"></span>${x.grow.label} <span class="keep">+${x.grow.growth.toFixed(0)}</span></td>
+      <td><span class="dot" style="background:${(ECO[x.fall.eco]||["","var(--text-muted)"])[1]}"></span>${x.fall.label} <span class="risk">${x.fall.growth.toFixed(0)}</span></td>
       <td>${evidence(x.grow)}</td>
     </tr>`).join("")+`</table>`;
 }

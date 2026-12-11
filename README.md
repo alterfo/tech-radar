@@ -143,6 +143,11 @@ Screens: controls and tabs, the verdict table with five states, the radar chart 
 the slots table, and the changes tab. [`docs/components.html`](docs/components.html) shows every
 component in isolation; it opens from disk and needs no server.
 
+`design_test.go` enforces the contract: `web/components.css` may not carry a colour literal, a
+`px` value above 2, a rem value in a spacing property, a font size that is not a `--text-*` token,
+a radius that is not a `--radius-*` token, or a `var()` that `web/tokens.css` does not define. A
+layout that grows from tokens therefore cannot silently drift.
+
 The dark theme with the `radar` accent is set on `<html data-theme="dark" data-accent="radar">`.
 Fonts are the token stacks; ship `Golos Text`, `Unbounded` and `JetBrains Mono` woff2 files to see
 the intended typography instead of the system fallback.
