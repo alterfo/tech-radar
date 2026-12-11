@@ -27,22 +27,22 @@ type projTech struct {
 }
 
 type verdictRow struct {
-	ID        string   `json:"id"`
-	Label     string   `json:"label"`
-	Category  string   `json:"category"`
-	Slot      string   `json:"slot"`
-	Eco       string   `json:"eco"`
-	Mine      int      `json:"mine"`
-	Start     float64  `json:"start"`
-	End       float64  `json:"end"`
-	Growth    float64  `json:"growth"`
-	Denom     int      `json:"denom"`
-	ImpStart  float64  `json:"impStart"`
-	ImpEnd    float64  `json:"impEnd"`
-	ImpGrowth float64  `json:"impGrowth"`
-	ImpRepos  int      `json:"impRepos"`
-	ImpDenom  int      `json:"impDenom"`
-	ImpFiles  int      `json:"impFiles"`
+	ID          string   `json:"id"`
+	Label       string   `json:"label"`
+	Category    string   `json:"category"`
+	Slot        string   `json:"slot"`
+	Eco         string   `json:"eco"`
+	Mine        int      `json:"mine"`
+	Start       float64  `json:"start"`
+	End         float64  `json:"end"`
+	Growth      float64  `json:"growth"`
+	Denom       int      `json:"denom"`
+	ImpStart    float64  `json:"impStart"`
+	ImpEnd      float64  `json:"impEnd"`
+	ImpGrowth   float64  `json:"impGrowth"`
+	ImpRepos    int      `json:"impRepos"`
+	ImpDenom    int      `json:"impDenom"`
+	ImpFiles    int      `json:"impFiles"`
 	Adopters    []string `json:"adopters,omitempty"`
 	Verdict     string   `json:"verdict"`
 	Action      string   `json:"action"`
