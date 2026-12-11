@@ -29,9 +29,12 @@ baseline file rebuilt offline.
 | `server.go` | HTTP API, scan queue, quota accounting, monitor |
 | `monitor.go` | health, Prometheus metrics, GitHub quota state |
 | `suggest.go` | autocomplete for repositories and organisations |
+| `features.go` | snapshot diffs, watch alerts, PR webhook, exports, badge, sphere pages |
 | `web/app.html` | the whole UI: form, table, radar chart, slots |
 | `repos.json` | ten collections, 198 unique repositories |
 | `baseline.json` | per-sphere metrics, generated offline, shipped read-only |
+| `baselines/` | dated snapshots of the baseline, the source of the changes tab |
+| `state/` | service state: watched targets, mode 600 |
 
 `web/app.html` is embedded, so a template edit needs `go build` before it ships.
 
@@ -82,6 +85,21 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 2. `join()` pairs user technologies with the sphere baseline and derives verdicts.
 3. The browser renders chips, the table, the slot table and the radar chart from the JSON.
 4. The chart is drawn client-side as SVG from `sphereMetrics`; both tabs show it.
+
+## Extras
+
+| Feature | Data | Endpoint |
+|---|---|---|
+| Changes since | two files in `baselines/` | `/api/changes` |
+| Watch and alert | `state/watch.json`, SMTP env vars | `/api/watch` |
+| PR comment | webhook payload, `RADAR_WEBHOOK_SECRET` | `/api/github/webhook` |
+| Evidence | `metric.Adopters`, `metric.ImpFiles` | rows in `/api/scan` |
+| Export | scan result | `/api/export?format=csv\|sarif` |
+| Badge | baseline metrics per sphere | `/badge.svg` |
+| Public sphere page | baseline metrics | `/sphere/{slug}`, `/sitemap.xml` |
+
+The watch loop rescans with two workers every `-watch-every` and mails only risks missing from
+the previous run. Without SMTP variables it logs instead of failing.
 
 ## Failure modes and their guards
 

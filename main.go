@@ -82,6 +82,9 @@ func main() {
 	cacheFlag := flag.String("cache", ".cache", "cache directory")
 	serviceFlag := flag.String("service", "", "run the web service on this address, e.g. 127.0.0.1:8099")
 	baselineFlag := flag.String("baseline", "baseline.json", "sphere baseline file")
+	snapDirFlag := flag.String("baseline-dir", "baselines", "directory of dated baseline snapshots")
+	stateFlag := flag.String("state", "state", "directory for service state")
+	watchFlag := flag.Duration("watch-every", 6*time.Hour, "how often watched targets are rescanned")
 	dumpFlag := flag.Bool("dump-baseline", false, "rebuild the sphere baseline and exit")
 	flag.Parse()
 
@@ -96,6 +99,9 @@ func main() {
 		scanImports = true
 	}
 	refreshImports = *impRefresh
+	if *watchFlag > 0 {
+		watchEvery = *watchFlag
+	}
 	monoPkgs = *pkgs
 	importFiles = *impN
 
@@ -133,6 +139,11 @@ func main() {
 			fmt.Fprintln(os.Stderr, "baseline:", err)
 			os.Exit(1)
 		}
+		if err := saveSnapshot(*snapDirFlag, &s); err != nil {
+			fmt.Fprintln(os.Stderr, "snapshot:", err)
+		} else {
+			fmt.Printf("snapshot -> %s\n", *snapDirFlag)
+		}
 		fmt.Printf("baseline: %d spheres -> %s\n", len(s.Metrics), *baselineFlag)
 		return
 	}
@@ -145,7 +156,8 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Printf("baseline %s: %d spheres\n", base.Generated, len(base.Metrics))
-		if err := serveService(*serviceFlag, cfg, base, cacheDir, fromD, toD); err != nil {
+		os.MkdirAll(*stateFlag, 0o700)
+		if err := serveService(*serviceFlag, cfg, base, cacheDir, fromD, toD, *snapDirFlag, *stateFlag); err != nil {
 			fmt.Fprintln(os.Stderr, "service:", err)
 			os.Exit(1)
 		}

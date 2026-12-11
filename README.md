@@ -64,9 +64,10 @@ Static report instead of the service:
 | Python | `pyproject.toml`, `requirements.txt`, `setup.py`, `Pipfile` |
 | C / C++ | `CMakeLists.txt`, `configure.ac` |
 
-Ten collections in `repos.json`, 198 repositories: databases, AI, web frameworks, backend,
+Ten collections in `repos.json`, 294 repositories: databases, AI, web frameworks, backend,
 build tools, testing, UI kits, dev tools, systems, data and ML. Ten spheres in `baseline.json`,
-441 technologies, 56 of the scanned repositories are monorepos read package by package.
+497 technologies, 478 of them with code-level data, monorepos read package by
+package.
 
 ## How a number is produced
 
@@ -96,6 +97,14 @@ inflate themselves. Small denominators are shown as numbers, not hidden.
 | GET | `/api/suggest?q=` | repository autocomplete: `full`, `eco`, `sphere`, `stars` |
 | GET | `/api/job?id=` | state, progress, result |
 | GET | `/api/health` | liveness, queue, baseline date, GitHub quota |
+| GET | `/api/changes?from=&to=` | diff of two baseline snapshots |
+| POST | `/api/watch` | `{"target":"owner/repo","sphere":"Backend","email":"me@example.com"}` — rescan and alert |
+| GET | `/api/watch` | watched targets, whether mail is configured |
+| GET | `/api/export?id=&format=csv\|sarif` | scan result as CSV or SARIF |
+| GET | `/badge.svg?sphere=` | README badge with risk and gap counts |
+| GET | `/sphere/{slug}` | server-rendered sphere page, indexable and fast |
+| GET | `/sitemap.xml` | sphere pages |
+| POST | `/api/github/webhook` | pull request event, comments the diff on the PR |
 | GET | `/metrics` | Prometheus text |
 
 Verdicts: `keep` — you have it and the sphere grows; `risk` — you have it and the sphere declines;
@@ -103,6 +112,21 @@ Verdicts: `keep` — you have it and the sphere grows; `risk` — you have it an
 
 Limits are deliberate: body size, repositories per scan (20), scans per IP and globally. Without
 a token GitHub allows 60 requests per hour and the service caps itself at seven scans per hour.
+
+## Alerts, exports, evidence
+
+- **Watch.** `POST /api/watch` stores a target, its sphere and an optional email. The service
+  rescans it every `-watch-every` (6h by default) and mails the new risks only.
+  Mail needs `RADAR_SMTP_HOST`, `RADAR_SMTP_PORT`, `RADAR_SMTP_USER`, `RADAR_SMTP_PASS`,
+  `RADAR_SMTP_FROM`; without them the alert is written to the log.
+- **PR comments.** Point a GitHub webhook at `/api/github/webhook`, set
+  `RADAR_WEBHOOK_SECRET`; on `pull_request` events the service comments the diff for the
+  repository, only when that repository belongs to a collection.
+- **Evidence.** Every replacement in the slot table carries the adopter count and up to three
+  repository names, so a claim can be checked.
+- **Blast radius.** The code column shows how many sampled files import the technology.
+- **Snapshots.** Each `-dump-baseline` run writes `baselines/YYYY-MM-DD.json`; the changes tab
+  diffs the two newest ones.
 
 ## Deployment
 

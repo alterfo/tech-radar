@@ -27,22 +27,24 @@ type projTech struct {
 }
 
 type verdictRow struct {
-	ID        string  `json:"id"`
-	Label     string  `json:"label"`
-	Category  string  `json:"category"`
-	Slot      string  `json:"slot"`
-	Eco       string  `json:"eco"`
-	Mine      int     `json:"mine"`
-	Start     float64 `json:"start"`
-	End       float64 `json:"end"`
-	Growth    float64 `json:"growth"`
-	Denom     int     `json:"denom"`
-	ImpStart  float64 `json:"impStart"`
-	ImpEnd    float64 `json:"impEnd"`
-	ImpGrowth float64 `json:"impGrowth"`
-	ImpRepos  int     `json:"impRepos"`
-	ImpDenom  int     `json:"impDenom"`
-	Verdict   string  `json:"verdict"`
+	ID        string   `json:"id"`
+	Label     string   `json:"label"`
+	Category  string   `json:"category"`
+	Slot      string   `json:"slot"`
+	Eco       string   `json:"eco"`
+	Mine      int      `json:"mine"`
+	Start     float64  `json:"start"`
+	End       float64  `json:"end"`
+	Growth    float64  `json:"growth"`
+	Denom     int      `json:"denom"`
+	ImpStart  float64  `json:"impStart"`
+	ImpEnd    float64  `json:"impEnd"`
+	ImpGrowth float64  `json:"impGrowth"`
+	ImpRepos  int      `json:"impRepos"`
+	ImpDenom  int      `json:"impDenom"`
+	ImpFiles  int      `json:"impFiles"`
+	Adopters  []string `json:"adopters,omitempty"`
+	Verdict   string   `json:"verdict"`
 }
 
 type scanResult struct {
@@ -57,6 +59,8 @@ type scanResult struct {
 	SphereMetrics []metric       `json:"sphereMetrics"`
 	Baseline      string         `json:"baseline"`
 	Elapsed       string         `json:"elapsed"`
+	CompareTo     string         `json:"compareTo,omitempty"`
+	Compare       []deltaRow     `json:"compare,omitempty"`
 }
 
 func buildBaseline(cfg config, from, to time.Time, workers int, refresh bool) sphere {
@@ -172,7 +176,8 @@ func join(sphereName string, s *sphere, mine []projTech, repos int, failed []str
 			continue
 		}
 		row := verdictRow{ID: t.ID, Label: t.Label, Category: t.Category, Slot: t.Slot, Eco: t.Eco, Mine: n, Denom: m.Denom, Start: m.Start, End: m.End, Growth: m.Growth,
-			ImpStart: m.ImpStart, ImpEnd: m.ImpEnd, ImpGrowth: m.ImpGrowth, ImpRepos: m.ImpRepos, ImpDenom: m.ImpDenom}
+			ImpStart: m.ImpStart, ImpEnd: m.ImpEnd, ImpGrowth: m.ImpGrowth, ImpRepos: m.ImpRepos, ImpDenom: m.ImpDenom,
+			ImpFiles: m.ImpFiles, Adopters: m.Adopters}
 		switch {
 		case n > 0 && known && m.Growth >= 5:
 			row.Verdict = "keep"

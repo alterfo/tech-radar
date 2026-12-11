@@ -184,18 +184,20 @@ func headAt(owner, repo string, at time.Time) (string, error) {
 	return batch[0].SHA, nil
 }
 
-func importsAt(owner, repo, sha, eco string, paths []string, limit int) []string {
+func importsAt(owner, repo, sha, eco string, paths []string, limit int) ([]string, map[string]int) {
 	if sha == "" || len(paths) == 0 {
-		return nil
+		return nil, nil
 	}
+	files := map[string]int{}
 	seen := map[string]bool{}
-	var out []string
+	out := make([]string, 0, 64)
 	for _, p := range pickSourceFiles(paths, limit) {
 		body, err := rawFile(owner, repo, sha, p)
 		if err != nil {
 			continue
 		}
 		for _, spec := range extractImports(eco, string(body)) {
+			files[spec]++
 			if !seen[spec] {
 				seen[spec] = true
 				out = append(out, spec)
@@ -205,12 +207,13 @@ func importsAt(owner, repo, sha, eco string, paths []string, limit int) []string
 	if len(out) > 400 {
 		out = out[:400]
 	}
-	return out
+	return out, files
 }
 
 type impRec struct {
-	Date time.Time `json:"date"`
-	Imps []string  `json:"imps"`
+	Date  time.Time      `json:"date"`
+	Imps  []string       `json:"imps"`
+	Files map[string]int `json:"files,omitempty"`
 }
 
 func impsCachePath(repo string, dates []time.Time) string {
@@ -233,6 +236,15 @@ func loadImps(path string) ([]impRec, bool) {
 		}
 	}
 	return nil, false
+}
+
+func recHasFiles(recs []impRec) bool {
+	for _, r := range recs {
+		if len(r.Files) > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 func saveImps(path string, recs []impRec) {

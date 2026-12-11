@@ -2,6 +2,7 @@ package main
 
 import (
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -95,5 +96,49 @@ func TestPickSourceFilesSkipsVendor(t *testing.T) {
 	}
 	if len(got) == 0 {
 		t.Fatal("no files picked")
+	}
+}
+
+func TestDiffSpheres(t *testing.T) {
+	old := &sphere{Metrics: map[string][]metric{
+		"UI kits": {{ID: "react", Label: "React", End: 40}, {ID: "vue", Label: "Vue", End: 10, ImpEnd: 20}},
+	}}
+	cur := &sphere{Metrics: map[string][]metric{
+		"UI kits": {{ID: "react", Label: "React", End: 30}, {ID: "vue", Label: "Vue", End: 10, ImpEnd: 25}, {ID: "svelte", Label: "Svelte", End: 5}},
+	}}
+	rows := diffSpheres(old, cur)
+	if len(rows) != 2 {
+		t.Fatalf("rows = %d, want 2: %+v", len(rows), rows)
+	}
+	if rows[0].ID != "react" || rows[0].Delta != -10 {
+		t.Errorf("first row = %+v, want react -10", rows[0])
+	}
+	if rows[1].ID != "vue" || rows[1].ImpNow != 25 {
+		t.Errorf("second row = %+v, want vue code 25", rows[1])
+	}
+}
+
+func TestBadgeAndCSV(t *testing.T) {
+	svg := string(badgeSVG("radar ui kits", "6 risk / 4 gap", "#f85149"))
+	if !strings.Contains(svg, "radar ui kits") || !strings.Contains(svg, "<svg") {
+		t.Fatalf("badge = %q", svg)
+	}
+	res := scanResult{Sphere: "UI kits", Rows: []verdictRow{{Label: "React", Eco: "js", Verdict: "risk", Start: 40, End: 30, Growth: -10, ImpFiles: 12}}}
+	var buf strings.Builder
+	writeCSV(&buf, res)
+	lines := strings.Split(strings.TrimSpace(buf.String()), "\n")
+	if len(lines) != 2 || !strings.Contains(lines[0], "code_growth") || !strings.Contains(lines[1], "React") {
+		t.Fatalf("csv = %q", buf.String())
+	}
+}
+
+func TestSphereSlugRoundTrip(t *testing.T) {
+	cfg := config{Collections: []collection{{Name: "Data and ML"}, {Name: "UI kits"}}}
+	base := &sphere{Metrics: map[string][]metric{"Data and ML": {}}}
+	for _, name := range []string{"Data and ML", "UI kits"} {
+		slug := sphereSlug(name)
+		if got := sphereFromSlug(base, cfg, slug); got != name {
+			t.Errorf("slug %q -> %q, want %q", slug, got, name)
+		}
 	}
 }

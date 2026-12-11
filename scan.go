@@ -27,11 +27,12 @@ type commit struct {
 }
 
 type sample struct {
-	Date time.Time `json:"date"`
-	Eco  string    `json:"eco"`
-	Deps []string  `json:"deps"`
-	Imps []string  `json:"imps,omitempty"`
-	Name string    `json:"name"`
+	Date     time.Time      `json:"date"`
+	Eco      string         `json:"eco"`
+	Deps     []string       `json:"deps"`
+	Imps     []string       `json:"imps,omitempty"`
+	ImpFiles map[string]int `json:"impFiles,omitempty"`
+	Name     string         `json:"name"`
 }
 
 type repoResult struct {
@@ -71,6 +72,7 @@ var (
 
 var (
 	monoPkgs       = 6
+	watchEvery     = 6 * time.Hour
 	importsSet     = false
 	scanImports    = true
 	importFiles    = 12
@@ -380,13 +382,14 @@ func attachImports(owner, repoName, repo string, res *repoResult, dates []time.T
 			for i := range res.Samples {
 				if res.Samples[i].Date.Equal(r.Date) {
 					res.Samples[i].Imps = r.Imps
+					res.Samples[i].ImpFiles = r.Files
 					hit = true
 				}
 			}
 		}
 		return hit
 	}
-	if recs, ok := loadImps(cachePath); ok && apply(recs) {
+	if recs, ok := loadImps(cachePath); ok && recHasFiles(recs) && apply(recs) {
 		return
 	}
 	recs := make([]impRec, 0, len(idx))
@@ -403,8 +406,8 @@ func attachImports(owner, repoName, repo string, res *repoResult, dates []time.T
 		if err != nil {
 			continue
 		}
-		sm.Imps = importsAt(owner, repoName, sha, sm.Eco, tree, importFiles)
-		recs = append(recs, impRec{Date: sm.Date, Imps: sm.Imps})
+		sm.Imps, sm.ImpFiles = importsAt(owner, repoName, sha, sm.Eco, tree, importFiles)
+		recs = append(recs, impRec{Date: sm.Date, Imps: sm.Imps, Files: sm.ImpFiles})
 	}
 	saveImps(cachePath, recs)
 }
@@ -568,7 +571,7 @@ func workspaceManifests(owner, repo string, files map[string]bool, at time.Time)
 }
 
 func cacheKey(repo string, dates []time.Time) string {
-	return strings.ReplaceAll(repo, "/", "__") + "_v4_" + dates[0].Format("2006") + "_" + dates[len(dates)-1].Format("2006") + ".json"
+	return strings.ReplaceAll(repo, "/", "__") + "_v5_" + dates[0].Format("2006") + "_" + dates[len(dates)-1].Format("2006") + ".json"
 }
 
 func cachedRepos(targets []string, dates []time.Time) int {
@@ -599,6 +602,7 @@ func cachedScan(repo, collection string, refresh bool, dates []time.Time) repoRe
 					if len(parts) == 2 {
 						for i := range r.Samples {
 							r.Samples[i].Imps = nil
+							r.Samples[i].ImpFiles = nil
 						}
 						attachImports(parts[0], parts[1], repo, &r, dates)
 						if out, e := json.Marshal(r); e == nil {

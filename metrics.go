@@ -31,6 +31,8 @@ type metric struct {
 	ImpGrowth   float64  `json:"impGrowth"`
 	ImpRepos    int      `json:"impRepos"`
 	ImpDenom    int      `json:"impDenom"`
+	ImpFiles    int      `json:"impFiles"`
+	Adopters    []string `json:"adopters,omitempty"`
 	Collections []string `json:"collections"`
 }
 
@@ -192,7 +194,36 @@ func compute(results []repoResult, from, to time.Time) payload {
 				impStart++
 			}
 		}
+		if m.Denom < 3 {
+			continue
+		}
 		m.ImpRepos, m.ImpDenom = impEnd, impEndDen[t.Eco]
+		files := 0
+		adopters := make([]string, 0, 6)
+		for _, r := range results {
+			ss := ecoAt(r, t.Eco, to)
+			if len(ss) == 0 {
+				continue
+			}
+			hit := false
+			for _, sm := range ss {
+				for spec, n := range sm.ImpFiles {
+					if t.matchDeps(map[string]bool{spec: true}) {
+						files += n
+						hit = true
+					}
+				}
+				if len(sm.Imps) > 0 && matchesImps(t, []sample{sm}) {
+					hit = true
+				}
+			}
+			if hit && len(adopters) < 6 {
+				adopters = append(adopters, r.Repo)
+			}
+		}
+		m.ImpFiles = files
+		sort.Strings(adopters)
+		m.Adopters = adopters
 		if impEndDen[t.Eco] > 0 {
 			m.ImpEnd = float64(impEnd) / float64(impEndDen[t.Eco]) * 100
 		}

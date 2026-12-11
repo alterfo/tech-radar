@@ -64,6 +64,7 @@ type pendingJob struct {
 	sphere     string
 	ip         string
 	collection bool
+	compareTo  time.Time
 }
 
 func newScanner(cfg config, base *sphere, dir string, from, to time.Time) *scanner {
@@ -120,8 +121,11 @@ func (s *scanner) take(n int) bool {
 	return true
 }
 
-func (s *scanner) submit(targets []string, sphereName, ip string, collection bool) (*jobState, error) {
+func (s *scanner) submit(targets []string, sphereName, ip string, collection bool, compareTo time.Time) (*jobState, error) {
 	key := sphereName + "|" + strings.Join(targets, ",")
+	if !compareTo.IsZero() {
+		key += "|cmp:" + compareTo.Format("2006-01-02")
+	}
 	s.mu.Lock()
 	if r, ok := s.cache[key]; ok {
 		j := &jobState{ID: newID(), State: "done", Result: r, Created: time.Now()}
@@ -139,7 +143,7 @@ func (s *scanner) submit(targets []string, sphereName, ip string, collection boo
 	j := &jobState{ID: newID(), State: "queued", Step: "в очереди", Created: time.Now()}
 	s.jobs[j.ID] = j
 	s.mu.Unlock()
-	s.queue <- &pendingJob{j: j, targets: targets, sphere: sphereName, ip: ip, collection: collection}
+	s.queue <- &pendingJob{j: j, targets: targets, sphere: sphereName, ip: ip, collection: collection, compareTo: compareTo}
 	return j, nil
 }
 
@@ -202,6 +206,14 @@ func (s *scanner) run(p *pendingJob) {
 		res.Target = "готовый набор · " + p.sphere
 	}
 	res.Ecos = ecos
+	if !p.compareTo.IsZero() {
+		oldDates := spread(s.from, p.compareTo, 7)
+		oldResults := scanAll([]collection{{Name: p.sphere, Repos: p.targets}}, 4, false, oldDates)
+		oldMine := projectTechs(oldResults, p.compareTo)
+		oldRes := join(p.sphere, s.base, oldMine, okRepos, nil, ecos, "")
+		res.CompareTo = p.compareTo.Format("2006-01-02")
+		res.Compare = diffRows(oldRes.Rows, res.Rows)
+	}
 	if okRepos == 0 {
 		msg := "ни в одном репозитории нет поддерживаемого манифеста"
 		for _, f := range reports {
@@ -288,6 +300,7 @@ type scanReq struct {
 	Target     string `json:"target"`
 	Sphere     string `json:"sphere"`
 	Collection bool   `json:"collection"`
+	CompareTo  string `json:"compareTo"`
 }
 
 func clientIP(r *http.Request) string {
@@ -306,7 +319,7 @@ func writeJSON(w http.ResponseWriter, code int, v any) {
 	json.NewEncoder(w).Encode(v)
 }
 
-func serveService(addr string, cfg config, base *sphere, dir string, from, to time.Time) error {
+func serveService(addr string, cfg config, base *sphere, dir string, from, to time.Time, snapDir, stateDir string) error {
 	sc := newScanner(cfg, base, dir, from, to)
 	sc.mon = newMonitor()
 	page := newLimiter(60, time.Minute)
@@ -398,7 +411,16 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 			writeJSON(w, 429, map[string]string{"error": "общий лимит GitHub исчерпан, попробуй позже"})
 			return
 		}
-		j, err := sc.submit(targets, req.Sphere, ip, req.Collection)
+		var compareTo time.Time
+		if req.CompareTo != "" {
+			t, err := time.Parse("2006-01-02", req.CompareTo)
+			if err != nil || !t.After(sc.from) || !t.Before(sc.to) {
+				writeJSON(w, 400, map[string]string{"error": "compareTo: дата вне окна"})
+				return
+			}
+			compareTo = t
+		}
+		j, err := sc.submit(targets, req.Sphere, ip, req.Collection, compareTo)
 		if err != nil {
 			writeJSON(w, 400, map[string]string{"error": err.Error()})
 			return
@@ -436,6 +458,10 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 		out["cache_repos"] = cacheRepos()
 		writeJSON(w, 200, out)
 	})
+	store := newWatchStore(filepath.Join(stateDir, "watch.json"))
+	go sc.watchLoop(watchEvery, store)
+	registerExtras(mux, sc, cfg, base, snapDir, store, scanLimit)
+
 	mux.HandleFunc("/metrics", func(w http.ResponseWriter, r *http.Request) {
 		sc.mu.Lock()
 		jobs := len(sc.jobs)

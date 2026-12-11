@@ -18,7 +18,21 @@
         "cockroachdb/cockroach",
         "neo4j/neo4j",
         "apache/ignite",
-        "questdb/questdb"
+        "questdb/questdb",
+        "valkey-io/valkey",
+        "apache/cassandra",
+        "surrealdb/surrealdb",
+        "prisma/prisma",
+        "apache/druid",
+        "opensearch-project/OpenSearch",
+        "meilisearch/meilisearch",
+        "qdrant/qdrant",
+        "weaviate/weaviate",
+        "dgraph-io/dgraph",
+        "redis/redis",
+        "typeorm/typeorm",
+        "sequelize/sequelize",
+        "diesel-rs/diesel"
       ]
     },
     {
@@ -42,7 +56,17 @@
         "bokeh/bokeh",
         "BerriAI/litellm",
         "instructor-ai/instructor",
-        "pydantic/pydantic-ai"
+        "pydantic/pydantic-ai",
+        "langchain-ai/langchain",
+        "microsoft/autogen",
+        "ggml-org/llama.cpp",
+        "comfyanonymous/ComfyUI",
+        "AUTOMATIC1111/stable-diffusion-webui",
+        "agno-agi/agno",
+        "n8n-io/n8n",
+        "mem0ai/mem0",
+        "stanfordnlp/dspy",
+        "chainlit/chainlit"
       ]
     },
     {
@@ -67,7 +91,12 @@
         "remix-run/remix",
         "withastro/astro",
         "sveltejs/kit",
-        "koajs/koa"
+        "koajs/koa",
+        "vuejs/vue",
+        "laravel/laravel",
+        "rails/rails",
+        "phoenixframework/phoenix",
+        "rwf2/Rocket"
       ]
     },
     {
@@ -94,7 +123,19 @@
         "labstack/echo",
         "spf13/cobra",
         "spf13/viper",
-        "stretchr/testify"
+        "stretchr/testify",
+        "trpc/trpc",
+        "hapijs/hapi",
+        "strapi/strapi",
+        "directus/directus",
+        "supabase/supabase",
+        "appwrite/appwrite",
+        "payloadcms/payload",
+        "medusajs/medusa",
+        "saleor/saleor",
+        "grpc/grpc-go",
+        "bufbuild/connect-go",
+        "apache/thrift"
       ]
     },
     {
@@ -116,7 +157,16 @@
         "parcel-bundler/parcel",
         "swc-project/swc",
         "babel/babel",
-        "preactjs/wmr"
+        "preactjs/wmr",
+        "gulpjs/gulp",
+        "buck2",
+        "pantsbuild/pants",
+        "apache/maven",
+        "ninja-build/ninja",
+        "SCons/scons",
+        "nrwl/nx",
+        "lerna/lerna",
+        "changesets/changesets"
       ]
     },
     {
@@ -137,7 +187,16 @@
         "gotestyourself/gotestsum",
         "onsi/ginkgo",
         "nose-devs/nose",
-        "tox-dev/tox"
+        "tox-dev/tox",
+        "SeleniumHQ/selenium",
+        "puppeteer/puppeteer",
+        "grafana/k6",
+        "locustio/locust",
+        "tapjs/tapjs",
+        "chaijs/chai",
+        "sinonjs/sinon",
+        "testcontainers/testcontainers-java",
+        "pact-foundation/pact-js"
       ]
     },
     {
@@ -162,7 +221,17 @@
         "radix-ui/primitives",
         "tremorlabs/tremor",
         "storybookjs/storybook",
-        "emotion-js/emotion"
+        "emotion-js/emotion",
+        "tailwindlabs/headlessui",
+        "twbs/bootstrap",
+        "jgthms/bulma",
+        "Semantic-Org/Semantic-UI",
+        "heroui-inc/heroui",
+        "saadeghi/daisyui",
+        "themesberg/flowbite",
+        "primefaces/primereact",
+        "vuetifyjs/vuetify",
+        "quasarframework/quasar"
       ]
     },
     {
@@ -186,7 +255,18 @@
         "trufflesecurity/trufflehog",
         "jesseduffield/lazygit",
         "derailed/k9s",
-        "neovim/neovim"
+        "neovim/neovim",
+        "microsoft/vscode",
+        "zed-industries/zed",
+        "jj-vcs/jj",
+        "git/git",
+        "cli/cli",
+        "starship/starship",
+        "tmux/tmux",
+        "htop-dev/htop",
+        "sharkdp/bat",
+        "eza-community/eza",
+        "extrawurst/gitui"
       ]
     },
     {
@@ -221,7 +301,13 @@
         "envoyproxy/envoy",
         "apache/kafka",
         "apache/flink",
-        "apache/hadoop"
+        "apache/hadoop",
+        "containerd/containerd",
+        "cilium/cilium",
+        "nginx/nginx",
+        "haproxy/haproxy",
+        "k3s-io/k3s",
+        "linkerd/linkerd2"
       ]
     },
     {
@@ -255,7 +341,17 @@
         "encode/httpx",
         "encode/starlette",
         "encode/uvicorn",
-        "great-expectations/great_expectations"
+        "great-expectations/great_expectations",
+        "dbt-labs/dbt-core",
+        "PrefectHQ/prefect",
+        "dagster-io/dagster",
+        "kedro-org/kedro",
+        "mlflow/mlflow",
+        "ray-project/ray",
+        "apache/arrow",
+        "ibis-project/ibis",
+        "feast-dev/feast",
+        "temporalio/temporal"
       ]
     }
   ]
