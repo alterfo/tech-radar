@@ -81,6 +81,9 @@ var (
 
 func initToken() {
 	apiToken = os.Getenv("GITHUB_TOKEN")
+	if apiToken == "" {
+		apiToken = tokenFromFile("/usr/local/etc/radar/token")
+	}
 	if apiToken != "" {
 		return
 	}
@@ -88,6 +91,20 @@ func initToken() {
 	if err == nil {
 		apiToken = strings.TrimSpace(string(out))
 	}
+}
+
+func tokenFromFile(path string) string {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	for _, line := range strings.Split(string(b), "\n") {
+		line = strings.TrimSpace(line)
+		if v, ok := strings.CutPrefix(line, "GITHUB_TOKEN="); ok {
+			return strings.Trim(strings.TrimSpace(v), "\"'")
+		}
+	}
+	return ""
 }
 
 func apiGet(rawURL string, out any) error {

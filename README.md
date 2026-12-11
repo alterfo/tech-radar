@@ -128,6 +128,10 @@ a token GitHub allows 60 requests per hour and the service caps itself at seven 
 - **Snapshots.** Each `-dump-baseline` run writes `baselines/YYYY-MM-DD.json`; the changes tab
   diffs the two newest ones.
 
+The service reads a token from `GITHUB_TOKEN`, else from `/usr/local/etc/radar/token`
+(`GITHUB_TOKEN=...`, mode 640 `root:radar`), else from `gh auth token`. Without a token the
+budget is 60 requests per hour.
+
 ## Deployment
 
 Any small VPS is enough: 1 vCPU, 1 GB RAM, 10 GB disk, single static binary, JSON cache, no

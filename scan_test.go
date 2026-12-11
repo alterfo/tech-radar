@@ -1,6 +1,8 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -140,5 +142,17 @@ func TestSphereSlugRoundTrip(t *testing.T) {
 		if got := sphereFromSlug(base, cfg, slug); got != name {
 			t.Errorf("slug %q -> %q, want %q", slug, got, name)
 		}
+	}
+}
+
+func TestTokenFromFile(t *testing.T) {
+	dir := t.TempDir()
+	p := filepath.Join(dir, "token")
+	os.WriteFile(p, []byte("# comment\nGITHUB_TOKEN=\"abc123\"\n"), 0o600)
+	if got := tokenFromFile(p); got != "abc123" {
+		t.Fatalf("token = %q, want abc123", got)
+	}
+	if got := tokenFromFile(filepath.Join(dir, "missing")); got != "" {
+		t.Fatalf("missing file token = %q, want empty", got)
 	}
 }
