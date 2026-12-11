@@ -16,3 +16,5 @@
 *.local
 .env
 .env.*
+
+baselines/latest.json

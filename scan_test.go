@@ -101,10 +101,10 @@ func TestPickSourceFilesSkipsVendor(t *testing.T) {
 
 func TestDiffSpheres(t *testing.T) {
 	old := &sphere{Metrics: map[string][]metric{
-		"UI kits": {{ID: "react", Label: "React", End: 40}, {ID: "vue", Label: "Vue", End: 10, ImpEnd: 20}},
+		"UI kits": {{ID: "react", Label: "React", End: 40, Denom: 20}, {ID: "vue", Label: "Vue", End: 10, ImpEnd: 20, Denom: 20}},
 	}}
 	cur := &sphere{Metrics: map[string][]metric{
-		"UI kits": {{ID: "react", Label: "React", End: 30}, {ID: "vue", Label: "Vue", End: 10, ImpEnd: 25}, {ID: "svelte", Label: "Svelte", End: 5}},
+		"UI kits": {{ID: "react", Label: "React", End: 30, Denom: 20}, {ID: "vue", Label: "Vue", End: 10, ImpEnd: 25, Denom: 20}, {ID: "svelte", Label: "Svelte", End: 5, Denom: 20}},
 	}}
 	rows := diffSpheres(old, cur)
 	if len(rows) != 2 {
@@ -113,8 +113,8 @@ func TestDiffSpheres(t *testing.T) {
 	if rows[0].ID != "react" || rows[0].Delta != -10 {
 		t.Errorf("first row = %+v, want react -10", rows[0])
 	}
-	if rows[1].ID != "vue" || rows[1].ImpNow != 25 {
-		t.Errorf("second row = %+v, want vue code 25", rows[1])
+	if rows[1].ID != "vue" || rows[1].ImpNow != 25 || rows[1].Denom != 20 {
+		t.Errorf("second row = %+v, want vue code 25 denom 20", rows[1])
 	}
 }
 

@@ -94,12 +94,16 @@ func diffSpheres(old, cur *sphere) []deltaRow {
 			if !ok {
 				continue
 			}
+			if prev.Denom < 8 || m.Denom < 8 {
+				continue
+			}
 			d := m.End - prev.End
 			di := m.ImpEnd - prev.ImpEnd
 			if d == 0 && di == 0 {
 				continue
 			}
-			out = append(out, deltaRow{Sphere: name, ID: m.ID, Label: m.Label, Then: prev.End, Now: m.End, Delta: d, ImpThen: prev.ImpEnd, ImpNow: m.ImpEnd})
+			out = append(out, deltaRow{Sphere: name, ID: m.ID, Label: m.Label, Then: prev.End, Now: m.End, Delta: d,
+				ImpThen: prev.ImpEnd, ImpNow: m.ImpEnd, Denom: m.Denom})
 		}
 	}
 	sort.Slice(out, func(i, j int) bool {
