@@ -1,127 +1,56 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark" data-accent="radar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tech Radar — карта проекта</title>
-<style>
-  :root{
-    --bg:#080b10; --panel:#0f151d; --line:#1d2733; --text:#dfe6ee; --dim:#7c8896;
-    --acc:#f0b429; --keep:#3fb950; --risk:#f85149; --gap:#58a6ff; --hold:#8b949e;
-  }
-  *{box-sizing:border-box}
-  [hidden]{display:none!important}
-  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
-  header{padding:22px 28px 14px;border-bottom:1px solid var(--line)}
-  h1{margin:0;font-size:21px;letter-spacing:-.2px}
-  .sub{color:var(--dim);font-size:12.5px;margin-top:4px}
-  main{padding:18px 28px 40px;max-width:1480px;margin:0 auto}
-  form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-  input,select,button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
-  input{flex:1;min-width:340px}
-  input::placeholder{color:#55616e}
-  button{background:#1b2430;cursor:pointer;font-weight:600}
-  button:hover{border-color:#2f3f52}
-  button:disabled{opacity:.5;cursor:default}
-  .hint{color:var(--dim);font-size:12px;margin:6px 0 18px}
-  #status{min-height:20px;font-size:13px;color:var(--acc);margin-bottom:14px}
-  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:22px;align-items:start}
-  @media(max-width:1180px){.wrap{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .card h2{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
-  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  .chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--dim);background:#0d131a}
-  .chip b{color:var(--text);font-weight:600}
-  .chip.risk b{color:var(--risk)} .chip.keep b{color:var(--keep)} .chip.gap b{color:var(--gap)}
-  table{width:100%;border-collapse:collapse;table-layout:fixed}
-  col.c1{width:32%} col.c2{width:8%} col.c3{width:20%} col.c5{width:7%} col.c6{width:15%} col.c4{width:18%}
-  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
-  td.num,th.num{text-align:right}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
-  .v{font-weight:600}
-  .v.keep{color:var(--keep)} .v.risk{color:var(--risk)} .v.gap{color:var(--gap)} .v.hold{color:var(--hold)}
-  .succ{color:var(--dim);font-size:11px;margin:2px 0 0 15px}
-  .succ.risk{color:var(--risk)}
-  .dim{color:#4d5865}
-  .actline{font-size:11.5px;color:#8b949e;margin-top:2px}
-  td.v{font-size:12.5px}
-  td.v.removed,td.v.fading{color:var(--risk)}
-  td.v.standard,td.v.rising{color:var(--keep)}
-  td.v.absent{color:var(--gap)}
-  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-  .act{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;color:#c9d1d9;background:#161b22;text-decoration:none;cursor:pointer}
-  .act:hover{border-color:#3d4757;color:#e6edf3}
-  .grp{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding-top:14px}
-  svg{display:block;width:100%;height:auto}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:12px;margin-top:8px}
-  .err{color:var(--risk)}
-  .health{display:flex;gap:9px;align-items:center;font-size:12px;color:var(--dim);margin:0 0 16px;flex-wrap:wrap}
-  .hdot{width:8px;height:8px;border-radius:50%;background:var(--keep);flex:none}
-  .hdot.warn{background:var(--acc)} .hdot.bad{background:var(--risk)}
-  .foot{color:#4d5865;font-size:11.5px;margin-top:26px;line-height:1.6}
-  .field{display:flex;flex-direction:column;gap:5px}
-  .field.own{flex:1;min-width:340px}
-  .field.own input{width:100%;min-width:0}
-  .field .cap{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
-  .field.own .cap{color:var(--acc)}
-  .badge{display:inline-block;font-size:10px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:8px;color:var(--dim);vertical-align:2px}
-  .badge.own{color:var(--acc);border-color:#4a3a12}
-  .note{color:var(--dim);font-size:11.5px;margin:-4px 0 10px;text-transform:none;letter-spacing:0;font-weight:400}
-  .explain{color:#9aa7b8;font-size:12.5px;margin:14px 0 8px;max-width:760px;line-height:1.55}
-  .tabs{display:flex;gap:6px;margin-bottom:14px}
-  .tab{background:#0d131a;border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:12.5px;color:var(--dim);cursor:pointer}
-  .tab.on{background:#1b2430;color:var(--text);border-color:#2f3f52;font-weight:600}
-  .cb{position:relative}
-  .sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#0d131a;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);max-height:340px;overflow:auto}
-  .sug li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px}
-  .sug li[aria-selected="true"]{background:#17222e}
-  .sug .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .sug .mt{color:var(--dim);font-size:11.5px;white-space:nowrap;display:flex;gap:8px;align-items:center}
-  .eco{font-size:10px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:#9aa7b8}
-  .eco.js{color:#e8d44d;border-color:#3d3a1c} .eco.go{color:#4fc3f7;border-color:#1c3340}
-  .eco.rust{color:#e0a07a;border-color:#3d2a20} .eco.java{color:#e07a5f;border-color:#3d221c}
-  .eco.python{color:#6aa9e9;border-color:#1d2c40} .eco.c{color:#9aa7b8}
-</style>
+<title>Tech Radar — карта технологий проекта</title>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/components.css">
 </head>
 <body>
-<header>
-  <h1>Tech Radar</h1>
-  <div class="sub" id="sub">карта твоего проекта рядом с опенсорсом той же сферы</div>
-</header>
-<main>
-  <div class="health" id="health"></div>
-  <div class="tabs" id="tabs">
+<div class="shell">
+  <header class="top">
+    <div>
+      <h1 class="brand"><span class="brand-mark"></span>Tech Radar</h1>
+      <p class="sub" id="sub">Карта твоего проекта рядом с открытым кодом той же сферы</p>
+    </div>
+    <div class="health" id="health"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Режим">
     <button type="button" class="tab on" data-mode="own">Свои репозитории</button>
     <button type="button" class="tab" data-mode="set">Готовый набор</button>
     <button type="button" class="tab" data-mode="changes">Что изменилось</button>
-  </div>
-  <form id="form">
-    <label class="field" id="f-set" hidden><span class="cap">готовый набор</span>
-      <select id="set"></select></label>
-    <label class="field own" id="f-own"><span class="cap">1 · твои репозитории</span>
+  </nav>
+
+  <form class="toolbar" id="form">
+    <label class="field wide" id="f-set" hidden><span class="cap">Готовый набор</span>
+      <select class="select" id="set"></select></label>
+    <label class="field" id="f-own"><span class="cap">1 · Твои репозитории</span>
       <div class="cb">
-        <input id="target" placeholder="начни вводить: mui, gin, pandas" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+        <input class="input" id="target" placeholder="начни вводить: mui, gin, pandas" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
         <ul class="sug" id="sug" role="listbox" hidden></ul>
       </div></label>
-    <label class="field" id="f-sphere"><span class="cap">2 · отрасль для сравнения</span>
-      <select id="sphere"></select></label>
-    <label class="field own" id="f-cmp"><span class="cap">сравнить с прошлым</span>
-      <select id="cmp">
+    <label class="field narrow" id="f-sphere"><span class="cap">2 · Отрасль</span>
+      <select class="select" id="sphere"></select></label>
+    <label class="field narrow" id="f-cmp"><span class="cap">Сравнить с прошлым</span>
+      <select class="select" id="cmp">
         <option value="">не сравнивать</option>
         <option value="quarter">квартал назад</option>
         <option value="half">полгода назад</option>
         <option value="year">год назад</option>
       </select></label>
-    <button id="go" type="submit">Построить</button>
+    <button class="btn btn-primary" id="go" type="submit">Построить</button>
   </form>
+
+  <p class="lead">Введи свои репозитории или выбери готовый набор. Сервис покажет, что выпиливается и чем заменяется, что приходит, а что уже стандарт.</p>
+  <p class="hint">Манифесты: package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, CMakeLists.txt, configure.ac. До 20 репозиториев.</p>
+
+  <div class="status" id="status"></div>
   <div id="chg"></div>
-  <div class="explain">Введи свои репозитории или выбери готовый набор. Сервис покажет, какие технологии растут, а какие уходят.</div>
-  <div class="hint">Поддерживаются манифесты: package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, CMakeLists.txt, configure.ac. До 20 репозиториев.</div>
-  <div id="status"></div>
   <div id="out"></div>
-  <div class="foot" id="foot"></div>
-</main>
+  <footer class="foot" id="foot"></footer>
+</div>
 <script>
 const ECO={js:["JS / TS","#e8d44d"],go:["Go","#4fc3f7"],rust:["Rust","#e0a07a"],java:["Java","#e07a5f"],python:["Python","#6aa9e9"],c:["C / C++","#9aa7b8"]};
 const SLOT={runtime:"рантайм",lang:"язык",ui:"UI",meta:"метафреймворк",server:"сервер",state:"состояние",orm:"ORM",cache:"кэш",test:"тесты",e2e:"e2e",bundler:"сборка",http:"HTTP",validation:"валидация",styling:"стили",lint:"линт",config:"конфиг",ai:"AI",logging:"логи",cli:"CLI",rpc:"RPC",obs:"наблюдаемость",json:"JSON",async:"асинхронность",data:"данные",ml:"ML",errors:"ошибки",time:"время",build:"сборка",cloud:"облако",templ:"шаблоны",lib:"библиотека",pkg:"пакетный менеджер"};
@@ -278,7 +207,7 @@ function loadChanges(){
     const corpus=d.reposFrom&&d.reposTo&&d.reposFrom!==d.reposTo
       ? `<div class="hint" style="margin:0 0 10px">Набор репозиториев изменился: ${d.reposFrom} → ${d.reposTo}. Часть дельты объясняется этим, а не рынком.</div>` : "";
     box.innerHTML=`<div class="note" style="margin-bottom:8px">${escapeHtml(d.from)} → ${escapeHtml(d.to)} · репозиториев ${d.reposTo}</div>${corpus}
-      <table><colgroup><col style="width:30%"><col style="width:22%"><col style="width:16%"><col style="width:14%"><col style="width:18%"></colgroup>
+      <table class="table"><colgroup><col style="width:30%"><col style="width:22%"><col style="width:16%"><col style="width:14%"><col style="width:18%"></colgroup>
       <tr><th>Технология</th><th>Сфера</th><th class="num">Манифест</th><th class="num">Δ</th><th class="num">В коде</th></tr>${rows}</table>`;
   }).catch(()=>{$("chg-body").textContent="не удалось прочитать снапшоты";});
 }
@@ -287,7 +216,7 @@ $("form").onsubmit=e=>{
   e.preventDefault();
   clearTimeout(timer);
   $("out").innerHTML="";
-  $("status").className="";
+  $("status").className="status";
   $("status").textContent="ставлю в очередь…";
   $("go").disabled=true;
   const own=mode==="own";
@@ -311,7 +240,7 @@ $("form").onsubmit=e=>{
 
 function fail(msg){
   $("go").disabled=false;
-  $("status").className="err";
+  $("status").className="status err";
   $("status").textContent=msg;
 }
 
@@ -412,7 +341,7 @@ function render(r){
     <div class="card">
       <h2>${leftTitle}</h2>
       <div class="note">${leftNote}</div>
-      <table>
+      <table class="table">
         <colgroup><col style="width:29%"><col style="width:8%"><col style="width:17%"><col style="width:7%"><col style="width:15%"><col style="width:24%"></colgroup>
         <tr><th>Технология</th><th class="num">${isSet?"Реп.":"Сейчас"}</th><th class="num">${isSet?"Манифест":"Сфера"}</th><th class="num">Δ</th><th class="num">В коде</th><th>Решение</th></tr>
         ${groups||`<tr><td colspan="6" style="color:var(--dim)">Совпадений со сферой нет</td></tr>`}
@@ -446,7 +375,7 @@ function slotTable(bySlot){
   });
   rows.sort((a,b)=>(b.grow.growth-b.fall.growth)-(a.grow.growth-a.fall.growth));
   if(!rows.length) return `<div style="color:var(--dim);font-size:12.5px">В этой сфере пока нет пар технологий одного назначения.</div>`;
-  return `<table><colgroup><col style="width:20%"><col style="width:27%"><col style="width:23%"><col style="width:30%"></colgroup>
+  return `<table class="table"><colgroup><col style="width:20%"><col style="width:27%"><col style="width:23%"><col style="width:30%"></colgroup>
     <tr><th>Назначение</th><th>Растёт</th><th>Сдаёт</th><th>Факты</th></tr>`+
     rows.slice(0,10).map(x=>`<tr>
       <td>${SLOT[x.slot]||x.slot}</td>
@@ -473,7 +402,7 @@ function compareCard(cmp,to){
   if(!rows)return "";
   return `<div class="card" style="margin-top:14px"><h2>Динамика твоих репозиториев<span class="badge">${escapeHtml(to)}</span></h2>
     <div class="note">Сколько репозиториев использовали технологию тогда и сейчас.</div>
-    <table><colgroup><col style="width:44%"><col style="width:34%"><col style="width:22%"></colgroup>
+    <table class="table"><colgroup><col style="width:44%"><col style="width:34%"><col style="width:22%"></colgroup>
     <tr><th>Технология</th><th class="num">Тогда → сейчас</th><th class="num">Δ</th></tr>${rows}</table></div>`;
 }
 
@@ -516,24 +445,24 @@ function radar(rows,mineSet){
   const maxAbs=Math.max(10,Math.ceil(Math.max(...data.map(t=>Math.abs(t.growth)),1)/10)*10);
   const x=p=>M.l+p/100*iw, y=g=>M.t+(maxAbs-g)/(2*maxAbs)*ih;
   for(let p=0;p<=100;p+=25){
-    svg.appendChild(el("line",{x1:x(p),y1:M.t,x2:x(p),y2:M.t+ih,stroke:"#182029"}));
-    const t=el("text",{x:x(p),y:H-14,"text-anchor":"middle",fill:"#5b6673","font-size":10});
+    svg.appendChild(el("line",{x1:x(p),y1:M.t,x2:x(p),y2:M.t+ih,stroke:"var(--border)"}));
+    const t=el("text",{x:x(p),y:H-14,"text-anchor":"middle",fill:"var(--text-muted)","font-size":10});
     t.textContent=p+"%"; svg.appendChild(t);
   }
   for(const g of [-maxAbs,-maxAbs/2,0,maxAbs/2,maxAbs]){
-    svg.appendChild(el("line",{x1:M.l,y1:y(g),x2:M.l+iw,y2:y(g),stroke:"#182029"}));
-    const t=el("text",{x:M.l-7,y:y(g)+3,"text-anchor":"end",fill:"#5b6673","font-size":10});
+    svg.appendChild(el("line",{x1:M.l,y1:y(g),x2:M.l+iw,y2:y(g),stroke:"var(--border)"}));
+    const t=el("text",{x:M.l-7,y:y(g)+3,"text-anchor":"end",fill:"var(--text-muted)","font-size":10});
     t.textContent=(g>0?"+":"")+g.toFixed(0); svg.appendChild(t);
   }
-  svg.appendChild(el("line",{x1:M.l,y1:y(0),x2:M.l+iw,y2:y(0),stroke:"#232f3d","stroke-dasharray":"3 3"}));
+  svg.appendChild(el("line",{x1:M.l,y1:y(0),x2:M.l+iw,y2:y(0),stroke:"var(--border-strong)","stroke-dasharray":"3 3"}));
   const labels=[];
   data.forEach(t=>{
-    const c=t.state==="standard"?"#3fb950":t.state==="rising"?"#58a6ff":t.state==="fading"?"#d29922":t.state==="removed"?"#f85149":"#8b949e";
+    const c=t.state==="standard"?"var(--success)":t.state==="rising"?"var(--accent)":t.state==="fading"?"var(--warning)":t.state==="removed"?"var(--danger)":"var(--text-muted)";
     const cx=x(t.end), cy=y(t.growth), r=3.5+Math.min(4,Math.log2((t.repos||1)+1));
     svg.appendChild(el("circle",{cx,cy,r:r+2,fill:c,opacity:".14"}));
     svg.appendChild(el("circle",{cx,cy,r,fill:c,opacity:".92"}));
     if(mineSet.has(t.id)){
-      svg.appendChild(el("circle",{cx,cy,r:r+4,fill:"none",stroke:"#e6edf3","stroke-width":"1.3",opacity:".9"}));
+      svg.appendChild(el("circle",{cx,cy,r:r+4,fill:"none",stroke:"var(--text)","stroke-width":"1.3",opacity:".9"}));
       labels.push({t,cx,cy,r});
     }
   });
@@ -546,7 +475,7 @@ function radar(rows,mineSet){
     for(const [bx,by,anchor,tx,ty] of tries){
       if(free(bx,by,w,h)){
         placed.push({x:bx,y:by,w,h});
-        const e=el("text",{x:tx,y:ty,"text-anchor":anchor,fill:"#c9d1d9","font-size":10});
+        const e=el("text",{x:tx,y:ty,"text-anchor":anchor,fill:"var(--text)","font-size":10});
         e.textContent=t.label; svg.appendChild(e); break;
       }
     }

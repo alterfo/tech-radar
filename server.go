@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-//go:embed web/app.html
+//go:embed web/app.html web/tokens.css web/components.css
 var appFS embed.FS
 
 var (
@@ -342,6 +342,20 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Write(app)
 	})
+	for _, asset := range []string{"tokens.css", "components.css"} {
+		name := asset
+		mux.HandleFunc("/"+name, func(w http.ResponseWriter, r *http.Request) {
+			b, err := appFS.ReadFile("web/" + name)
+			if err != nil {
+				http.NotFound(w, r)
+				return
+			}
+			w.Header().Set("Content-Type", "text/css; charset=utf-8")
+			w.Header().Set("Cache-Control", "public, max-age=600")
+			w.Write(b)
+		})
+	}
+
 	mux.HandleFunc("/api/spheres", func(w http.ResponseWriter, r *http.Request) {
 		names := make([]string, 0, len(cfg.Collections))
 		for _, c := range cfg.Collections {

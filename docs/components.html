@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="radar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Radar — компоненты</title>
+<link rel="stylesheet" href="../web/tokens.css">
+<link rel="stylesheet" href="../web/components.css">
+<style>
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
+  section { margin-bottom: var(--space-8); }
+  section > h2 { font-family: var(--font-display); font-size: 17px; margin: 0 0 var(--space-3); }
+  .lab { color: var(--text-muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: var(--space-2); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div>
+      <h1 class="brand"><span class="brand-mark"></span>Компоненты Tech Radar</h1>
+      <p class="sub">Слой компонентов поверх токенов дизайн-системы: только семантические переменные</p>
+    </div>
+    <div class="health">
+      <span><span class="hdot ok"></span>сервис ок</span><span>·</span>
+      <span>GitHub: осталось 4912/5000</span><span>·</span>
+      <span>сканов 12</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Кнопки</h2>
+    <div class="row">
+      <button class="btn btn-primary" type="button">Построить</button>
+      <button class="btn" type="button">Вторичная</button>
+      <button class="btn" type="button" disabled>Недоступна</button>
+      <a class="act" href="#">CSV</a>
+      <a class="act" href="#">SARIF</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Поля и переключатели</h2>
+    <form class="toolbar">
+      <label class="field"><span class="cap">1 · Твои репозитории</span>
+        <input class="input" placeholder="начни вводить: mui, gin, pandas"></label>
+      <label class="field narrow"><span class="cap">2 · Отрасль</span>
+        <select class="select"><option>UI-компоненты</option></select></label>
+      <label class="field narrow"><span class="cap">Сравнить с прошлым</span>
+        <select class="select"><option>квартал назад</option></select></label>
+      <button class="btn btn-primary" type="button">Построить</button>
+    </form>
+    <div class="row" style="margin-top:var(--space-4)">
+      <nav class="tabs" style="margin:0">
+        <button class="tab on" type="button">Свои репозитории</button>
+        <button class="tab" type="button">Готовый набор</button>
+        <button class="tab" type="button">Что изменилось</button>
+      </nav>
+    </div>
+  </section>
+
+  <section>
+    <h2>Чипы и бейджи</h2>
+    <div class="chips">
+      <span class="chip risk">выпиливается <b>6</b></span>
+      <span class="chip">уходит тихо <b>1</b></span>
+      <span class="chip gap">нет у тебя <b>2</b></span>
+      <span class="chip keep">стандарт <b>8</b></span>
+      <span class="chip">ниша <b>19</b></span>
+      <span class="chip">всего <b>32</b></span>
+    </div>
+    <div class="row">
+      <h2 style="margin:0">Заголовок карточки <span class="badge">20 репозиториев из базы</span> <span class="badge own">свои данные</span></h2>
+    </div>
+  </section>
+
+  <section>
+    <h2>Карточка и таблица</h2>
+    <div class="card">
+      <h2>Готовый набор · UI-компоненты <span class="badge">20 репозиториев из базы</span></h2>
+      <p class="note">Радар по набору открытых проектов: доля репозиториев, где технология есть в манифесте и в коде.</p>
+      <table class="table">
+        <colgroup><col style="width:30%"><col style="width:8%"><col style="width:17%"><col style="width:7%"><col style="width:16%"><col style="width:22%"></colgroup>
+        <tr><th>Технология</th><th class="num">Реп.</th><th class="num">Манифест</th><th class="num">Δ</th><th class="num">В коде</th><th>Решение</th></tr>
+        <tr><td colspan="6" class="grp">Выпиливается — есть замена</td></tr>
+        <tr>
+          <td><span class="dot" style="background:var(--warning)"></span><span class="name">Webpack</span>
+            <div class="succ">вместо него: Vite +7 п.п.</div></td>
+          <td class="num">3</td>
+          <td class="num">19% → 13%</td>
+          <td class="num risk">−6</td>
+          <td class="num">5→4 <span class="risk">−1</span><div class="succ">1 файлов</div></td>
+          <td class="v removed">выпиливается<div class="actline">заменить</div></td>
+        </tr>
+        <tr>
+          <td><span class="dot" style="background:var(--warning)"></span><span class="name">ESLint</span>
+            <div class="succ">вместо него: Biome +10 п.п.</div></td>
+          <td class="num">11</td>
+          <td class="num">65% → 53%</td>
+          <td class="num risk">−12</td>
+          <td class="num">5→0 <span class="risk">−5</span></td>
+          <td class="v fading">уходит тихо<div class="actline">не добавлять новое</div></td>
+        </tr>
+        <tr><td colspan="6" class="grp">Стандарт — так у большинства</td></tr>
+        <tr>
+          <td><span class="dot" style="background:var(--accent)"></span><span class="name">TypeScript</span></td>
+          <td class="num">16</td>
+          <td class="num">69% → 67%</td>
+          <td class="num risk">−3</td>
+          <td class="num">5→0 <span class="risk">−5</span></td>
+          <td class="v standard">стандарт<div class="actline">оставить</div></td>
+        </tr>
+        <tr><td colspan="6" class="grp">Приходит — растёт, но пока не стандарт</td></tr>
+        <tr>
+          <td><span class="dot" style="background:var(--warning)"></span><span class="name">Vitest</span></td>
+          <td class="num">10</td>
+          <td class="num">8% → 37%</td>
+          <td class="num keep">+29</td>
+          <td class="num">0→4 <span class="keep">+4</span><div class="succ">18 файлов</div></td>
+          <td class="v rising">приходит<div class="actline">можно брать</div></td>
+        </tr>
+        <tr><td colspan="6" class="grp">Ниша — редко и стабильно</td></tr>
+        <tr>
+          <td><span class="dot" style="background:var(--border-strong)"></span><span class="name">pnpm</span></td>
+          <td class="num">8</td>
+          <td class="num">19% → 27%</td>
+          <td class="num keep">+7</td>
+          <td class="num">0→0</td>
+          <td class="v niche">ниша<div class="actline">по ситуации</div></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Легенда и уведомления</h2>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--success)"></span>стандарт</span>
+      <span><span class="dot" style="background:var(--accent)"></span>приходит</span>
+      <span><span class="dot" style="background:var(--warning)"></span>уходит тихо</span>
+      <span><span class="dot" style="background:var(--danger)"></span>выпиливается</span>
+      <span><span class="dot" style="background:var(--text-muted)"></span>ниша</span>
+    </div>
+    <p class="hint">Набор репозиториев изменился: 207 → 294. Часть дельты объясняется этим, а не рынком.</p>
+    <div class="drop"><span class="cap">Загрузка файла</span><p class="note" style="margin:6px 0 0">Зона для будущего импорта списка репозиториев.</p></div>
+    <div class="acts"><a class="act" href="#">CSV</a><a class="act" href="#">SARIF</a><a class="act" href="#">Бейдж</a><button class="act" type="button">Следить</button></div>
+  </section>
+
+  <footer class="foot">Токены: <span class="mono">web/tokens.css</span> из <span class="mono">system/design-system</span>. Компоненты: <span class="mono">web/components.css</span>.</footer>
+</div>
+</body>
+</html>

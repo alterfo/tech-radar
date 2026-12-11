@@ -132,6 +132,21 @@ The service reads a token from `GITHUB_TOKEN`, else from `/usr/local/etc/radar/t
 (`GITHUB_TOKEN=...`, mode 640 `root:radar`), else from `gh auth token`. Without a token the
 budget is 60 requests per hour.
 
+## Design system
+
+The interface is built on the shared token set from `system/design-system`: `web/tokens.css` is
+generated there (`make tokens` refreshes it) and `web/components.css` is this project's component
+layer. Components consume semantic tokens only, so `--danger`, `--surface` or `--space-4` change the
+whole UI in one place.
+
+Screens: controls and tabs, the verdict table with five states, the radar chart with a state legend,
+the slots table, and the changes tab. [`docs/components.html`](docs/components.html) shows every
+component in isolation; it opens from disk and needs no server.
+
+The dark theme with the `radar` accent is set on `<html data-theme="dark" data-accent="radar">`.
+Fonts are the token stacks; ship `Golos Text`, `Unbounded` and `JetBrains Mono` woff2 files to see
+the intended typography instead of the system fallback.
+
 ## Deployment
 
 Any small VPS is enough: 1 vCPU, 1 GB RAM, 10 GB disk, single static binary, JSON cache, no

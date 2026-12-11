@@ -76,6 +76,14 @@ imports −5 while manifests hold), `rising` (+8 and share < 50%), `niche` (rest
 match to `absent` when the user lacks a technology the sphere treats as normal, and to `local`
 outside the sphere. The replacement is the fastest-growing peer in the same `eco|slot`.
 
+## Interface layer
+
+Three static files are embedded into the binary: `web/app.html`, `web/tokens.css` and
+`web/components.css`, served at `/`, `/tokens.css` and `/components.css`. Tokens are generated
+upstream by `system/design-system`; `make tokens` copies the build output, so never edit
+`web/tokens.css` by hand. `web/components.css` is the only place that maps semantic tokens to
+classes; the page markup holds no colour values, and chart colours are `var(--success)` and peers.
+
 ## Serving
 
 ```
