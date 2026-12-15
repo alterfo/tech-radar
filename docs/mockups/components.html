@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="radar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радар — макет 03, компоненты</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .kit { padding: 26px 0 70px; }
+  .kit-h { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.05; letter-spacing: -.01em; }
+  .kit-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); display: block; margin-bottom: 8px; }
+  .kit-sec { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; border-top: 1px solid var(--border); padding: 30px 0; align-items: start; }
+  .kit-note { margin: 10px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.5; max-width: 30ch; }
+  .kit-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .kit-col { display: flex; flex-direction: column; gap: 14px; }
+  .kit-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
+  .kit-cell { min-width: 160px; }
+  .kit-panel { max-width: 820px; }
+  .kit-slots { max-width: 620px; }
+  .kit-btn-hover { background: var(--accent-hover); }
+  .kit-kpis { display: flex; gap: 52px; }
+  .kit-sized h1 { font-size: 46px; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>радар</b><span>тех-радар по истории git</span></div>
+  <div class="status">
+    <em class="ok"><i></i>сервис ок</em>
+    <em>GitHub: лимит неизвестен</em>
+    <em>очередь 0</em>
+    <em>ошибок нет</em>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="mast" style="padding-bottom: 30px">
+    <div>
+      <p class="eyebrow"><b>Макет 03</b> — компоненты</p>
+      <h1>Компоненты радара.</h1>
+      <p class="lead">Каждый элемент — отдельно: слой, а не картинка.</p>
+    </div>
+  </div>
+
+  <div class="kit">
+
+    <section class="kit-sec">
+      <div>
+        <span class="kit-num">01</span>
+        <h2 class="kit-h">Кнопки</h2>
+        <p class="kit-note">Основная, при наведении и вторичная.</p>
+      </div>
+      <div class="kit-col">
+        <p class="kit-label">По умолчанию · наведение · вторичная</p>
+        <div class="kit-row">
+          <button class="btn" type="button">Построить</button>
+          <button class="btn kit-btn-hover" type="button">Построить</button>
+          <button class="ghost" type="button">Почему</button>
+          <button class="ghost" type="button">Заменить на Vite</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-sec">
+      <div>
+        <span class="kit-num">02</span>
+        <h2 class="kit-h">Чипы статуса</h2>
+        <p class="kit-note">Четыре решения и общий счётчик.</p>
+      </div>
+      <div class="kit-col">
+        <p class="kit-label">Выпиливается · стандарт · приходит · ниша · всего</p>
+        <div class="chips" style="padding:0">
+          <span class="chip leaving"><b>6</b> выпиливается</span>
+          <span class="chip std"><b>2</b> стандарт</span>
+          <span class="chip coming"><b>5</b> приходит</span>
+          <span class="chip"><b>19</b> ниша</span>
+          <span class="chip"><b>32</b> всего</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-sec">
+      <div>
+        <span class="kit-num">03</span>
+        <h2 class="kit-h">Поля запроса</h2>
+        <p class="kit-note">Строка ввода, выбор набора и кнопка.</p>
+      </div>
+      <div class="kit-col">
+        <p class="kit-label">Строка запроса</p>
+        <div class="query" style="padding:0">
+          <div class="field"><span>owner/repo или организация</span><span class="hint">например, honojs</span></div>
+          <div class="field"><span>UI-компоненты · 30 репозиториев</span><span class="caret">▾</span></div>
+          <button class="btn" type="button">Построить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-sec">
+      <div>
+        <span class="kit-num">04</span>
+        <h2 class="kit-h">Табы</h2>
+        <p class="kit-note">Три режима, активный подчёркнут акцентом.</p>
+      </div>
+      <div class="kit-col">
+        <nav class="tabs" aria-label="Режим">
+          <button type="button">Свои репозитории</button>
+          <button type="button" class="active">Готовый набор</button>
+          <button type="button">Что изменилось</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="kit-sec">
+      <div>
+        <span class="kit-num">05</span>
+        <h2 class="kit-h">Панель и строка</h2>
+        <p class="kit-note">Шапка панели, заголовок таблицы и одна строка технологии.</p>
+      </div>
+      <section class="panel kit-panel">
+        <div class="panel__head">
+          <div>
+            <h2>Готовый набор · UI-компоненты</h2>
+            <p>Доля репозиториев, где технология есть в манифесте и в коде.</p>
+          </div>
+          <div class="panel__side">20 репозиториев</div>
+        </div>
+        <div class="tech">
+          <div class="tech__row tech__hrow">
+            <span>Технология</span><span>Реп.</span><span>Манифест</span><span>Δ</span><span>В коде</span><span>Решение</span>
+          </div>
+          <div class="tech__row leaving">
+            <span class="tech__name"><b><i class="dot"></i>Webpack</b><span>вместо него: Vite +7 п.п.</span></span>
+            <span class="tech__num">3</span>
+            <span class="tech__num">19% → 13%</span>
+            <span class="tech__num neg">−6</span>
+            <span class="tech__num">5→4 <span class="neg">−1</span></span>
+            <span class="tech__decision"><b>выпиливается</b><span>заменить</span></span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="kit-sec">
+      <div>
+        <span class="kit-num">06</span>
+        <h2 class="kit-h">Слоты</h2>
+        <p class="kit-note">Кто заменяет кого: таблица из четырёх колонок.</p>
+      </div>
+      <section class="panel kit-slots">
+        <div class="panel__head">
+          <div>
+            <h2>Слоты · кто вместо</h2>
+            <p>Замена считается по этому же набору.</p>
+          </div>
+        </div>
+        <table class="slots">
+          <thead><tr><th>Назначение</th><th>Растёт</th><th>Сдаёт</th><th>Факты</th></tr></thead>
+          <tbody>
+            <tr><td><b>тесты</b></td><td><span class="up">Vitest +29</span></td><td><span class="down">Jest −28</span></td><td class="dim">1 реп · 18 файлов</td></tr>
+            <tr><td><b>e2e</b></td><td><span class="up">Playwright +15</span></td><td><span class="down">Puppeteer −9</span></td><td class="dim">нет данных</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section class="kit-sec">
+      <div>
+        <span class="kit-num">07</span>
+        <h2 class="kit-h">Метрика и легенда</h2>
+        <p class="kit-note">Два числа в шапке и расшифровка диаграммы.</p>
+      </div>
+      <div class="kit-col">
+        <div class="kit-kpis">
+          <dl class="kpi"><dd>20</dd><dt>репозиториев</dt></dl>
+          <dl class="kpi"><dd>32</dd><dt>технологии</dt></dl>
+        </div>
+        <div class="legend" style="padding:0">
+          <span><i style="background: var(--success)"></i>стандарт</span>
+          <span><i style="background: var(--accent)"></i>приходит</span>
+          <span><i style="background: var(--warning)"></i>уходит тихо</span>
+          <span><i style="background: var(--danger)"></i>выпиливается</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+</body>
+</html>

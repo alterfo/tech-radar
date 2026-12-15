@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="radar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радар — макет 02, технология</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .crumbs { display: flex; gap: 14px; align-items: center; padding: 26px 0 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+  .crumbs a { color: var(--text); }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs i { font-style: normal; color: var(--accent); }
+
+  .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 22px 0 18px; flex-wrap: wrap; }
+  .title-row h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(56px, 7vw, 112px); line-height: .92; letter-spacing: -.03em; }
+  .verdict { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--danger); border-radius: 999px; color: var(--danger); font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .verdict i { width: 6px; height: 6px; border-radius: 50%; background: var(--danger); }
+  .subtitle { margin: 16px 0 6px; color: var(--text-muted); font-size: 15px; max-width: 52ch; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 18px 0 20px; }
+  .fact { background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .fact dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+  .fact dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.05; }
+  .fact dd.neg { color: var(--danger); }
+  .fact dd.pos { color: var(--accent); }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; padding-bottom: 56px; }
+
+  .chart-big { padding: 4px 18px 22px; }
+  .chart-big svg { display: block; width: 100%; height: auto; }
+  .grid-line { stroke: var(--border); stroke-width: 1; }
+  .axis-label { fill: var(--text-muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: .04em; }
+  .val-label { fill: var(--text); font-size: 12px; }
+  .series-accent { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .series-muted { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 5 5; }
+
+  .replace { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 22px 20px; }
+  .replace__name { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1; }
+  .replace__delta { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  .replace__note { color: var(--text-muted); font-size: 12px; margin: 6px 0 0; }
+
+  .repos { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .repos th { text-align: left; font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); font-weight: 400; padding: 0 22px 8px 0; }
+  .repos td { padding: 10px 22px 10px 0; border-top: 1px solid var(--border); }
+  .repos th:first-child, .repos td:first-child { padding-left: 22px; }
+  .repos td:last-child { padding-right: 22px; text-align: right; }
+  .repos b { font-weight: 500; }
+  .repos .dim { font-size: 11px; }
+
+  @media (max-width: 1000px) {
+    .cols { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>радар</b><span>тех-радар по истории git</span></div>
+  <div class="status">
+    <em class="ok"><i></i>сервис ок</em>
+    <em>GitHub: лимит неизвестен</em>
+    <em>очередь 0</em>
+    <em>ошибок нет</em>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="radar-overview.html">← Готовый набор</a>
+    <i>/</i>
+    <span>UI-компоненты</span>
+    <i>/</i>
+    <span>Webpack</span>
+  </nav>
+
+  <div class="title-row">
+    <div>
+      <p class="eyebrow"><b>Макет 02</b> — технология</p>
+      <h1>Webpack</h1>
+      <p class="subtitle">Сборщик модулей. Доля падает, а замены уже выросли: Vite и Vitest.</p>
+    </div>
+    <span class="verdict"><i></i>выпиливается</span>
+  </div>
+
+  <dl class="facts">
+    <div class="fact"><dt>Репозиториев</dt><dd>3</dd></div>
+    <div class="fact"><dt>В манифесте</dt><dd>19% <span class="dim" style="font-size:18px">← 29%</span></dd></div>
+    <div class="fact"><dt>В коде</dt><dd>5 → 4</dd></div>
+    <div class="fact"><dt>Δ за три года</dt><dd class="neg">−6 п.п.</dd></div>
+  </dl>
+
+  <div class="cols">
+
+    <section class="panel">
+      <div class="panel__head">
+        <div>
+          <h2>Проникновение</h2>
+          <p>Доля репозиториев набора, где Webpack есть в манифесте и в коде.</p>
+        </div>
+        <div class="panel__side">7 срезов</div>
+      </div>
+
+      <div class="chart-big">
+        <svg viewBox="0 0 900 280" role="img" aria-label="График проникновения Webpack по датам">
+          <line class="grid-line" x1="60" y1="30" x2="880" y2="30"></line>
+          <line class="grid-line" x1="60" y1="87" x2="880" y2="87"></line>
+          <line class="grid-line" x1="60" y1="143" x2="880" y2="143"></line>
+          <line class="grid-line" x1="60" y1="200" x2="880" y2="200"></line>
+          <line class="grid-line" x1="60" y1="230" x2="880" y2="230"></line>
+
+          <text class="axis-label" x="50" y="34" text-anchor="end">30%</text>
+          <text class="axis-label" x="50" y="91" text-anchor="end">20%</text>
+          <text class="axis-label" x="50" y="147" text-anchor="end">10%</text>
+          <text class="axis-label" x="50" y="203" text-anchor="end">0%</text>
+
+          <text class="axis-label" x="60" y="256" text-anchor="start">янв 23</text>
+          <text class="axis-label" x="197" y="256" text-anchor="middle">июл 23</text>
+          <text class="axis-label" x="333" y="256" text-anchor="middle">янв 24</text>
+          <text class="axis-label" x="470" y="256" text-anchor="middle">июл 24</text>
+          <text class="axis-label" x="607" y="256" text-anchor="middle">янв 25</text>
+          <text class="axis-label" x="743" y="256" text-anchor="middle">июл 25</text>
+          <text class="axis-label" x="880" y="256" text-anchor="end">янв 26</text>
+
+          <polyline class="series-accent" points="60,64.3 196.7,75.7 333.3,81.4 470,92.9 606.7,98.6 743.3,110 880,121.4"></polyline>
+          <polyline class="series-muted" points="60,115.7 196.7,132.9 333.3,144.3 470,150 606.7,161.4 743.3,172.9 880,178.6"></polyline>
+
+          <circle cx="60" cy="64.3" r="3.5" fill="var(--accent)"></circle>
+          <circle cx="196.7" cy="75.7" r="3.5" fill="var(--accent)"></circle>
+          <circle cx="333.3" cy="81.4" r="3.5" fill="var(--accent)"></circle>
+          <circle cx="470" cy="92.9" r="3.5" fill="var(--accent)"></circle>
+          <circle cx="606.7" cy="98.6" r="3.5" fill="var(--accent)"></circle>
+          <circle cx="743.3" cy="110" r="3.5" fill="var(--accent)"></circle>
+          <circle cx="880" cy="121.4" r="4.5" fill="var(--accent)"></circle>
+          <circle cx="880" cy="178.6" r="4" fill="var(--text-muted)"></circle>
+
+          <text class="val-label" x="868" y="108" text-anchor="end">19%</text>
+          <text class="val-label" x="868" y="199" text-anchor="end">9%</text>
+        </svg>
+      </div>
+
+      <div class="legend">
+        <span><i style="background: var(--accent)"></i>в манифесте</span>
+        <span><i style="background: var(--text-muted)"></i>в коде</span>
+      </div>
+    </section>
+
+    <div class="stack">
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2>Замена</h2>
+            <p>Растёт там, где Webpack сдаёт.</p>
+          </div>
+        </div>
+        <div class="replace">
+          <div>
+            <div class="replace__name">Vite</div>
+            <p class="replace__note">Сборщик на esbuild и Rollup.</p>
+          </div>
+          <div style="text-align:right">
+            <div class="replace__delta">+7 п.п.</div>
+            <p class="replace__note">за три года</p>
+          </div>
+        </div>
+        <div class="replace" style="justify-content:flex-start">
+          <button class="btn" type="button" style="padding:10px 18px">Заменить на Vite</button>
+          <button class="ghost" type="button">Почему</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2>Где встречается</h2>
+            <p>3 репозитория набора.</p>
+          </div>
+        </div>
+        <table class="repos">
+          <thead><tr><th>Репозиторий</th><th>Манифест</th><th>В коде</th></tr></thead>
+          <tbody>
+            <tr><td><b>acme/ui-kit</b><div class="dim">2 файла</div></td><td>да</td><td>да</td></tr>
+            <tr><td><b>acme/forms</b><div class="dim">1 файл</div></td><td>да</td><td>нет</td></tr>
+            <tr><td><b>acme/tables</b><div class="dim">1 файл</div></td><td>да</td><td>да</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+  </div>
+</main>
+</body>
+</html>

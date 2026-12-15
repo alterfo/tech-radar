@@ -47,3 +47,13 @@ Rules for this project. Global rules live in `~/.agents/AGENTS.md`.
 - **Upload with a portable archive and install in a separate block.** `tar czf` of macOS files carries AppleDouble `._*` entries and xattrs, and FreeBSD `tar` refuses them; use `--no-xattrs` on extraction and `COPYFILE_DISABLE=1` on creation. Never put the extraction and the `install` behind one `set -e`: the extraction fails, the archive is fine, and the deploy dies halfway.
 - **Prove the secret inside the process, not in the config.** `ps eww -p $(pgrep -f "radarsvc -service")` must show `GITHUB_TOKEN`, or a route must report the 5000 quota. Exporting in `radarsvc_prestart` did not reach `daemon -u radar`; the binary now reads `/usr/local/etc/radar/token` (mode 640 `root:radar`) itself.
 - **Read workspace manifests, not only the root.** A monorepo keeps `package.json` in `packages/*` and the root one may carry nothing. Read `pnpm-workspace.yaml`, `lerna.json`, `go.work`, `settings.gradle*`, `turbo.json`, `nx.json`, `rush.json` or `workspaces` in the root `package.json`, then resolve up to six manifests from the tree and merge their dependencies into the same date bucket.
+
+## Mockups
+
+- Mockups live in `docs/mockups/` and are self-contained: `tokens.css` is a snapshot of `system/design-system/dist/tokens.css`; `fonts.css` and `fonts/` are copies. Refresh after a token change.
+- Editable Penpot screens come from DOM extraction: one text layer per rendered line, per-side borders as thin rects, SVG circles and lines as `type: path`. Stroke caps must be null.
+- `mod-obj` `set` fails malli on typed attrs (`selrect`, `points`, `positionData`) and uuid vals. Send `assign` with the attr map; put `componentId`/`componentFile` on the `add-obj` obj.
+- `assign` decodes only the attrs you pass. After a move re-read `opacity` and text `height`; verify with `get-file`, not the response echo.
+- Instance children hold absolute page coordinates: moving a frame through RPC does not move its children.
+- A Penpot screenshot taller than 8192px repeats the top of the page; pass `clip.scale` below 8192 / height.
+- Headless Chrome needs `--enable-unsafe-swiftshader`; the Penpot workspace URL needs `?screen=workspace&file-id=…&page-id=…&team-id=…`.

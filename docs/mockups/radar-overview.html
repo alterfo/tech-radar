@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="radar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радар — макет 01, обзор</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .grid-line { stroke: var(--border); stroke-width: 1; }
+  .axis-label { fill: var(--text-muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: .04em; }
+  .pt-label { fill: var(--text); font-size: 11px; }
+  .pt-label.dim { fill: var(--text-muted); }
+  .c-success { fill: var(--success); }
+  .c-accent { fill: var(--accent); }
+  .c-danger { fill: var(--danger); }
+  .c-warning { fill: var(--warning); }
+  .c-muted { fill: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>радар</b><span>тех-радар по истории git</span></div>
+  <div class="status">
+    <em class="ok"><i></i>сервис ок</em>
+    <em>GitHub: лимит неизвестен</em>
+    <em>очередь 0</em>
+    <em>ошибок нет</em>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="mast">
+    <div>
+      <p class="eyebrow"><b>Макет 01</b> — обзор · срез 12 декабря 2026</p>
+      <h1>Что растёт и что умирает в вашем стеке.</h1>
+      <p class="lead">Каждое число приходит из коммита или исходного файла. Ни одной рукописной точки.</p>
+    </div>
+    <div class="mast__side">
+      <dl class="kpi"><dd>20</dd><dt>репозиториев</dt></dl>
+      <dl class="kpi"><dd>32</dd><dt>технологии</dt></dl>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Режим">
+    <button type="button">Свои репозитории</button>
+    <button type="button" class="active">Готовый набор</button>
+    <button type="button">Что изменилось</button>
+  </nav>
+
+  <div class="query">
+    <div class="field"><span>owner/repo или организация</span><span class="hint">например, honojs</span></div>
+    <div class="field"><span>UI-компоненты · 30 репозиториев</span><span class="caret">▾</span></div>
+    <button class="btn" type="button">Построить</button>
+  </div>
+
+  <div class="chips">
+    <span class="chip leaving"><b>6</b> выпиливается</span>
+    <span class="chip std"><b>2</b> стандарт</span>
+    <span class="chip coming"><b>5</b> приходит</span>
+    <span class="chip"><b>19</b> ниша</span>
+    <span class="chip"><b>32</b> всего</span>
+  </div>
+
+  <div class="grid">
+
+    <section class="panel">
+      <div class="panel__head">
+        <div>
+          <h2>Готовый набор · UI-компоненты</h2>
+          <p>Доля репозиториев, где технология есть в манифесте и в коде.</p>
+        </div>
+        <div class="panel__side">20 репозиториев</div>
+      </div>
+
+      <div class="tech">
+        <div class="tech__row tech__hrow">
+          <span>Технология</span><span>Реп.</span><span>Манифест</span><span>Δ</span><span>В коде</span><span>Решение</span>
+        </div>
+
+        <div class="tech__group leaving"><b>Выпиливается</b> — есть замена</div>
+
+        <div class="tech__row leaving">
+          <span class="tech__name"><b><i class="dot"></i>Webpack</b><span>вместо него: Vite +7 п.п.</span></span>
+          <span class="tech__num">3</span>
+          <span class="tech__num">19% → 13%</span>
+          <span class="tech__num neg">−6</span>
+          <span class="tech__num">5→4 <span class="neg">−1</span></span>
+          <span class="tech__decision"><b>выпиливается</b><span>заменить</span></span>
+        </div>
+
+        <div class="tech__row leaving">
+          <span class="tech__name"><b><i class="dot"></i>Puppeteer</b><span>вместо него: Playwright +15 п.п.</span></span>
+          <span class="tech__num">2</span>
+          <span class="tech__num">15% → 7%</span>
+          <span class="tech__num neg">−9</span>
+          <span class="tech__num">5→4 <span class="neg">−1</span></span>
+          <span class="tech__decision"><b>выпиливается</b><span>заменить</span></span>
+        </div>
+
+        <div class="tech__row leaving">
+          <span class="tech__name"><b><i class="dot"></i>esbuild</b><span>вместо него: Vite +7 п.п.</span></span>
+          <span class="tech__num">6</span>
+          <span class="tech__num">31% → 20%</span>
+          <span class="tech__num neg">−11</span>
+          <span class="tech__num">0→4 <span class="pos">+4</span></span>
+          <span class="tech__decision"><b>выпиливается</b><span>заменить</span></span>
+        </div>
+
+        <div class="tech__row leaving">
+          <span class="tech__name"><b><i class="dot"></i>Rollup</b><span>вместо него: Vite +7 п.п.</span></span>
+          <span class="tech__num">5</span>
+          <span class="tech__num">35% → 23%</span>
+          <span class="tech__num neg">−11</span>
+          <span class="tech__num dim">0→0</span>
+          <span class="tech__decision"><b>выпиливается</b><span>заменить</span></span>
+        </div>
+
+        <div class="tech__row leaving">
+          <span class="tech__name"><b><i class="dot"></i>ESLint</b><span>вместо него: Biome +10 п.п.</span></span>
+          <span class="tech__num">11</span>
+          <span class="tech__num">65% → 53%</span>
+          <span class="tech__num neg">−12</span>
+          <span class="tech__num">5→0 <span class="neg">−5</span></span>
+          <span class="tech__decision"><b>выпиливается</b><span>заменить</span></span>
+        </div>
+
+        <div class="tech__row leaving">
+          <span class="tech__name"><b><i class="dot"></i>Jest</b><span>вместо него: Vitest +29 п.п.</span></span>
+          <span class="tech__num">1</span>
+          <span class="tech__num">35% → 7%</span>
+          <span class="tech__num neg">−28</span>
+          <span class="tech__num dim">0→0</span>
+          <span class="tech__decision"><b>выпиливается</b><span>заменить</span></span>
+        </div>
+
+        <div class="tech__group std"><b>Стандарт</b> — так у большинства</div>
+
+        <div class="tech__row std">
+          <span class="tech__name"><b><i class="dot"></i>TypeScript</b><span>больше половины репозиториев</span></span>
+          <span class="tech__num">16</span>
+          <span class="tech__num">69% → 67%</span>
+          <span class="tech__num dim">−3</span>
+          <span class="tech__num">5→0 <span class="neg">−5</span></span>
+          <span class="tech__decision"><b>стандарт</b><span>оставить</span></span>
+        </div>
+
+        <div class="tech__row std">
+          <span class="tech__name"><b><i class="dot"></i>Prettier</b><span>форматирование по умолчанию</span></span>
+          <span class="tech__num">11</span>
+          <span class="tech__num">58% → 53%</span>
+          <span class="tech__num dim">−4</span>
+          <span class="tech__num">0→4 <span class="pos">+4</span></span>
+          <span class="tech__decision"><b>стандарт</b><span>оставить</span></span>
+        </div>
+
+        <div class="tech__group coming"><b>Приходит</b> — растёт, но пока не стандарт</div>
+
+        <div class="tech__row coming">
+          <span class="tech__name"><b><i class="dot"></i>Vitest</b><span>замена Jest и Mocha</span></span>
+          <span class="tech__num">10</span>
+          <span class="tech__num">8% → 37%</span>
+          <span class="tech__num pos">+29</span>
+          <span class="tech__num">0→4 <span class="pos">+4</span></span>
+          <span class="tech__decision"><b>приходит</b><span>можно брать</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2>Где растёт, где умирает</h2>
+            <p>Ось X — доля репозиториев. Ось Y — изменение за три года.</p>
+          </div>
+        </div>
+
+        <div class="chart">
+          <svg viewBox="0 0 520 372" role="img" aria-label="Точечная диаграмма технологий">
+            <line class="grid-line" x1="44" y1="20" x2="500" y2="20"></line>
+            <line class="grid-line" x1="44" y1="97.5" x2="500" y2="97.5"></line>
+            <line class="grid-line" x1="44" y1="175" x2="500" y2="175"></line>
+            <line class="grid-line" x1="44" y1="252.5" x2="500" y2="252.5"></line>
+            <line class="grid-line" x1="44" y1="330" x2="500" y2="330"></line>
+            <line class="grid-line" x1="44" y1="20" x2="44" y2="330"></line>
+            <line class="grid-line" x1="158" y1="20" x2="158" y2="330"></line>
+            <line class="grid-line" x1="272" y1="20" x2="272" y2="330"></line>
+            <line class="grid-line" x1="386" y1="20" x2="386" y2="330"></line>
+            <line class="grid-line" x1="500" y1="20" x2="500" y2="330"></line>
+
+            <text class="axis-label" x="44" y="346" text-anchor="middle">0%</text>
+            <text class="axis-label" x="158" y="346" text-anchor="middle">25%</text>
+            <text class="axis-label" x="272" y="346" text-anchor="middle">50%</text>
+            <text class="axis-label" x="386" y="346" text-anchor="middle">75%</text>
+            <text class="axis-label" x="500" y="346" text-anchor="end">100%</text>
+            <text class="axis-label" x="32" y="24" text-anchor="end">+30</text>
+            <text class="axis-label" x="32" y="101" text-anchor="end">+15</text>
+            <text class="axis-label" x="32" y="179" text-anchor="end">0</text>
+            <text class="axis-label" x="32" y="256" text-anchor="end">−15</text>
+            <text class="axis-label" x="32" y="334" text-anchor="end">−30</text>
+
+            <circle class="c-accent" cx="181" cy="61.3" r="5"></circle>
+            <text class="pt-label" x="191" y="57">Vite</text>
+
+            <circle class="c-accent" cx="212.7" cy="25.2" r="5"></circle>
+            <text class="pt-label" x="222" y="24">Vitest</text>
+
+            <circle class="c-accent" cx="217.3" cy="92.3" r="5"></circle>
+            <text class="pt-label" x="227" y="89">Playwright</text>
+
+            <circle class="c-accent" cx="158" cy="102.7" r="5"></circle>
+            <text class="pt-label dim" x="166" y="99">Tailwind</text>
+
+            <circle class="c-accent" cx="66.8" cy="123.3" r="5"></circle>
+            <text class="pt-label dim" x="76" y="120">Biome</text>
+
+            <circle class="c-danger" cx="98.7" cy="288.7" r="5"></circle>
+            <text class="pt-label dim" x="108" y="293">esbuild</text>
+
+            <circle class="c-danger" cx="80.5" cy="268" r="5"></circle>
+            <text class="pt-label dim" x="90" y="266">Rollup</text>
+
+            <circle class="c-danger" cx="203.6" cy="319.7" r="5"></circle>
+            <text class="pt-label" x="213" y="323">Jest</text>
+
+            <circle class="c-danger" cx="130.6" cy="206" r="5"></circle>
+            <text class="pt-label" x="140" y="203">Webpack</text>
+
+            <circle class="c-danger" cx="112.4" cy="221.5" r="5"></circle>
+            <text class="pt-label dim" x="122" y="232">Puppeteer</text>
+
+            <circle class="c-danger" cx="340.4" cy="237" r="5"></circle>
+            <text class="pt-label" x="350" y="241">ESLint</text>
+
+            <circle class="c-success" cx="308.5" cy="195.7" r="5"></circle>
+            <text class="pt-label dim" x="318" y="193">Prettier</text>
+
+            <circle class="c-success" cx="349.5" cy="154.3" r="5"></circle>
+            <text class="pt-label" x="359" y="151">TypeScript</text>
+
+            <circle class="c-warning" cx="294.8" cy="133.7" r="5"></circle>
+            <text class="pt-label dim" x="304" y="131">React</text>
+          </svg>
+        </div>
+
+        <div class="legend">
+          <span><i class="c-success" style="background: var(--success)"></i>стандарт</span>
+          <span><i style="background: var(--accent)"></i>приходит</span>
+          <span><i style="background: var(--warning)"></i>уходит тихо</span>
+          <span><i style="background: var(--danger)"></i>выпиливается</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2>Слоты · кто вместо</h2>
+            <p>Замена считается по этому же набору.</p>
+          </div>
+        </div>
+        <table class="slots">
+          <thead>
+            <tr><th>Назначение</th><th>Растёт</th><th>Сдаёт</th><th>Факты</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>тесты</b></td><td><span class="up">Vitest +29</span></td><td><span class="down">Jest −28</span></td><td class="dim">1 реп · 18 файлов</td></tr>
+            <tr><td><b>e2e</b></td><td><span class="up">Playwright +15</span></td><td><span class="down">Puppeteer −9</span></td><td class="dim">нет данных</td></tr>
+            <tr><td><b>линтер</b></td><td><span class="up">Biome +10</span></td><td><span class="down">ESLint −12</span></td><td class="dim">1 файл</td></tr>
+            <tr><td><b>сборка</b></td><td><span class="up">Vite +7</span></td><td><span class="down">Webpack −6</span></td><td class="dim">4 файла</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="radar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радар — макеты</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1460px; margin: 0 auto; padding: 44px 28px 80px; }
+  .eyebrow { margin: 0 0 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
+  .eyebrow b { color: var(--accent); font-weight: 400; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(44px, 6vw, 96px); line-height: .94; letter-spacing: -.03em; }
+  .lead { margin: 30px 0 0; color: var(--text-muted); font-size: 16px; max-width: 52ch; line-height: 1.45; }
+  .meta { display: flex; gap: 28px; margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+  .frame { margin-top: 56px; }
+  .frame__head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+  .frame__head h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -.01em; }
+  .frame__head a { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; }
+  .frame__head a:hover { color: var(--accent); }
+  iframe { display: block; width: 100%; height: 1080px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); }
+  .foot { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow"><b>Макеты</b> — радар · дизайн-система alterfo</p>
+  <h1>Радар,<br>три экрана.</h1>
+  <p class="lead">Новый вид на токенах дизайн-системы. Акцент — свой у продукта: <code>data-accent="radar"</code>.</p>
+  <p class="meta"><span>3 экрана</span><span>данные: готовый набор · UI-компоненты</span><span>v1.0 — декабрь 2026</span></p>
+
+  <div class="frame">
+    <div class="frame__head"><h2>01 — Обзор</h2><a href="radar-overview.html">открыть страницей ↗</a></div>
+    <iframe title="Радар — обзор" src="radar-overview.html" style="height: 1480px"></iframe>
+  </div>
+
+  <div class="frame">
+    <div class="frame__head"><h2>02 — Технология</h2><a href="radar-tech.html">открыть страницей ↗</a></div>
+    <iframe title="Радар — технология" src="radar-tech.html" style="height: 1040px"></iframe>
+  </div>
+
+  <div class="frame">
+    <div class="frame__head"><h2>03 — Компоненты</h2><a href="components.html">открыть страницей ↗</a></div>
+    <iframe title="Радар — компоненты" src="components.html" style="height: 1635px"></iframe>
+  </div>
+
+  <p class="foot">alterfo · design system · макеты радара</p>
+</div>
+<script>
+  for (const f of document.querySelectorAll("iframe")) {
+    const fit = () => {
+      try {
+        const h = f.contentDocument.documentElement.scrollHeight;
+        if (h) f.style.height = h + 4 + "px";
+      } catch (e) {}
+    };
+    f.addEventListener("load", fit);
+    if (f.contentDocument && f.contentDocument.readyState === "complete") fit();
+  }
+</script>
+</body>
+</html>
