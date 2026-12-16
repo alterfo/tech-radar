@@ -19,11 +19,12 @@ type sphere struct {
 }
 
 type projTech struct {
-	ID       string `json:"id"`
-	Label    string `json:"label"`
-	Category string `json:"category"`
-	Eco      string `json:"eco"`
-	Repos    int    `json:"repos"`
+	ID        string `json:"id"`
+	Label     string `json:"label"`
+	Category  string `json:"category"`
+	SlotLabel string `json:"slotLabel"`
+	Eco       string `json:"eco"`
+	Repos     int    `json:"repos"`
 }
 
 type verdictRow struct {
@@ -31,6 +32,7 @@ type verdictRow struct {
 	Label       string   `json:"label"`
 	Category    string   `json:"category"`
 	Slot        string   `json:"slot"`
+	SlotLabel   string   `json:"slotLabel"`
 	Eco         string   `json:"eco"`
 	Mine        int      `json:"mine"`
 	Start       float64  `json:"start"`
@@ -53,6 +55,8 @@ type verdictRow struct {
 type scanResult struct {
 	Target        string         `json:"target"`
 	Sphere        string         `json:"sphere"`
+	From          string         `json:"from"`
+	To            string         `json:"to"`
 	Repos         int            `json:"repos"`
 	Pkgs          int            `json:"pkgs"`
 	Failed        []string       `json:"failed"`
@@ -137,7 +141,7 @@ func projectTechs(results []repoResult, to time.Time) []projTech {
 	out := make([]projTech, 0, len(count))
 	for _, t := range techs {
 		if n, ok := count[t.ID]; ok {
-			out = append(out, projTech{ID: t.ID, Label: t.Label, Category: t.Category, Eco: t.Eco, Repos: n})
+			out = append(out, projTech{ID: t.ID, Label: t.Label, Category: t.Category, SlotLabel: slotLabel(t.Eco, t.Slot), Eco: t.Eco, Repos: n})
 		}
 	}
 	sort.Slice(out, func(i, j int) bool {
@@ -157,6 +161,8 @@ func join(sphereName string, s *sphere, mine []projTech, repos int, failed []str
 	}
 	res := scanResult{
 		Sphere:        sphereName,
+		From:          s.From,
+		To:            s.To,
 		Repos:         repos,
 		Failed:        failed,
 		Ecos:          map[string]int{},
@@ -179,7 +185,7 @@ func join(sphereName string, s *sphere, mine []projTech, repos int, failed []str
 		if n == 0 && !known {
 			continue
 		}
-		row := verdictRow{ID: t.ID, Label: t.Label, Category: t.Category, Slot: t.Slot, Eco: t.Eco, Mine: n, Denom: m.Denom, Start: m.Start, End: m.End, Growth: m.Growth,
+		row := verdictRow{ID: t.ID, Label: t.Label, Category: t.Category, Slot: t.Slot, SlotLabel: slotLabel(t.Eco, t.Slot), Eco: t.Eco, Mine: n, Denom: m.Denom, Start: m.Start, End: m.End, Growth: m.Growth,
 			ImpStart: m.ImpStart, ImpEnd: m.ImpEnd, ImpGrowth: m.ImpGrowth, ImpRepos: m.ImpRepos, ImpDenom: m.ImpDenom,
 			ImpFiles: m.ImpFiles, Adopters: m.Adopters, Action: m.Action,
 			Replacement: m.Replacement, ReplGrowth: m.ReplGrowth}

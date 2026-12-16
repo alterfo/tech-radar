@@ -391,10 +391,10 @@ func postComment(owner, repo string, number int, body string) error {
 }
 
 func csvRows(res scanResult) [][]string {
-	rows := [][]string{{"technology", "slot", "eco", "verdict", "manifest_start", "manifest_end", "manifest_growth", "code_start", "code_end", "code_growth", "files", "repos", "denom"}}
+	rows := [][]string{{"technology", "slot", "slot_label", "eco", "verdict", "manifest_start", "manifest_end", "manifest_growth", "code_start", "code_end", "code_growth", "files", "repos", "denom"}}
 	for _, r := range res.Rows {
 		rows = append(rows, []string{
-			r.Label, r.Slot, r.Eco, r.Verdict,
+			r.Label, r.Slot, r.SlotLabel, r.Eco, r.Verdict,
 			strconv.FormatFloat(r.Start, 'f', 1, 64),
 			strconv.FormatFloat(r.End, 'f', 1, 64),
 			strconv.FormatFloat(r.Growth, 'f', 1, 64),
@@ -436,7 +436,7 @@ func sarifPayload(res scanResult) map[string]any {
 					"artifactLocation": map[string]string{"uri": "package.json"},
 				},
 			}},
-			"properties": map[string]any{"slot": r.Slot, "eco": r.Eco, "verdict": r.Verdict, "repos": r.Mine},
+			"properties": map[string]any{"slot": r.Slot, "slotLabel": r.SlotLabel, "eco": r.Eco, "verdict": r.Verdict, "repos": r.Mine},
 		})
 	}
 	return map[string]any{
@@ -619,14 +619,26 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 	})
 
 	mux.HandleFunc("/sphere/", func(w http.ResponseWriter, r *http.Request) {
-		slug := strings.TrimPrefix(r.URL.Path, "/sphere/")
-		name := sphereFromSlug(base, cfg, slug)
+		rest := strings.Split(strings.Trim(strings.TrimPrefix(r.URL.Path, "/sphere/"), "/"), "/")
+		name := sphereFromSlug(base, cfg, rest[0])
 		if name == "" {
 			http.NotFound(w, r)
 			return
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Write(spherePage(name, base))
+		if len(rest) == 1 {
+			w.Write(spherePage(name, base))
+			return
+		}
+		if len(rest) == 3 && rest[1] == "tech" {
+			for _, m := range base.Metrics[name] {
+				if m.ID == rest[2] {
+					w.Write(techPage(name, base, m))
+					return
+				}
+			}
+		}
+		http.NotFound(w, r)
 	})
 
 	mux.HandleFunc("/sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
@@ -701,28 +713,76 @@ func stateRu(s string) string {
 
 func spherePage(name string, base *sphere) []byte {
 	rows := append([]metric(nil), base.Metrics[name]...)
-	sort.Slice(rows, func(i, j int) bool { return rows[i].Growth > rows[j].Growth })
+	rank := map[string]int{"removed": 0, "fading": 1, stateStandard: 2, "rising": 3, "niche": 4}
+	sort.SliceStable(rows, func(i, j int) bool {
+		if rank[rows[i].State] != rank[rows[j].State] {
+			return rank[rows[i].State] < rank[rows[j].State]
+		}
+		return rows[i].Growth > rows[j].Growth
+	})
 	var b strings.Builder
-	fmt.Fprintf(&b, `<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<title>%s — Tech Radar</title>
+	fmt.Fprintf(&b, `<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="radar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%s — радар</title>
 <meta name="description" content="Динамика технологий в сфере «%s» по истории коммитов: что растёт и что уходит.">
 <link rel="canonical" href="/sphere/%s">
-<style>body{background:#0d1117;color:#e6edf3;font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:0;padding:40px 20px}
-main{max-width:960px;margin:0 auto}h1{font-size:26px;margin:0 0 6px}p.lead{color:#8b949e;margin:0 0 24px}
-table{border-collapse:collapse;width:100%%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #21262d;font-size:14px}
-th{color:#8b949e;font-weight:500}td.n{font-variant-numeric:tabular-nums}.up{color:#3fb950}.down{color:#f85149}
-a{color:#58a6ff}</style></head><body><main>
-<h1>Сфера: %s</h1><p class="lead">Данные из истории коммитов %s — %s. <a href="/">Открыть радар</a></p>
-<table><tr><th>Технология</th><th>Статус</th><th>Начало</th><th>Конец</th><th>Рост</th><th>В коде</th><th>Решение</th></tr>`,
-		html.EscapeString(name), html.EscapeString(name), sphereSlug(name), html.EscapeString(name), base.From, base.To)
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/components.css">
+</head>
+<body class="sphere-page">
+<div class="shell">
+<header class="bar">
+  <a class="brand" href="/">радар</a>
+  <span class="brand-note">тек-радар по истории git</span>
+  <div class="health"><span>срез %s</span></div>
+</header>
+<nav class="crumbs" aria-label="Навигация"><a href="/">← радар</a><span>/</span><span>готовый набор</span></nav>
+<header class="tech-head">
+  <div>
+    <p class="eyebrow">готовый набор · срез %s</p>
+    <h1 class="tech-title">%s</h1>
+    <p class="tech-deck">Доля репозиториев набора, где технология есть в манифесте и в коде. Данные из истории коммитов %s — %s.</p>
+  </div>
+  <a class="inline-act" href="/?mode=set&amp;sphere=%s">Открыть в радаре →</a>
+</header>
+<section class="panel">
+  <div class="panel-head"><div><h2>Технологии · %d</h2><p>Сортировка: сначала выпиливается, затем приходит. <a href="#method">Как считается →</a></p></div><span class="panel-side">%d репозиториев</span></div>
+  <div class="table-wrap">
+    <table class="tech-table">
+      <colgroup><col class="c-tech"><col class="c-repos"><col class="c-share"><col class="c-delta"><col class="c-code"><col class="c-decision"></colgroup>
+      <thead><tr><th>технология</th><th class="num">реп.</th><th class="num">манифест</th><th class="num">Δ</th><th class="num">в коде</th><th>решение</th></tr></thead>
+      <tbody>
+`,
+		html.EscapeString(sphereRu(name)), html.EscapeString(name), sphereSlug(name), ruDate(base.To), ruDate(base.To),
+		html.EscapeString(sphereRu(name)), base.From, base.To, html.EscapeString(sphereSlug(name)), len(rows), base.Repos[name])
 	for _, m := range rows {
-		cls := "up"
+		deltaClass := "keep"
 		if m.Growth < 0 {
-			cls = "down"
+			deltaClass = "risk"
 		}
-		fmt.Fprintf(&b, `<tr><td>%s</td><td>%s</td><td class="n">%.0f%%</td><td class="n">%.0f%%</td><td class="n %s">%+.0f</td><td class="n">%.0f%%</td><td>%s</td></tr>`,
-			html.EscapeString(m.Label), html.EscapeString(stateRu(m.State)), m.Start, m.End, cls, m.Growth, m.ImpEnd, html.EscapeString(m.Action))
+		code := "—"
+		if m.ImpDenom > 0 {
+			code = fmt.Sprintf("%.0f%% → %.0f%%", m.ImpStart, m.ImpEnd)
+		}
+		fmt.Fprintf(&b, `<tr class="tech-row"><td class="tech-cell"><div class="tech-name"><span class="dot %s"></span><a class="tech-link" href="/sphere/%s/tech/%s">%s</a></div><div class="tech-sub"><span class="eco-tag">%s</span>%s</div></td><td class="num">%d</td><td class="num">%.0f%% → %.0f%%</td><td class="num delta %s">%s</td><td class="num">%s</td><td class="decision"><div class="v %s">%s</div><div class="verdict-note">%s</div></td></tr>`,
+			html.EscapeString(m.State), sphereSlug(name), html.EscapeString(m.ID), html.EscapeString(m.Label),
+			html.EscapeString(ecoRu(m.Eco)), html.EscapeString(m.SlotLabel), m.Repos, m.Start, m.End,
+			deltaClass, signedNum(m.Growth), code, html.EscapeString(m.State), html.EscapeString(stateRu(m.State)), html.EscapeString(m.Action))
 	}
-	b.WriteString("</table></main></body></html>")
+	b.WriteString(`      </tbody>
+    </table>
+  </div>
+</section>
+<details class="method" id="method">
+  <summary>Как считается</summary>
+` + methodologyBody() + `
+</details>
+<footer class="foot">Срез ` + ruDate(base.To) + ` · данные из истории коммитов.</footer>
+</div>
+</body>
+</html>`)
 	return []byte(b.String())
 }

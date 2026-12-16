@@ -167,6 +167,8 @@ func TestClassify(t *testing.T) {
 		{"standard", metric{End: 70, Growth: 1}, "standard"},
 		{"removed with replacement", metric{End: 20, Growth: -8, ImpDenom: 20, ImpGrowth: -10}, "removed"},
 		{"removed by manifests only", metric{End: 20, Growth: -14}, "removed"},
+		{"majority falling is removed", metric{End: 75, Growth: -25}, "removed"},
+		{"removed at the threshold", metric{End: 75, Growth: -5}, "removed"},
 		{"fading, manifests hold", metric{End: 40, Growth: -1, ImpDenom: 20, ImpGrowth: -9}, "fading"},
 		{"rising", metric{End: 20, Growth: 9}, "rising"},
 		{"niche", metric{End: 20, Growth: 1}, "niche"},

@@ -30,7 +30,10 @@ baseline file rebuilt offline.
 | `monitor.go` | health, Prometheus metrics, GitHub quota state |
 | `suggest.go` | autocomplete for repositories and organisations |
 | `features.go` | snapshot diffs, watch alerts, PR webhook, exports, badge, sphere pages |
+| `tech_page.go` | server-rendered technology page, series chart, per-repo evidence |
+| `method.go` | the shared calculation rules shown in the overview and sphere pages |
 | `web/app.html` | the whole UI: form, table, radar chart, slots |
+| `web/fonts/` | Onest and IBM Plex Mono files, served from the binary |
 | `repos.json` | ten collections, 198 unique repositories |
 | `baseline.json` | per-sphere metrics, generated offline, shipped read-only |
 | `baselines/` | dated snapshots of the baseline, the source of the changes tab |
@@ -43,8 +46,9 @@ baseline file rebuilt offline.
 ```go
 sample  {Date, Eco, Deps, Imps, Name}          // one manifest reading at one date
 repoResult {Repo, Collection, Samples, Pkgs}   // all readings for one repository
-metric  {ID, Label, Category, Slot, Eco, Start, End, Growth,
-         Repos, Denom, ImpStart, ImpEnd, ImpGrowth, ImpRepos, ImpDenom}
+metric  {ID, Label, Category, Slot, SlotLabel, Eco, Start, End, Growth,
+         Repos, Denom, ImpStart, ImpEnd, ImpGrowth, ImpRepos, ImpDenom,
+         Series, Evidence, EvidenceTotal}
 verdictRow {… metric fields …, Mine, Verdict}
 sphere  {Generated, From, To, Ecos, Repos, Metrics[sphere][]metric}
 ```
@@ -52,6 +56,13 @@ sphere  {Generated, From, To, Ecos, Repos, Metrics[sphere][]metric}
 Two curves per technology: `Start/End` from manifests, `ImpStart/ImpEnd` from imports.
 The manifest curve trails, the import curve leads. A row is `risk` when the manifest falls,
 `gap` when the sphere grows and the user has nothing, `keep`, `hold`, `local` otherwise.
+
+`Series` has seven points from `spread(From, To, 7)`: `seriesPoint{Date, Manifest, Code}`.
+`Code` is a pointer and is absent where no source sample exists, so an empty point is never
+reported as zero. `Evidence` is the first twelve repositories with the technology in the
+manifest or in code, `repoEvidence{Repo, Manifest, Code, Files}`, sorted code-first;
+`EvidenceTotal` is the full count. The scan result carries `From` and `To`, so the client can
+label the slice.
 
 ## Scan pipeline
 
@@ -70,21 +81,47 @@ separately in `.cache/imps/`, so they can be recomputed without refetching manif
 ## Verdict model
 
 `classify(metric, replacement)` lives in `metrics.go` and runs once per sphere in `compute()`, so
-`baseline.json` carries `state`, `action` and `replacement` for every technology. States:
-`standard` (share ≥ 50%, not falling), `removed` (manifest share −5 or worse), `fading` (code
-imports −5 while manifests hold), `rising` (+8 and share < 50%), `niche` (rest). `join()` maps a
-match to `absent` when the user lacks a technology the sphere treats as normal, and to `local`
-outside the sphere. The replacement is the fastest-growing peer in the same `eco|slot`.
+`baseline.json` carries `state`, `action` and `replacement` for every technology. Rules apply in
+order: `fading` (code share −5 pp or worse, end code denominator ≥ 3, manifest growth > −5),
+`removed` (manifest growth ≤ −5, regardless of absolute share), `standard` (end share ≥ 50%,
+growth > −5), `rising` (growth ≥ 8 and end share ≥ 10%), `niche`. `removed` beats `standard`:
+100% → 75% is a 25 pp fall and is a `removed` row. The thresholds are explained in `methodologyBody`
+in `method.go`; README carries the same ordered rules.
+
+`join()` maps a match to `absent` when the user lacks a technology the sphere treats as normal, and
+to `local` outside the sphere. The replacement is the fastest-growing peer in the same `eco|slot`,
+among candidates with `Growth ≥ 3` and `End ≥ 3%`.
+
+## Technology taxonomy
+
+Each technology belongs to one ecosystem and one slot inside that ecosystem. Slots are not
+global: `bundler` exists only in JS / TS, while Go has `messaging`, `db` and `server` and no
+bundler. `slotLabels` in `catalog.go` defines the Russian label for every `eco|slot`; a metric
+carries both `slot` (key) and `slotLabel` (display). A test rejects a technology whose slot has
+no label for its ecosystem, a duplicate ID, and a label without consumers.
+
+Bundlers build bundles: Rspack and Turbopack use `bundler`, Turborepo is a monorepo task runner
+and uses `monorepo`. Owners and drivers are separate: GORM, Prisma and SQLAlchemy use `orm`;
+pgx, node-postgres and sqlx use `db`. Kafka and NATS use `messaging`, Celery uses `queue`.
+Replacement search is always scoped to the same `eco|slot`.
 
 ## Interface layer
 
-Three static files are embedded into the binary: `web/app.html`, `web/tokens.css` and
-`web/components.css`, served at `/`, `/tokens.css` and `/components.css`. Tokens are generated
+Four asset groups are embedded into the binary: `web/app.html`, `web/tokens.css`,
+`web/components.css` and `web/fonts/*.woff2`, served at `/`, `/tokens.css`,
+`/components.css` and `/fonts/{name}.woff2`. Tokens are generated
 upstream by `system/design-system`; `make tokens` copies the build output, so never edit
 `web/tokens.css` by hand. `web/components.css` is the only place that maps semantic tokens to
 classes; the page markup holds no colour values, and chart colours are `var(--success)` and peers.
 `design_test.go` is the gate: it fails on a raw colour, an undefined token, a px value above 2, a rem
 value in a spacing property, or a font size and radius that are not tokens.
+
+The overview and technology pages follow the Penpot screens exported in `docs/mockups/`.
+`/sphere/{slug}` lists a ready sphere, and `/sphere/{slug}/tech/{id}` is the server-rendered
+technology page from `tech_page.go`: facts, the penetration chart from `metric.Series`, the
+replacement, per-repository evidence and the verdict rule. Overview rows link to it. The full
+ordered thresholds live in `methodologyBody` in `method.go`. The overview injects the same body
+into its `<details>` block, and `/sphere/{slug}` renders it directly.
 
 ## Serving
 
@@ -102,8 +139,9 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 
 1. `POST /api/scan` queues a job, the worker scans with four goroutines.
 2. `join()` pairs user technologies with the sphere baseline and derives verdicts.
-3. The browser renders chips, the table, the slot table and the radar chart from the JSON.
-4. The chart is drawn client-side as SVG from `sphereMetrics`; both tabs show it.
+3. The browser renders the masthead, chips, the table, the category table grouped by ecosystem and the radar chart from the JSON.
+4. The chart is drawn client-side as SVG from `sphereMetrics`; both tabs show it. Rows link to `/sphere/{slug}/tech/{id}`.
+5. The technology page is server-rendered from the baseline metric: `Series` for the chart, `Evidence` for the repository list.
 
 ## Extras
 
@@ -116,6 +154,7 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 | Export | scan result | `/api/export?format=csv\|sarif` |
 | Badge | baseline metrics per sphere | `/badge.svg` |
 | Public sphere page | baseline metrics | `/sphere/{slug}`, `/sitemap.xml` |
+| Technology page | `metric.Series`, `metric.Evidence` | `/sphere/{slug}/tech/{id}` |
 
 The watch loop rescans with two workers every `-watch-every` and mails only risks missing from
 the previous run. Without SMTP variables it logs instead of failing.

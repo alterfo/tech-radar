@@ -21,6 +21,7 @@ Rules for this project. Global rules live in `~/.agents/AGENTS.md`.
 - **A metric field lives in four places.** `metric`, `verdictRow`, the literal inside `join()`, and the table in `web/app.html`. The compiler catches the first three; a missing fourth ships a column of dashes. Add all four in one edit.
 - **A flipped default must not silently empty a data path.** Turning `-imports` off for live scans also switched it off for baseline builds, and the rebuild reported success with a baseline whose code columns were all zero. Make the offline command opt in explicitly and assert the field after the run: `code N of M` must be non-zero.
 - **Prefix rules beat artifact lists for Java.** A `pom.xml` uses `spring-boot-starter-*` variants, so match by prefix; a fixed list misses most projects.
+- **Verdict labels are share movements, not predictions.** `removed` fires at manifest growth ≤ −5 п.п. even at 75%, and no replacement may exist. Keep the ordered thresholds in `methodologyBody` (`method.go`) on the overview and sphere pages; do not call every removed row replaced. Evidence: TypeScript in AI was 100% → 75% and labelled «выпиливается»; the owner asked for the logic.
 
 ## Deployment
 

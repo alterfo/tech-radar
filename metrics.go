@@ -16,28 +16,45 @@ type tech struct {
 }
 
 type metric struct {
-	ID          string   `json:"id"`
-	Label       string   `json:"label"`
-	Category    string   `json:"category"`
-	Slot        string   `json:"slot"`
-	Eco         string   `json:"eco"`
-	Start       float64  `json:"start"`
-	End         float64  `json:"end"`
-	Growth      float64  `json:"growth"`
-	Repos       int      `json:"repos"`
-	Denom       int      `json:"denom"`
-	ImpStart    float64  `json:"impStart"`
-	ImpEnd      float64  `json:"impEnd"`
-	ImpGrowth   float64  `json:"impGrowth"`
-	ImpRepos    int      `json:"impRepos"`
-	ImpDenom    int      `json:"impDenom"`
-	ImpFiles    int      `json:"impFiles"`
-	Adopters    []string `json:"adopters,omitempty"`
-	Collections []string `json:"collections"`
-	State       string   `json:"state"`
-	Action      string   `json:"action"`
-	Replacement string   `json:"replacement,omitempty"`
-	ReplGrowth  float64  `json:"replGrowth,omitempty"`
+	ID            string         `json:"id"`
+	Label         string         `json:"label"`
+	Category      string         `json:"category"`
+	Slot          string         `json:"slot"`
+	SlotLabel     string         `json:"slotLabel"`
+	Eco           string         `json:"eco"`
+	Start         float64        `json:"start"`
+	End           float64        `json:"end"`
+	Growth        float64        `json:"growth"`
+	Repos         int            `json:"repos"`
+	Denom         int            `json:"denom"`
+	ImpStart      float64        `json:"impStart"`
+	ImpEnd        float64        `json:"impEnd"`
+	ImpGrowth     float64        `json:"impGrowth"`
+	ImpRepos      int            `json:"impRepos"`
+	ImpDenom      int            `json:"impDenom"`
+	ImpFiles      int            `json:"impFiles"`
+	Adopters      []string       `json:"adopters,omitempty"`
+	Collections   []string       `json:"collections"`
+	State         string         `json:"state"`
+	Action        string         `json:"action"`
+	Replacement   string         `json:"replacement,omitempty"`
+	ReplGrowth    float64        `json:"replGrowth,omitempty"`
+	Series        []seriesPoint  `json:"series,omitempty"`
+	Evidence      []repoEvidence `json:"evidence,omitempty"`
+	EvidenceTotal int            `json:"evidenceTotal,omitempty"`
+}
+
+type seriesPoint struct {
+	Date     string   `json:"date"`
+	Manifest float64  `json:"manifest"`
+	Code     *float64 `json:"code,omitempty"`
+}
+
+type repoEvidence struct {
+	Repo     string `json:"repo"`
+	Manifest bool   `json:"manifest"`
+	Code     bool   `json:"code"`
+	Files    int    `json:"files"`
 }
 
 type payload struct {
@@ -181,7 +198,7 @@ func compute(results []repoResult, from, to time.Time) payload {
 		if endN == 0 {
 			continue
 		}
-		m := metric{ID: t.ID, Label: t.Label, Category: t.Category, Slot: t.Slot, Eco: t.Eco, Repos: endN, Denom: endDen[t.Eco]}
+		m := metric{ID: t.ID, Label: t.Label, Category: t.Category, Slot: t.Slot, SlotLabel: slotLabel(t.Eco, t.Slot), Eco: t.Eco, Repos: endN, Denom: endDen[t.Eco]}
 		if endDen[t.Eco] > 0 {
 			m.End = float64(endN) / float64(endDen[t.Eco]) * 100
 		}
@@ -239,6 +256,8 @@ func compute(results []repoResult, from, to time.Time) payload {
 			m.Collections = append(m.Collections, c)
 		}
 		sort.Strings(m.Collections)
+		m.Series = techSeries(results, t, from, to)
+		m.EvidenceTotal, m.Evidence = techEvidence(results, t, to)
 		p.Techs = append(p.Techs, m)
 	}
 	sort.Slice(p.Techs, func(i, j int) bool { return p.Techs[i].Label < p.Techs[j].Label })
@@ -336,4 +355,73 @@ func (t tech) isSelf(name string) bool {
 		}
 	}
 	return false
+}
+
+func techSeries(results []repoResult, t tech, from, to time.Time) []seriesPoint {
+	dates := spread(from, to, 7)
+	out := make([]seriesPoint, 0, len(dates))
+	for _, d := range dates {
+		p := seriesPoint{Date: d.Format("2006-01-02")}
+		var n, den, code, impDen int
+		for _, r := range results {
+			ss := ecoAt(r, t.Eco, d)
+			if len(ss) == 0 {
+				continue
+			}
+			den++
+			if matchesAny(t, ss) {
+				n++
+			}
+			if hasImps(ss) {
+				impDen++
+				if matchesImps(t, ss) {
+					code++
+				}
+			}
+		}
+		if den > 0 {
+			p.Manifest = float64(n) / float64(den) * 100
+		}
+		if impDen > 0 {
+			v := float64(code) / float64(impDen) * 100
+			p.Code = &v
+		}
+		out = append(out, p)
+	}
+	return out
+}
+
+func techEvidence(results []repoResult, t tech, at time.Time) (int, []repoEvidence) {
+	all := make([]repoEvidence, 0, 8)
+	for _, r := range results {
+		ss := ecoAt(r, t.Eco, at)
+		if len(ss) == 0 {
+			continue
+		}
+		manifest := matchesAny(t, ss)
+		code := hasImps(ss) && matchesImps(t, ss)
+		if !manifest && !code {
+			continue
+		}
+		files := 0
+		for _, sm := range ss {
+			for spec, n := range sm.ImpFiles {
+				if t.matchDeps(map[string]bool{spec: true}) {
+					files += n
+				}
+			}
+		}
+		all = append(all, repoEvidence{Repo: r.Repo, Manifest: manifest, Code: code, Files: files})
+	}
+	sort.Slice(all, func(i, j int) bool {
+		if all[i].Code != all[j].Code {
+			return all[i].Code
+		}
+		return all[i].Repo < all[j].Repo
+	})
+	total := len(all)
+	if len(all) > 12 {
+		all = all[:12]
+	}
+	return total, all
 }

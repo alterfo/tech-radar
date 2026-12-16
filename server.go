@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-//go:embed web/app.html web/tokens.css web/components.css
+//go:embed web/app.html web/tokens.css web/components.css web/fonts
 var appFS embed.FS
 
 var (
@@ -327,6 +327,7 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 	suggestLimit := newLimiter(400, time.Hour)
 	sg := newSuggester(cfg, dir)
 	app, _ := appFS.ReadFile("web/app.html")
+	app = []byte(strings.Replace(string(app), `<div data-methodology></div>`, `<div data-methodology>`+methodologyBody()+`</div>`, 1))
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -355,6 +356,21 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 			w.Write(b)
 		})
 	}
+	mux.HandleFunc("/fonts/", func(w http.ResponseWriter, r *http.Request) {
+		name := strings.TrimPrefix(r.URL.Path, "/fonts/")
+		if name == "" || strings.Contains(name, "/") || !strings.HasSuffix(name, ".woff2") {
+			http.NotFound(w, r)
+			return
+		}
+		b, err := appFS.ReadFile("web/fonts/" + name)
+		if err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "font/woff2")
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		w.Write(b)
+	})
 
 	mux.HandleFunc("/api/spheres", func(w http.ResponseWriter, r *http.Request) {
 		names := make([]string, 0, len(cfg.Collections))

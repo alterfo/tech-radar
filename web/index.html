@@ -75,13 +75,6 @@ const ECO = {
   js:["JS / TS","#e8d44d"], go:["Go","#4fc3f7"], rust:["Rust","#e0a07a"],
   java:["Java","#e07a5f"], python:["Python","#6aa9e9"], c:["C / C++","#9aa7b8"]
 };
-const CATS = {
-  runtime:"рантайм", ui:"UI", framework:"фреймворк", state:"состояние",
-  data:"данные", test:"тесты", build:"сборка", http:"HTTP", validation:"валидация",
-  styling:"стили", lint:"линт", ai:"AI", cli:"CLI", observability:"наблюдаемость",
-  messaging:"обмен", serialization:"сериализация", async:"асинхронность",
-  ml:"ML", lib:"библиотека"
-};
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const state = {ecos:new Set(Object.keys(ECO)), coll:"all"};
 const W=1160,H=700,M={l:64,r:28,t:34,b:56};
@@ -217,7 +210,7 @@ function fillTable(id,rows){
 const tip=document.getElementById("tip");
 function showTip(e,t,color){
   const box=document.getElementById("chartbox").getBoundingClientRect();
-  tip.innerHTML=`<b>${t.label}</b><div class="row">${ECO[t.eco][0]} · ${CATS[t.category]||t.category}</div>`+
+  tip.innerHTML=`<b>${t.label}</b><div class="row">${ECO[t.eco][0]} · ${t.slotLabel||t.category}</div>`+
     `<div class="row">${t.start.toFixed(0)}% → ${t.end.toFixed(0)}% из ${t.denom} реп. (${t.growth>0?"+":""}${t.growth.toFixed(0)} п.п.)</div>`+
     `<div class="row">${t.collections.join(", ")}</div>`;
   tip.style.opacity=1;

@@ -30,7 +30,10 @@ Tech Radar сравнивает набор репозиториев с опен�
 | `monitor.go` | здоровье, метрики Prometheus, состояние квоты GitHub |
 | `suggest.go` | автодополнение репозиториев и организаций |
 | `features.go` | дифф снапшотов, алерты, вебхук PR, экспорт, бейдж, страницы сфер |
+| `tech_page.go` | серверная страница технологии, график серий, доказательства по репозиториям |
+| `method.go` | общие правила расчёта в обзоре и на страницах сфер |
 | `web/app.html` | весь интерфейс: форма, таблица, диаграмма, слоты |
+| `web/fonts/` | файлы Onest и IBM Plex Mono, отдаются из бинарника |
 | `repos.json` | десять наборов, 198 уникальных репозиториев |
 | `baseline.json` | метрики по сферам, собирается офлайн, лежит только на чтение |
 | `baselines/` | датированные снапшоты базы, источник вкладки «Что изменилось» |
@@ -43,8 +46,9 @@ Tech Radar сравнивает набор репозиториев с опен�
 ```go
 sample  {Date, Eco, Deps, Imps, Name}          // одно чтение манифеста на одну дату
 repoResult {Repo, Collection, Samples, Pkgs}   // все чтения одного репозитория
-metric  {ID, Label, Category, Slot, Eco, Start, End, Growth,
-         Repos, Denom, ImpStart, ImpEnd, ImpGrowth, ImpRepos, ImpDenom}
+metric  {ID, Label, Category, Slot, SlotLabel, Eco, Start, End, Growth,
+         Repos, Denom, ImpStart, ImpEnd, ImpGrowth, ImpRepos, ImpDenom,
+         Series, Evidence, EvidenceTotal}
 verdictRow {… поля metric …, Mine, Verdict}
 sphere  {Generated, From, To, Ecos, Repos, Metrics[sphere][]metric}
 ```
@@ -52,6 +56,57 @@ sphere  {Generated, From, To, Ecos, Repos, Metrics[sphere][]metric}
 На каждую технологию две кривые: `Start/End` из манифестов и `ImpStart/ImpEnd` из импортов.
 Кривая манифестов отстаёт, кривая импортов ведёт. Строка получает `risk`, когда манифест падает,
 `gap`, когда сфера растёт, а у пользователя пусто, иначе `keep`, `hold`, `local`.
+
+`Series` — семь точек из `spread(From, To, 7)`: `seriesPoint{Date, Manifest, Code}`.
+`Code` — указатель и отсутствует там, где нет выборки исходников: пустая точка не становится
+нулём. `Evidence` — первые двенадцать репозиториев с технологией в манифесте или коде,
+`repoEvidence{Repo, Manifest, Code, Files}`, сначала идут совпадения по коду;
+`EvidenceTotal` — полное число. Результат скана несёт `From` и `To`, чтобы клиент подписал срез.
+
+## Категории технологий
+
+Каждая технология относится к одной экосистеме и к одному слоту внутри неё. Слоты не общие:
+`bundler` есть только в JS / TS, а в Go есть `messaging`, `db` и `server` без сборщика.
+`slotLabels` в `catalog.go` задаёт русскую подпись для каждой пары `eco|slot`; метрика несёт
+и ключ `slot`, и подпись `slotLabel`. Тест отклоняет технологию без подписи слота в её
+экосистеме, дубликат ID и подпись без потребителей.
+
+Сборщики собирают бандл: Rspack и Turbopack — `bundler`, Turborepo — раннер задач монорепо,
+поэтому `monorepo`. ORM и драйверы разделены: GORM, Prisma и SQLAlchemy — `orm`; pgx,
+node-postgres и sqlx — `db`. Kafka и NATS — `messaging`, Celery — `queue`. Поиск замены всегда
+идёт в той же паре `eco|slot`.
+
+## Модель вердикта
+
+`classify(metric, replacement)` живёт в `metrics.go` и вызывается один раз на сферу в `compute()`,
+поэтому `baseline.json` несёт `state`, `action` и `replacement` для каждой технологии. Правила
+идут по порядку: `fading` (доля в коде −5 п.п. или хуже, знаменатель кода на конце ≥ 3, рост
+манифеста > −5), `removed` (рост манифеста ≤ −5 при любой абсолютной доле), `standard` (доля
+на конце ≥ 50%, рост > −5), `rising` (рост ≥ 8 и доля на конце ≥ 10%), `niche`. `removed`
+важнее `standard`: 100% → 75% — это падение на 25 п.п. и строка `removed`. Пороги описаны в
+`methodologyBody` в `method.go`; те же правила по порядку есть в README.
+
+`join()` ставит `absent`, когда у пользователя нет технологии, которую сфера считает нормой,
+и `local` вне сферы. Замена — самый быстрорастущий сосед в том же `eco|slot` среди кандидатов
+с `Growth ≥ 3` и `End ≥ 3%`.
+
+## Слой интерфейса
+
+В бинарник встроены четыре группы файлов: `web/app.html`, `web/tokens.css`,
+`web/components.css` и `web/fonts/*.woff2`. Они отдаются по `/`, `/tokens.css`,
+`/components.css` и `/fonts/{name}.woff2`. Токены генерирует `system/design-system`;
+`make tokens` копирует результат, поэтому `web/tokens.css` руками не правят.
+`web/components.css` — единственное место, где семантические токены превращаются в классы.
+В разметке нет цветов, цвета диаграммы — `var(--success)` и соседние. Гейт — `design_test.go`:
+он падает на сыром цвете, неизвестной переменной, `px` больше 2, `rem` в отступе и на размере
+шрифта или радиусе без токена.
+
+Обзор и страница технологии повторяют экраны Penpot из `docs/mockups/`. `/sphere/{slug}`
+перечисляет готовую сферу, `/sphere/{slug}/tech/{id}` — серверная страница технологии из
+`tech_page.go`: факты, график проникновения из `metric.Series`, замена, доказательства по
+репозиториям и правило вердикта. Строки обзора ведут на неё.
+Полные пороги по порядку лежат в `methodologyBody` в `method.go`. Обзор встраивает этот текст
+в свой `<details>`, а `/sphere/{slug}` рендерит его напрямую.
 
 ## Конвейер скана
 
@@ -83,8 +138,9 @@ sphere  {Generated, From, To, Ecos, Repos, Metrics[sphere][]metric}
 
 1. `POST /api/scan` ставит задачу в очередь, воркер сканирует четырьмя горутинами.
 2. `join()` сопоставляет технологии пользователя с базой сферы и выводит вердикты.
-3. Браузер рисует чипы, таблицу, таблицу слотов и диаграмму из JSON.
-4. Диаграмма рисуется на клиенте как SVG из `sphereMetrics`; она есть в обеих вкладках.
+3. Браузер рисует шапку, чипы, таблицу, таблицу категорий по экосистемам и диаграмму из JSON.
+4. Диаграмма рисуется на клиенте как SVG из `sphereMetrics`; она есть в обеих вкладках. Строки ведут на `/sphere/{slug}/tech/{id}`.
+5. Страница технологии собирается на сервере из метрики базы: `Series` для графика, `Evidence` для списка репозиториев.
 
 ## Дополнения
 
@@ -97,6 +153,7 @@ sphere  {Generated, From, To, Ecos, Repos, Metrics[sphere][]metric}
 | Экспорт | результат скана | `/api/export?format=csv\|sarif` |
 | Бейдж | метрики базы по сфере | `/badge.svg` |
 | Публичная страница сферы | метрики базы | `/sphere/{slug}`, `/sitemap.xml` |
+| Страница технологии | `metric.Series`, `metric.Evidence` | `/sphere/{slug}/tech/{id}` |
 
 Цикл наблюдения пересканирует двумя воркерами раз в `-watch-every` и пишет только о рисках,
 которых не было в прошлый раз. Без переменных SMTP он пишет в лог, а не падает.

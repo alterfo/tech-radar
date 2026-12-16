@@ -69,6 +69,30 @@ build tools, testing, UI kits, dev tools, systems, data and ML. Ten spheres in `
 497 technologies, 478 of them with code-level data, monorepos read package by
 package.
 
+## Verdicts
+
+A verdict describes a share inside one sphere at the two ends of the window, not the quality of a
+technology. `Growth = End − Start` in percentage points. Shares use repositories with a manifest
+of the same ecosystem; a repository counts once; a vendor is not a consumer of its own technology.
+The code share uses repositories with an import sample at that end. Technologies with fewer than
+three repositories at the end are omitted.
+
+Rules apply in this order:
+
+1. `fading` — code share fell 5 pp or more with at least three sampled repositories, while manifest
+   share fell less than 5 pp.
+2. `removed` — manifest share fell 5 pp or more. Absolute share does not matter: 100% → 75% is
+   −25 pp and is also `removed`.
+3. `standard` — manifest share is at least 50% and fell less than 5 pp, unless `fading` applies.
+4. `rising` — manifest share grew at least 8 pp and is at least 10%, unless an earlier rule applies.
+5. `niche` — everything else.
+
+A replacement is looked up only for `removed` and `fading`: the largest `Growth` among other IDs in
+the same `eco|slot` with `Growth ≥ 3` and `End ≥ 3%`. If none exists, no replacement is shown.
+
+Thresholds use unrounded values; the table rounds shares and deltas to whole points. The full
+breakdown is in the “How it is counted” block on the radar page.
+
 ## How a number is produced
 
 1. The root listing decides which manifests exist.
@@ -79,6 +103,10 @@ package.
 5. Imports: the file tree and up to 24 source files, first and last date only.
 6. Penetration is the share of repositories **in the same ecosystem** carrying the technology;
    growth is the difference in percentage points.
+
+Categories are per ecosystem: Go slots differ from JS / TS slots, and a replacement is searched
+only inside the same ecosystem and category. Rspack and Turbopack are bundlers; Turborepo is a
+monorepo task runner.
 
 A repository that publishes a dependency is excluded from its own count, so vendors never
 inflate themselves. Small denominators are shown as numbers, not hidden.
@@ -103,6 +131,7 @@ inflate themselves. Small denominators are shown as numbers, not hidden.
 | GET | `/api/export?id=&format=csv\|sarif` | scan result as CSV or SARIF |
 | GET | `/badge.svg?sphere=` | README badge with risk and gap counts |
 | GET | `/sphere/{slug}` | server-rendered sphere page, indexable and fast |
+| GET | `/sphere/{slug}/tech/{id}` | technology page with series, replacement and repository evidence |
 | GET | `/sitemap.xml` | sphere pages |
 | POST | `/api/github/webhook` | pull request event, comments the diff on the PR |
 | GET | `/metrics` | Prometheus text |
