@@ -1,0 +1,1194 @@
+{
+  "app.title": [
+    "Tech Radar — карта технологий проекта",
+    "Tech Radar — tehnoloogia kaart projektis"
+  ],
+  "app.description": [
+    "Технологический радар по истории git: что растёт и что умирает в вашем стеке. Доли считаются по реальным манифестам и импортам.",
+    "Tehnoloogiline radar git-ajaloo põhjal: mis kasvab ja mis kaob sinu tehnoloogiapakis. Osakaalud arvutatakse päris manifestidest ja importidest."
+  ],
+  "brand": [
+    "радар",
+    "radar"
+  ],
+  "tagline": [
+    "тек-радар по истории git",
+    "tehnoloogiaradar git-ajaloo põhjal"
+  ],
+  "language": [
+    "Язык",
+    "Keel"
+  ],
+  "overview": [
+    "обзор",
+    "ülevaade"
+  ],
+  "slice": [
+    "срез",
+    "lõige"
+  ],
+  "hero.title": [
+    "Что растёт и что умирает в вашем стеке.",
+    "Mis kasvab ja mis sureb sinu tehnoloogiapakis."
+  ],
+  "hero.lead": [
+    "Каждое число приходит из коммита или исходного файла. Ни одной рукописной точки.",
+    "Iga arv pärineb commit'ist või lähtefailist. Mitte ühtegi käsitsi pandud punkti."
+  ],
+  "kpi.repos": [
+    "репозиториев",
+    "repositooriumi"
+  ],
+  "kpi.techs": [
+    "технологий",
+    "tehnoloogiat"
+  ],
+  "tabs.label": [
+    "Режим",
+    "Režiim"
+  ],
+  "tabs.own": [
+    "Свои репозитории",
+    "Sinu repositooriumid"
+  ],
+  "tabs.set": [
+    "Готовый набор",
+    "Valmisvalik"
+  ],
+  "tabs.changes": [
+    "Что изменилось",
+    "Mis on muutunud"
+  ],
+  "form.repos": [
+    "репозитории",
+    "repositooriumid"
+  ],
+  "form.repoPlaceholder": [
+    "owner/repo или организация",
+    "owner/repo või organisatsioon"
+  ],
+  "form.sphere": [
+    "сфера",
+    "valdkond"
+  ],
+  "form.compare": [
+    "сравнить",
+    "võrdle"
+  ],
+  "compare.none": [
+    "не сравнивать",
+    "ära võrdle"
+  ],
+  "compare.quarter": [
+    "квартал назад",
+    "kvartal tagasi"
+  ],
+  "compare.half": [
+    "полгода назад",
+    "pool aastat tagasi"
+  ],
+  "compare.year": [
+    "год назад",
+    "aasta tagasi"
+  ],
+  "form.set": [
+    "готовый набор",
+    "valmisvalik"
+  ],
+  "form.submit": [
+    "Построить",
+    "Koosta"
+  ],
+  "form.hint": [
+    "Манифесты: package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, CMakeLists.txt, configure.ac. До 20 репозиториев.",
+    "Manifestid: package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, CMakeLists.txt, configure.ac. Kuni 20 repositooriumi."
+  ],
+  "method.summary": [
+    "Как считается",
+    "Kuidas arvestatakse"
+  ],
+  "method.techSummary": [
+    "Почему такой вердикт",
+    "Miks selline hinnang"
+  ],
+  "state.removed": [
+    "выпиливается",
+    "kaob kasutusest"
+  ],
+  "state.fading": [
+    "уходит тихо",
+    "kaob vaikselt"
+  ],
+  "state.absent": [
+    "нет у тебя",
+    "sul seda pole"
+  ],
+  "state.standard": [
+    "стандарт",
+    "standard"
+  ],
+  "state.rising": [
+    "приходит",
+    "tuleb peale"
+  ],
+  "state.niche": [
+    "ниша",
+    "nišš"
+  ],
+  "state.local": [
+    "вне сферы",
+    "väljaspool valdkonda"
+  ],
+  "explain.removed": [
+    "Доля в манифестах упала на 5 п.п. или сильнее: Growth ≤ −5 п.п. Абсолютная доля не учитывается.",
+    "Osakaal manifestides langes 5 protsendipunkti või rohkem: Growth ≤ −5 p.p. Absoluutset osakaalu ei arvestata."
+  ],
+  "explain.fading": [
+    "Импорты в коде упали на 5 п.п. или сильнее при выборке от 3 репозиториев, а доля в манифестах упала меньше чем на 5 п.п.",
+    "Impordid koodis langesid 5 protsendipunkti või rohkem vähemalt 3 repositooriumi valimis, manifestide osakaal langes alla 5 p.p."
+  ],
+  "explain.standard": [
+    "Доля в манифестах не меньше 50%, упала меньше чем на 5 п.п. и не сработал «уходит тихо».",
+    "Osakaal manifestides on vähemalt 50%, langus alla 5 p.p. ja „kaob vaikselt“ ei rakendunud."
+  ],
+  "explain.rising": [
+    "Доля в манифестах выросла на 8 п.п. или сильнее и составляет не меньше 10%; правила выше не сработали.",
+    "Osakaal manifestides kasvas 8 protsendipunkti või rohkem ja on vähemalt 10%; eelmised reeglid ei rakendunud."
+  ],
+  "explain.niche": [
+    "Не сработало ни одно правило выше: заметного роста или падения нет.",
+    "Ükski reegel ei rakendunud: märgatavat kasvu ega langust pole."
+  ],
+  "error.render": [
+    "Ошибка отрисовки: {0} @{1}:{2}",
+    "Joonistamise viga: {0} @{1}:{2}"
+  ],
+  "health.unknownLimit": [
+    "GitHub: лимит неизвестен",
+    "GitHub: limiit teadmata"
+  ],
+  "health.remaining": [
+    "GitHub: осталось {0}{1}",
+    "GitHub: järel {0}{1}"
+  ],
+  "health.errors": [
+    "ошибок {0}",
+    "vigu {0}"
+  ],
+  "health.noErrors": [
+    "ошибок нет",
+    "vigu pole"
+  ],
+  "health.last": [
+    "последняя: {0}",
+    "viimane: {0}"
+  ],
+  "health.serviceOk": [
+    "сервис ок",
+    "teenus korras"
+  ],
+  "health.down": [
+    "сервис не отвечает",
+    "teenus ei vasta"
+  ],
+  "health.queue": [
+    "очередь {0}",
+    "järjekord {0}"
+  ],
+  "health.scans": [
+    "сканов {0}",
+    "skaneerimisi {0}"
+  ],
+  "count.repos": [
+    "{0} репозиториев",
+    "{0} repositooriumi"
+  ],
+  "footer.text": [
+    "Сфера: {0} наборов, база от {1}. Свои данные приходят только из публичных манифестов GitHub.",
+    "Valdkondi: {0}, baas seisuga {1}. Sinu andmed pärinevad ainult GitHubi avalikest manifestidest."
+  ],
+  "changes.sub": [
+    "Сравнение двух снапшотов базы. Появляется после того, как база пересобрана дважды.",
+    "Kahe baasilõike võrdlus. Ilmub pärast seda, kui baas on kaks korda uuesti koostatud."
+  ],
+  "changes.side": [
+    "база сфер",
+    "valdkondade baas"
+  ],
+  "changes.loading": [
+    "читаю снапшоты…",
+    "loen lõikeid…"
+  ],
+  "changes.noSnapshots": [
+    "пока нет двух снапшотов базы",
+    "veel pole kahte baasilõiget"
+  ],
+  "changes.corpusChanged": [
+    "Набор репозиториев изменился: {0} → {1}. Часть дельты объясняется этим, а не рынком.",
+    "Repositooriumide valik muutus: {0} → {1}. Osa muutusest on sellest, mitte turust."
+  ],
+  "changes.reposCount": [
+    "репозиториев {0}",
+    "repositooriume {0}"
+  ],
+  "changes.readError": [
+    "не удалось прочитать снапшоты",
+    "ei õnnestunud lõikeid lugeda"
+  ],
+  "status.doneSet": [
+    "готово за {0}. Репозиториев в наборе: {1}.",
+    "valmis {0}-ga. Valmisvaliku repositooriume: {1}."
+  ],
+  "status.doneMine": [
+    "готово за {0}. Твоих репозиториев: {1}.",
+    "valmis {0}-ga. Sinu repositooriume: {1}."
+  ],
+  "status.failed": [
+    "не получилось",
+    "ei õnnestunud"
+  ],
+  "status.emptyResponse": [
+    "пустой ответ сервера",
+    "serveri vastus on tühi"
+  ],
+  "status.defaultStep": [
+    "сканирую",
+    "skaneerin"
+  ],
+  "status.errorCode": [
+    "ошибка {0}",
+    "viga {0}"
+  ],
+  "status.starting": [
+    "ставлю в очередь…",
+    "panen järjekorda…"
+  ],
+  "render.allSet": [
+    "всего",
+    "kokku"
+  ],
+  "render.allMine": [
+    "всего у тебя",
+    "kokku sinu repositooriumides"
+  ],
+  "render.files": [
+    "{0} файлов",
+    "{0} faili"
+  ],
+  "render.lowCodeSample": [
+    "мало репозиториев с выборкой кода",
+    "vähe repositooriume koodivalimiga"
+  ],
+  "render.replacementPrefix": [
+    "вместо него: ",
+    "selle asemel: "
+  ],
+  "unit.points": [
+    "п.п.",
+    "p.p."
+  ],
+  "render.setTitle": [
+    "Готовый набор · {0}",
+    "Valmisvalik · {0}"
+  ],
+  "render.mineTitle": [
+    "Твои репозитории · {0}",
+    "Sinu repositooriumid · {0}"
+  ],
+  "render.setNote": [
+    "Доля репозиториев набора, где технология есть в манифесте и в коде.",
+    "Valmisvaliku repositooriumide osakaal, kus tehnoloogia on manifestis ja koodis."
+  ],
+  "render.mineNote": [
+    "«Сейчас» — сколько твоих репозиториев используют технологию. Манифест и код — доли демо-сферы «{0}», с ней и сравниваем.",
+    "„Praegu“ näitab, kui palju sinu repositooriume tehnoloogiat kasutab. Manifest ja kood on näidisvaldkonna „{0}“ osakaalud, millega võrdleme."
+  ],
+  "render.monoNote": [
+    " Читаю и пакеты монорепозитория.",
+    " Loen ka monorepo pakette."
+  ],
+  "render.chartSetNote": [
+    "Ось X — доля репозиториев набора. Ось Y — изменение доли за три года.",
+    "X-telg — valmisvaliku repositooriumide osakaal. Y-telg — osakaalu muutus kolme aasta jooksul."
+  ],
+  "render.chartMineNote": [
+    "Ось X — доля демо-сферы «{0}». Ось Y — изменение доли за три года. Кольцо — технология есть у тебя.",
+    "X-telg — näidisvaldkonna „{0}“ osakaal. Y-telg — osakaalu muutus kolme aasta jooksul. Rõngas — tehnoloogia on sinu repositooriumides."
+  ],
+  "render.whereGrows": [
+    "Где растёт, где умирает",
+    "Kus kasvab, kus sureb"
+  ],
+  "render.ring": [
+    "кольцо — есть у тебя",
+    "rõngas — on sinu koodis"
+  ],
+  "render.noMatches": [
+    "Совпадений со сферой нет",
+    "Valdkonnaga sobivusi pole"
+  ],
+  "render.noManifests": [
+    "Без манифестов: {0}",
+    "Manifestita: {0}"
+  ],
+  "render.slotsTitle": [
+    "Слоты · кто вместо",
+    "Slotid · kes selle asemel"
+  ],
+  "render.slotsNoteSet": [
+    "Категории заданы отдельно для каждой экосистемы. Замена считается по этому же набору.",
+    "Kategooriad on iga ökosüsteemi jaoks eraldi. Asendus arvestatakse sama valiku järgi."
+  ],
+  "render.slotsNoteMine": [
+    "Категории заданы отдельно для каждой экосистемы. Замена считается по репозиториям демо-сферы, не по твоим.",
+    "Kategooriad on iga ökosüsteemi jaoks eraldi. Asendus arvestatakse näidisvaldkonna, mitte sinu repositooriumide järgi."
+  ],
+  "render.slotsEmpty": [
+    "В этой сфере пока нет пар технологий одного назначения.",
+    "Selles valdkonnas pole veel sama otstarbega tehnoloogiapare."
+  ],
+  "render.noData": [
+    "нет данных",
+    "andmed puuduvad"
+  ],
+  "render.evidenceRepos": [
+    "{0} реп",
+    "{0} rep"
+  ],
+  "render.evidenceFiles": [
+    "{0} ф",
+    "{0} f"
+  ],
+  "render.compareTitle": [
+    "Динамика твоих репозиториев",
+    "Sinu repositooriumide dünaamika"
+  ],
+  "render.compareNote": [
+    "Срез {0}. Сколько репозиториев использовали технологию тогда и сейчас.",
+    "Lõige {0}. Kui palju repositooriume kasutas tehnoloogiat siis ja praegu."
+  ],
+  "render.thenNow": [
+    "тогда → сейчас",
+    "siis → praegu"
+  ],
+  "render.chartEmpty": [
+    "Недостаточно данных для диаграммы.",
+    "Graafiku jaoks pole piisavalt andmeid."
+  ],
+  "actions.badge": [
+    "Бейдж",
+    "Märk"
+  ],
+  "actions.public": [
+    "Публичная страница",
+    "Avalik leht"
+  ],
+  "actions.watch": [
+    "Следить",
+    "Jälgi"
+  ],
+  "watch.prompt": [
+    "Email для алертов (можно оставить пустым):",
+    "E-post teavituste jaoks (võib jätta tühjaks):"
+  ],
+  "watch.ok": [
+    "ок",
+    "ok"
+  ],
+  "watch.error": [
+    "не получилось",
+    "ei õnnestunud"
+  ],
+  "table.tech": [
+    "технология",
+    "tehnoloogia"
+  ],
+  "table.reposShort": [
+    "реп.",
+    "rep."
+  ],
+  "table.manifest": [
+    "манифест",
+    "manifest"
+  ],
+  "table.delta": [
+    "Δ",
+    "Δ"
+  ],
+  "table.code": [
+    "в коде",
+    "koodis"
+  ],
+  "table.decision": [
+    "решение",
+    "otsus"
+  ],
+  "table.sphere": [
+    "сфера",
+    "valdkond"
+  ],
+  "table.slot": [
+    "назначение",
+    "otstarve"
+  ],
+  "table.grows": [
+    "растёт",
+    "kasvab"
+  ],
+  "table.falls": [
+    "сдаёт",
+    "annab alla"
+  ],
+  "table.facts": [
+    "факты",
+    "faktid"
+  ],
+  "group.removed": [
+    "Выпиливается — доля в манифестах падает",
+    "Kaob kasutusest — osakaal manifestides langeb"
+  ],
+  "group.fading": [
+    "Уходит тихо — манифест ещё держит, код уже нет",
+    "Kaob vaikselt — manifest veel püsib, kood enam mitte"
+  ],
+  "group.absent": [
+    "Нет у тебя, а в сфере это норма",
+    "Sul seda pole, aga valdkonnas on see tavaline"
+  ],
+  "group.standard": [
+    "Стандарт — так у большинства",
+    "Standard — nii on enamikel"
+  ],
+  "group.rising": [
+    "Приходит — растёт, но пока не стандарт",
+    "Tuleb peale — kasvab, kuid pole veel standard"
+  ],
+  "group.niche": [
+    "Ниша — редко и стабильно",
+    "Nišš — haruldane ja stabiilne"
+  ],
+  "group.local": [
+    "Вне сравнения — такой технологии в сфере нет",
+    "Väljaspool võrdlust — sellist tehnoloogiat valdkonnas pole"
+  ],
+  "sphere.AI": [
+    "AI и агенты",
+    "AI ja agendid"
+  ],
+  "sphere.Backend": [
+    "Бэкенд",
+    "Backend"
+  ],
+  "sphere.Build tools": [
+    "Сборка",
+    "Ehitustööriistad"
+  ],
+  "sphere.Data and ML": [
+    "Данные и ML",
+    "Andmed ja ML"
+  ],
+  "sphere.Databases": [
+    "Базы данных",
+    "Andmebaasid"
+  ],
+  "sphere.Dev tools": [
+    "Чем пишут код",
+    "Arendustööriistad"
+  ],
+  "sphere.Systems": [
+    "Системный софт",
+    "Süsteemitarkvara"
+  ],
+  "sphere.Testing": [
+    "Тестирование",
+    "Testimine"
+  ],
+  "sphere.UI kits": [
+    "UI-компоненты",
+    "UI-komponendid"
+  ],
+  "sphere.Web frameworks": [
+    "Веб-фреймворки",
+    "Veebiraamistikud"
+  ],
+  "action.не добавлять новое": [
+    "не добавлять новое",
+    "uut mitte lisada"
+  ],
+  "action.заменить": [
+    "заменить",
+    "asendada"
+  ],
+  "action.убрать": [
+    "убрать",
+    "eemaldada"
+  ],
+  "action.оставить": [
+    "оставить",
+    "jätma"
+  ],
+  "action.можно брать": [
+    "можно брать",
+    "sobib võtta"
+  ],
+  "action.по ситуации": [
+    "по ситуации",
+    "olukorra põhjal"
+  ],
+  "action.решать самому": [
+    "решать самому",
+    "otsusta ise"
+  ],
+  "action.добавить": [
+    "добавить",
+    "lisa"
+  ],
+  "action.брать, если нужен слот": [
+    "брать, если нужен слот",
+    "võta, kui vaja"
+  ],
+  "slot.js.runtime": [
+    "рантайм",
+    "runtime"
+  ],
+  "slot.js.pkg": [
+    "пакетный менеджер",
+    "paketihaldur"
+  ],
+  "slot.js.lang": [
+    "язык",
+    "keel"
+  ],
+  "slot.js.ui": [
+    "UI",
+    "UI"
+  ],
+  "slot.js.meta": [
+    "метафреймворк",
+    "metaraamistik"
+  ],
+  "slot.js.server": [
+    "сервер",
+    "server"
+  ],
+  "slot.js.state": [
+    "состояние",
+    "olek"
+  ],
+  "slot.js.fetch": [
+    "загрузка данных",
+    "andmete laadimine"
+  ],
+  "slot.js.orm": [
+    "ORM / ODM",
+    "ORM / ODM"
+  ],
+  "slot.js.db": [
+    "драйвер БД",
+    "andmebaasi draiver"
+  ],
+  "slot.js.cache": [
+    "кэш",
+    "vahemälu"
+  ],
+  "slot.js.test": [
+    "тесты",
+    "testid"
+  ],
+  "slot.js.bundler": [
+    "сборщик",
+    "koostaja"
+  ],
+  "slot.js.monorepo": [
+    "монорепозиторий",
+    "monorepo"
+  ],
+  "slot.js.http": [
+    "HTTP-клиент",
+    "HTTP-klient"
+  ],
+  "slot.js.validation": [
+    "валидация",
+    "valideerimine"
+  ],
+  "slot.js.styling": [
+    "стили",
+    "stiilid"
+  ],
+  "slot.js.lint": [
+    "линт и формат",
+    "lint ja vorming"
+  ],
+  "slot.js.config": [
+    "конфиг",
+    "konfiguratsioon"
+  ],
+  "slot.js.ai": [
+    "AI SDK",
+    "AI SDK"
+  ],
+  "slot.js.e2e": [
+    "e2e",
+    "e2e"
+  ],
+  "slot.go.server": [
+    "веб-сервер",
+    "veebiserver"
+  ],
+  "slot.go.orm": [
+    "ORM",
+    "ORM"
+  ],
+  "slot.go.db": [
+    "драйвер БД",
+    "andmebaasi draiver"
+  ],
+  "slot.go.logging": [
+    "логи",
+    "logid"
+  ],
+  "slot.go.test": [
+    "тесты",
+    "testid"
+  ],
+  "slot.go.cli": [
+    "CLI",
+    "CLI"
+  ],
+  "slot.go.config": [
+    "конфиг",
+    "konfiguratsioon"
+  ],
+  "slot.go.rpc": [
+    "RPC",
+    "RPC"
+  ],
+  "slot.go.messaging": [
+    "очередь сообщений",
+    "sõnumijärjekord"
+  ],
+  "slot.go.obs": [
+    "наблюдаемость",
+    "jälgitavus"
+  ],
+  "slot.go.json": [
+    "JSON",
+    "JSON"
+  ],
+  "slot.go.validation": [
+    "валидация",
+    "valideerimine"
+  ],
+  "slot.rust.async": [
+    "асинхронность",
+    "asünkroonsus"
+  ],
+  "slot.rust.parallel": [
+    "параллелизм",
+    "paralleelsus"
+  ],
+  "slot.rust.server": [
+    "сервер",
+    "server"
+  ],
+  "slot.rust.json": [
+    "сериализация",
+    "serialiseerimine"
+  ],
+  "slot.rust.orm": [
+    "ORM",
+    "ORM"
+  ],
+  "slot.rust.db": [
+    "драйвер БД",
+    "andmebaasi draiver"
+  ],
+  "slot.rust.http": [
+    "HTTP-клиент",
+    "HTTP-klient"
+  ],
+  "slot.rust.cli": [
+    "CLI",
+    "CLI"
+  ],
+  "slot.rust.obs": [
+    "наблюдаемость",
+    "jälgitavus"
+  ],
+  "slot.rust.logging": [
+    "логи",
+    "logid"
+  ],
+  "slot.rust.rpc": [
+    "RPC",
+    "RPC"
+  ],
+  "slot.rust.data": [
+    "данные",
+    "andmed"
+  ],
+  "slot.rust.errors": [
+    "ошибки",
+    "vead"
+  ],
+  "slot.rust.time": [
+    "время",
+    "aeg"
+  ],
+  "slot.rust.build": [
+    "сборка",
+    "koostamine"
+  ],
+  "slot.java.server": [
+    "сервер",
+    "server"
+  ],
+  "slot.java.orm": [
+    "ORM",
+    "ORM"
+  ],
+  "slot.java.test": [
+    "тесты",
+    "testid"
+  ],
+  "slot.java.messaging": [
+    "очередь сообщений",
+    "sõnumijärjekord"
+  ],
+  "slot.java.build": [
+    "сборка",
+    "koostamine"
+  ],
+  "slot.java.codegen": [
+    "генерация кода",
+    "koodigeneratsioon"
+  ],
+  "slot.java.json": [
+    "JSON",
+    "JSON"
+  ],
+  "slot.java.logging": [
+    "логи",
+    "logid"
+  ],
+  "slot.java.http": [
+    "HTTP-клиент",
+    "HTTP-klient"
+  ],
+  "slot.python.server": [
+    "сервер",
+    "server"
+  ],
+  "slot.python.validation": [
+    "валидация",
+    "valideerimine"
+  ],
+  "slot.python.orm": [
+    "ORM",
+    "ORM"
+  ],
+  "slot.python.migrations": [
+    "миграции",
+    "migratsioonid"
+  ],
+  "slot.python.db": [
+    "драйвер БД",
+    "andmebaasi draiver"
+  ],
+  "slot.python.test": [
+    "тесты",
+    "testid"
+  ],
+  "slot.python.data": [
+    "данные",
+    "andmed"
+  ],
+  "slot.python.workflow": [
+    "оркестрация",
+    "orkestreerimine"
+  ],
+  "slot.python.ml": [
+    "ML",
+    "ML"
+  ],
+  "slot.python.ai": [
+    "AI SDK",
+    "AI SDK"
+  ],
+  "slot.python.http": [
+    "HTTP-клиент",
+    "HTTP-klient"
+  ],
+  "slot.python.cache": [
+    "кэш",
+    "vahemälu"
+  ],
+  "slot.python.lint": [
+    "линт и формат",
+    "lint ja vorming"
+  ],
+  "slot.python.cli": [
+    "CLI",
+    "CLI"
+  ],
+  "slot.python.templ": [
+    "шаблоны",
+    "mallid"
+  ],
+  "slot.python.cloud": [
+    "облако",
+    "pilv"
+  ],
+  "slot.python.build": [
+    "сборка",
+    "koostamine"
+  ],
+  "slot.python.queue": [
+    "очередь задач",
+    "tööjärjekord"
+  ],
+  "slot.c.build": [
+    "сборка",
+    "koostamine"
+  ],
+  "slot.c.crypto": [
+    "криптография",
+    "krüptograafia"
+  ],
+  "slot.c.lib": [
+    "библиотека",
+    "teek"
+  ],
+  "slot.c.rpc": [
+    "RPC",
+    "RPC"
+  ],
+  "slot.c.serialization": [
+    "сериализация",
+    "serialiseerimine"
+  ],
+  "slot.c.compress": [
+    "сжатие",
+    "pakkimine"
+  ],
+  "slot.c.db": [
+    "БД",
+    "andmebaas"
+  ],
+  "slot.c.http": [
+    "HTTP-клиент",
+    "HTTP-klient"
+  ],
+  "slot.c.async": [
+    "асинхронность",
+    "asünkroonsus"
+  ],
+  "slot.c.ui": [
+    "UI",
+    "UI"
+  ],
+  "nav.label": [
+    "Навигация",
+    "Navigatsioon"
+  ],
+  "brand.back": [
+    "← радар",
+    "← radar"
+  ],
+  "page.sphere.title": [
+    "{0} — радар",
+    "{0} — radar"
+  ],
+  "page.sphere.description": [
+    "Динамика технологий в сфере «{0}» по истории коммитов: что растёт и что уходит.",
+    "Tehnoloogiate dünaamika valdkonnas „{0}“ commit'ide ajaloo põhjal: mis kasvab ja mis kaob."
+  ],
+  "page.sphere.eyebrow": [
+    "готовый набор · срез {0}",
+    "valmisvalik · lõige {0}"
+  ],
+  "page.sphere.deck": [
+    "Доля репозиториев набора, где технология есть в манифесте и в коде. Данные из истории коммитов {0} — {1}.",
+    "Valmisvaliku repositooriumide osakaal, kus tehnoloogia on manifestis ja koodis. Andmed commit'ide ajaloost {0} — {1}."
+  ],
+  "page.sphere.open": [
+    "Открыть в радаре →",
+    "Ava radaril →"
+  ],
+  "page.sphere.techs": [
+    "Технологии · {0}",
+    "Tehnoloogiad · {0}"
+  ],
+  "page.sphere.sort": [
+    "Сортировка: сначала выпиливается, затем приходит.",
+    "Järjestus: esmalt kaob kasutusest, siis tuleb peale."
+  ],
+  "page.sphere.count": [
+    "{0} репозиториев",
+    "{0} repositooriumi"
+  ],
+  "page.sphere.crumbsSet": [
+    "готовый набор",
+    "valmisvalik"
+  ],
+  "page.sphere.footer": [
+    "Срез {0} · данные из истории коммитов.",
+    "Lõige {0} · andmed commit'ide ajaloost."
+  ],
+  "page.tech.title": [
+    "{0} — {1} — радар",
+    "{0} — {1} — radar"
+  ],
+  "page.tech.description": [
+    "Доля {0} в манифестах {1} → {2} и динамика за три года по истории коммитов.",
+    "{0} osakaal manifestides {1} → {2} ja kolme aasta dünaamika commit'ide ajaloo põhjal."
+  ],
+  "page.tech.eyebrow": [
+    "технология · {0} · {1}",
+    "tehnoloogia · {0} · {1}"
+  ],
+  "page.tech.deck": [
+    "Доля в манифестах {0} → {1} за три года. В коде — {2} → {3}.",
+    "Osakaal manifestides {0} → {1} kolme aastaga. Koodis — {2} → {3}."
+  ],
+  "page.tech.deckReplacement": [
+    " Замена в том же слоте — {0}.",
+    " Asendus samas slotis — {0}."
+  ],
+  "page.tech.codeSampleSmall": [
+    "мало выборки исходников",
+    "vähe lähtekoodi valimit"
+  ],
+  "page.tech.codeSampleNote": [
+    "{0} реп. из {1} с выборкой импортов",
+    "{0} repositooriumi {1}-st impordivalimiga"
+  ],
+  "page.tech.codeDelta": [
+    "код {0} п.п.",
+    "kood {0} p.p."
+  ],
+  "page.tech.repos": [
+    "репозиториев",
+    "repositooriumi"
+  ],
+  "page.tech.ofSphere": [
+    "из {0} репозиториев сферы",
+    "{0} valdkonna repositooriumist"
+  ],
+  "page.tech.inManifest": [
+    "в манифесте",
+    "manifestis"
+  ],
+  "page.tech.was": [
+    "было {0} · {1} репозиториев",
+    "oli {0} · {1} repositooriumi"
+  ],
+  "page.tech.inCode": [
+    "в коде",
+    "koodis"
+  ],
+  "page.tech.deltaThree": [
+    "Δ за три года",
+    "Δ kolme aastaga"
+  ],
+  "page.tech.penetration": [
+    "Проникновение",
+    "Läbivus"
+  ],
+  "page.tech.penetrationNote": [
+    "Доля репозиториев набора, где {0} есть в манифесте и в коде. Код есть только на датах, где была выборка исходников.",
+    "Valmisvaliku repositooriumide osakaal, kus {0} on manifestis ja koodis. Kood on ainult nendel kuupäevadel, mil lähtekoodi valim tehti."
+  ],
+  "page.tech.slices": [
+    "{0} срезов",
+    "{0} lõiget"
+  ],
+  "page.tech.chartAria": [
+    "Доля репозиториев по срезам",
+    "Repositooriumide osakaal lõigete kaupa"
+  ],
+  "page.tech.chartEmpty": [
+    "В этой базе нет истории срезов.",
+    "Selles baasis pole lõigete ajalugu."
+  ],
+  "page.tech.chartManifest": [
+    "в манифесте",
+    "manifestis"
+  ],
+  "page.tech.chartCode": [
+    "в коде",
+    "koodis"
+  ],
+  "page.tech.replacementTitle": [
+    "Замена",
+    "Asendus"
+  ],
+  "page.tech.replacementNote": [
+    "Растёт там, где {0} сдаёт.",
+    "Kasvab seal, kus {0} annab alla."
+  ],
+  "page.tech.replacementUnavailable": [
+    "замена недоступна в базе",
+    "asendus pole baasis saadaval"
+  ],
+  "page.tech.replacementAction": [
+    "Заменить на {0}",
+    "Asenda: {0}"
+  ],
+  "page.tech.why": [
+    "Почему",
+    "Miks"
+  ],
+  "page.tech.evidenceTitle": [
+    "Где встречается",
+    "Kus esineb"
+  ],
+  "page.tech.evidenceCount": [
+    "{0} репозиториев набора",
+    "{0} valmisvaliku repositooriumi"
+  ],
+  "page.tech.evidenceEmpty": [
+    "В этой базе технология не встречается.",
+    "Selles baasis seda tehnoloogiat ei esine."
+  ],
+  "page.tech.evidenceRepo": [
+    "репозиторий",
+    "repositoorium"
+  ],
+  "page.tech.evidenceFiles": [
+    "{0} файлов",
+    "{0} faili"
+  ],
+  "page.tech.evidenceMore": [
+    "Показаны первые {0} из {1}.",
+    "Näidatud esimesed {0} {1}-st."
+  ],
+  "page.tech.whyTitle": [
+    "Почему такой вердикт",
+    "Miks selline hinnang"
+  ],
+  "page.tech.whySuffix": [
+    "Порог и правила считаются по доле репозиториев своей экосистемы; подробнее — на <a href=\"{0}\">главной радара</a>.",
+    "Lävendit ja reegleid arvestatakse oma ökosüsteemi repositooriumide osakaalu järgi; täpsemalt <a href=\"{0}\">radari avalehel</a>."
+  ],
+  "page.tech.footerSphere": [
+    "· сфера ",
+    "· valdkond "
+  ],
+  "yes": [
+    "да",
+    "jah"
+  ],
+  "no": [
+    "нет",
+    "ei"
+  ],
+  "job.queued": [
+    "в очереди",
+    "järjekorras"
+  ],
+  "job.reading": [
+    "читаю манифесты",
+    "loen manifeste"
+  ],
+  "job.comparing": [
+    "сравниваю со сферой",
+    "võrdlen valdkonnaga"
+  ],
+  "job.noManifest": [
+    "ни в одном репозитории нет поддерживаемого манифеста",
+    "üheski repositooriumis pole toetatud manifesti"
+  ],
+  "job.rateLimit": [
+    "GitHub исчерпал лимит запросов. Без токена это 60 запросов в час.",
+    "GitHubi päringulimiit on otsas. Ilma loata on see 60 päringut tunnis."
+  ],
+  "job.notFound": [
+    "репозиторий не найден или приватный",
+    "repositooriumi ei leitud või on see privaatne"
+  ],
+  "job.supported": [
+    "Поддерживаются package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, setup.py, Pipfile, CMakeLists.txt, configure.ac",
+    "Toetatud on package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, setup.py, Pipfile, CMakeLists.txt, configure.ac"
+  ],
+  "error.tooMany": [
+    "слишком много запросов",
+    "liiga palju päringuid"
+  ],
+  "error.scanLimit": [
+    "лимит: 6 сканов в час",
+    "limiit: 6 skaneerimist tunnis"
+  ],
+  "error.badRequest": [
+    "плохой запрос",
+    "halb päring"
+  ],
+  "error.unknownSphere": [
+    "неизвестная сфера",
+    "tundmatu valdkond"
+  ],
+  "error.emptySet": [
+    "пустой набор",
+    "tühi valik"
+  ],
+  "error.globalGithub": [
+    "общий лимит GitHub исчерпан, попробуй позже",
+    "GitHubi üldine limiit on otsas, proovi hiljem"
+  ],
+  "error.compareOutOfWindow": [
+    "compareTo: дата вне окна",
+    "compareTo: kuupäev on aknast väljas"
+  ],
+  "error.noID": [
+    "нет id",
+    "id puudub"
+  ],
+  "error.needTarget": [
+    "укажи репозиторий или организацию",
+    "märgi repositoorium või organisatsioon"
+  ],
+  "error.org": [
+    "организация {0}: {1}",
+    "organisatsioon {0}: {1}"
+  ],
+  "error.badTarget": [
+    "не понимаю {0}: нужен owner/repo или имя организации",
+    "ei saa aru {0}: vaja on owner/repo või organisatsiooni nime"
+  ],
+  "error.noRepos": [
+    "не нашёл репозиториев",
+    "repositooriume ei leidnud"
+  ],
+  "error.noResult": [
+    "нет результата",
+    "tulemust pole"
+  ],
+  "error.noTwoSnapshots": [
+    "нужно минимум два снапшота базы",
+    "vaja on vähemalt kahte baasilõiget"
+  ],
+  "error.noSnapshot": [
+    "нет снапшота {0}",
+    "lõiget {0} pole"
+  ],
+  "error.badEmail": [
+    "плохой email",
+    "halb e-post"
+  ],
+  "watch.already": [
+    "уже следим",
+    "juba jälgime"
+  ],
+  "watch.added": [
+    "следим",
+    "jälgime"
+  ],
+  "watch.subject": [
+    "Tech Radar: {0} — новые риски",
+    "Tech Radar: {0} — uued riskid"
+  ],
+  "watch.body": [
+    "Репозитории: {0}\nСфера: {1}\nНовые риски: {2}\n\nhttps://radar.oleg-sidorkin.ru/?target={3}",
+    "Repositooriumid: {0}\nValdkond: {1}\nUued riskid: {2}\n\nhttps://radar.oleg-sidorkin.ru/et/?target={3}"
+  ]
+}

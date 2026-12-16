@@ -54,6 +54,7 @@ type verdictRow struct {
 
 type scanResult struct {
 	Target        string         `json:"target"`
+	Collection    bool           `json:"collection,omitempty"`
 	Sphere        string         `json:"sphere"`
 	From          string         `json:"from"`
 	To            string         `json:"to"`
@@ -161,6 +162,7 @@ func join(sphereName string, s *sphere, mine []projTech, repos int, failed []str
 	}
 	res := scanResult{
 		Sphere:        sphereName,
+		Collection:    collection,
 		From:          s.From,
 		To:            s.To,
 		Repos:         repos,

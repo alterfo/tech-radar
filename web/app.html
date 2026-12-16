@@ -1,84 +1,88 @@
 <!doctype html>
-<html lang="ru" data-theme="dark" data-accent="radar">
+<html lang="{{.Lang}}" data-theme="dark" data-accent="radar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tech Radar — карта технологий проекта</title>
-<link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/components.css">
+{{.SEO}}<link rel="stylesheet" href="{{.Base}}/tokens.css">
+<link rel="stylesheet" href="{{.Base}}/components.css">
 </head>
 <body>
 <div class="shell">
   <header class="bar">
-    <a class="brand" href="/">радар</a>
-    <span class="brand-note">тек-радар по истории git</span>
+    <a class="brand" href="{{.Base}}/">{{t "brand"}}</a>
+    <span class="brand-note">{{t "tagline"}}</span>
+    {{.LangSwitch}}
     <div class="health" id="health"></div>
   </header>
 
   <section class="mast">
     <div class="mast-copy">
-      <p class="eyebrow" id="eyebrow">обзор · срез <b>—</b></p>
-      <h1 class="mast-title">Что растёт и что умирает в вашем стеке.</h1>
-      <p class="lead">Каждое число приходит из коммита или исходного файла. Ни одной рукописной точки.</p>
+      <p class="eyebrow" id="eyebrow">{{t "overview"}} · {{t "slice"}} <b>—</b></p>
+      <h1 class="mast-title">{{t "hero.title"}}</h1>
+      <p class="lead">{{t "hero.lead"}}</p>
     </div>
     <dl class="mast-kpis" id="kpi" hidden>
-      <div class="kpi"><dt>репозиториев</dt><dd id="kpi-repos">0</dd></div>
-      <div class="kpi"><dt>технологий</dt><dd id="kpi-techs">0</dd></div>
+      <div class="kpi"><dt>{{t "kpi.repos"}}</dt><dd id="kpi-repos">0</dd></div>
+      <div class="kpi"><dt>{{t "kpi.techs"}}</dt><dd id="kpi-techs">0</dd></div>
     </dl>
   </section>
 
-  <nav class="tabs" id="tabs" aria-label="Режим">
-    <button type="button" class="tab on" data-mode="own">Свои репозитории</button>
-    <button type="button" class="tab" data-mode="set">Готовый набор</button>
-    <button type="button" class="tab" data-mode="changes">Что изменилось</button>
+  <nav class="tabs" id="tabs" aria-label="{{t "tabs.label"}}">
+    <button type="button" class="tab on" data-mode="own">{{t "tabs.own"}}</button>
+    <button type="button" class="tab" data-mode="set">{{t "tabs.set"}}</button>
+    <button type="button" class="tab" data-mode="changes">{{t "tabs.changes"}}</button>
   </nav>
 
   <form class="query" id="form">
-    <label class="qfield qfield-main" id="f-own"><span class="qcap">репозитории</span>
+    <label class="qfield qfield-main" id="f-own"><span class="qcap">{{t "form.repos"}}</span>
       <div class="cb">
-        <input class="input" id="target" placeholder="owner/repo или организация" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+        <input class="input" id="target" placeholder="{{t "form.repoPlaceholder"}}" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
         <ul class="sug" id="sug" role="listbox" hidden></ul>
       </div></label>
-    <label class="qfield" id="f-sphere"><span class="qcap">сфера</span>
+    <label class="qfield" id="f-sphere"><span class="qcap">{{t "form.sphere"}}</span>
       <select class="select" id="sphere"></select></label>
-    <label class="qfield" id="f-cmp"><span class="qcap">сравнить</span>
+    <label class="qfield" id="f-cmp"><span class="qcap">{{t "form.compare"}}</span>
       <select class="select" id="cmp">
-        <option value="">не сравнивать</option>
-        <option value="quarter">квартал назад</option>
-        <option value="half">полгода назад</option>
-        <option value="year">год назад</option>
+        <option value="">{{t "compare.none"}}</option>
+        <option value="quarter">{{t "compare.quarter"}}</option>
+        <option value="half">{{t "compare.half"}}</option>
+        <option value="year">{{t "compare.year"}}</option>
       </select></label>
-    <label class="qfield qfield-main" id="f-set" hidden><span class="qcap">готовый набор</span>
+    <label class="qfield qfield-main" id="f-set" hidden><span class="qcap">{{t "form.set"}}</span>
       <select class="select" id="set"></select></label>
-    <button class="btn btn-primary" id="go" type="submit">Построить</button>
+    <button class="btn btn-primary" id="go" type="submit">{{t "form.submit"}}</button>
   </form>
 
-  <p class="hint">Манифесты: package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, CMakeLists.txt, configure.ac. До 20 репозиториев. <a href="#method">Как считается →</a></p>
+  <p class="hint">{{t "form.hint"}} <a href="#method">{{t "method.summary"}} →</a></p>
 
   <div class="status" id="status"></div>
   <div id="chg"></div>
   <div id="out"></div>
 
   <details class="method" id="method">
-    <summary>Как считается</summary>
-    <div data-methodology></div>
+    <summary>{{t "method.summary"}}</summary>
+    <div data-methodology>{{.Methodology}}</div>
   </details>
   <footer class="foot" id="foot"></footer>
 </div>
 <script>
+const I18N={{.I18N}};
+const LANG="{{.Lang}}";
+const BASE="{{.Base}}";
+function t(k,...a){return (I18N[k]||k).replace(/\{(\d+)\}/g,(_,i)=>a[+i]??"");}
 const ECO={js:["JS / TS","var(--text-muted)"],go:["Go","var(--text-muted)"],rust:["Rust","var(--text-muted)"],java:["Java","var(--text-muted)"],python:["Python","var(--text-muted)"],c:["C / C++","var(--text-muted)"]};
 const ECOORDER=["js","go","rust","java","python","c"];
-const V={removed:["выпиливается","risk"],fading:["уходит тихо","risk"],absent:["нет у тебя","gap"],
-  standard:["стандарт","keep"],rising:["приходит","keep"],niche:["ниша","hold"],local:["вне сферы","hold"]};
+const V={removed:[t("state.removed"),"risk"],fading:[t("state.fading"),"risk"],absent:[t("state.absent"),"gap"],
+  standard:[t("state.standard"),"keep"],rising:[t("state.rising"),"keep"],niche:[t("state.niche"),"hold"],local:[t("state.local"),"hold"]};
 const $=id=>document.getElementById(id);
 function fmtDate(iso){
   const d=new Date(iso+"T00:00:00");
   if(isNaN(d.getTime()))return iso||"—";
-  return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(/\s*г\.$/,"");
+  return d.toLocaleDateString(LANG==="et"?"et-EE":"ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(/\s*г\.$/,"");
 }
 window.addEventListener("error",function(ev){
   var o=document.getElementById("out");
-  if(o&&!o.innerHTML){o.textContent="Ошибка отрисовки: "+(ev.message||"?")+" @"+(ev.filename||"")+":"+(ev.lineno||0);}
+  if(o&&!o.innerHTML){o.textContent=t("error.render",ev.message||"?",ev.filename||"",ev.lineno||0);}
 });
 let timer=null;
 let mode="own";
@@ -106,7 +110,7 @@ function askSug(){
   const seg=$("target").value.split(",").pop().trim();
   if(seg.length<2){closeSug();return;}
   const seq=++sugSeq;
-  fetch("/api/suggest?q="+encodeURIComponent(seg)).then(r=>r.json()).then(d=>{
+  fetch(BASE+"/api/suggest?q="+encodeURIComponent(seg)).then(r=>r.json()).then(d=>{
     if(seq!==sugSeq)return;
     sugItems=d.items||[];
     sugActive=sugItems.length?0:-1;
@@ -142,43 +146,33 @@ const qs=new URLSearchParams(location.search);
 const SPH={};
 
 function health(){
-  fetch("/api/health").then(r=>r.json()).then(h=>{
+  fetch(BASE+"/api/health").then(r=>r.json()).then(h=>{
     const g=h.github||{};
     const rem=g.known?g.remaining:-1;
     const cls=rem<0?"warn":rem<20?"bad":rem<200?"warn":"ok";
     const lim=(g.limit||0)>0?`/${g.limit}`:"";
-    const gh=rem<0?"GitHub: лимит неизвестен":`GitHub: осталось ${rem}${lim}`;
+    const gh=rem<0?t("health.unknownLimit"):t("health.remaining",rem,lim);
     const err=(h.scans_err||0);
-    const errEl=err?`<span class="hdot bad"></span><span>ошибок ${err}</span>`:`<span class="hdot ok"></span><span>ошибок нет</span>`;
-    const last=h.last_error?`<span title="${escapeHtml(h.last_error.text)}">последняя: ${escapeHtml(h.last_error.text.slice(0,70))}</span>`:"";
-    $("health").innerHTML=`<span class="hdot ${cls}"></span><span>сервис ок</span>
+    const errEl=err?`<span class="hdot bad"></span><span>${escapeHtml(t("health.errors",err))}</span>`:`<span class="hdot ok"></span><span>${escapeHtml(t("health.noErrors"))}</span>`;
+    const last=h.last_error?`<span title="${escapeHtml(h.last_error.text)}">${escapeHtml(t("health.last",h.last_error.text.slice(0,70)))}</span>`:"";
+    $("health").innerHTML=`<span class="hdot ${cls}"></span><span>${escapeHtml(t("health.serviceOk"))}</span>
       <span>·</span><span>${gh}</span>
-      <span>·</span><span>очередь ${h.queued||0}</span>
-      <span>·</span><span>сканов ${h.scans||0}</span>
+      <span>·</span><span>${escapeHtml(t("health.queue",h.queued||0))}</span>
+      <span>·</span><span>${escapeHtml(t("health.scans",h.scans||0))}</span>
       <span>·</span>${errEl}${last}`;
   }).catch(()=>{
-    $("health").innerHTML=`<span class="hdot bad"></span><span>сервис не отвечает</span>`;
+    $("health").innerHTML=`<span class="hdot bad"></span><span>${escapeHtml(t("health.down"))}</span>`;
   });
 }
 health();
 setInterval(health,60000);
-const SPHERE_RU={
-  "AI":["AI и агенты","LLM-приложения, SDK, агентные фреймворки"],
-  "Backend":["Бэкенд","серверные фреймворки, ORM, очереди"],
-  "Build tools":["Сборка","бандлеры, компиляторы, менеджеры пакетов"],
-  "Data and ML":["Данные и ML","pandas, torch, пайплайны, ноутбуки"],
-  "Databases":["Базы данных","SQL, key-value, аналитические движки"],
-  "Dev tools":["Чем пишут код","редакторы, линтеры, CLI-утилиты"],
-  "Systems":["Системный софт","серверы, прокси, сети, C/C++ библиотеки"],
-  "Testing":["Тестирование","юнит-тесты, e2e, моки"],
-  "UI kits":["UI-компоненты","дизайн-системы и компонентные библиотеки"],
-  "Web frameworks":["Веб-фреймворки","SSR, роутинг, серверный рендеринг"]
-};
-const sphereRu=n=>(SPHERE_RU[n]||[n,""])[0];
+const sphereRu=n=>t("sphere."+n)||n;
+const slotName=x=>I18N["slot."+x.eco+"."+x.slot]?t("slot."+x.eco+"."+x.slot):(x.slotLabel||x.slot);
+const actionText=a=>I18N["action."+a]?t("action."+a):a;
 
-fetch("/api/spheres").then(r=>r.json()).then(d=>{
+fetch(BASE+"/api/spheres").then(r=>r.json()).then(d=>{
   d.spheres.forEach(s=>SPH[s]=d.repos[s]||0);
-  setSel.innerHTML=d.spheres.map(s=>`<option value="${s}">${sphereRu(s)} · ${d.repos[s]||0} репозиториев</option>`).join("");
+  setSel.innerHTML=d.spheres.map(s=>`<option value="${s}">${escapeHtml(sphereRu(s))} · ${escapeHtml(t("count.repos",d.repos[s]||0))}</option>`).join("");
   $("sphere").innerHTML=d.spheres.map(s=>`<option value="${s}">${sphereRu(s)}</option>`).join("");
   if(qs.get("q")&&!qs.get("target")){$("target").value=qs.get("q");setTimeout(askSug,300);}
   if(qs.get("mode")==="set"){
@@ -195,7 +189,7 @@ fetch("/api/spheres").then(r=>r.json()).then(d=>{
   if(qs.get("mode")==="changes"){
     [...document.querySelectorAll(".tab")].find(t=>t.dataset.mode==="changes").click();
   }
-  $("foot").textContent=`Сфера: ${d.spheres.length} наборов, база от ${d.generated}. Свои данные приходят только из публичных манифестов GitHub.`;
+  $("foot").textContent=t("footer.text",d.spheres.length,d.generated);
 });
 
 $("tabs").addEventListener("click",e=>{
@@ -213,23 +207,23 @@ $("tabs").addEventListener("click",e=>{
 
 function loadChanges(){
   $("chg").innerHTML=`<section class="panel changes-panel">
-    <div class="panel-head"><div><h2>Что изменилось</h2><p>Сравнение двух снапшотов базы. Появляется после того, как база пересобрана дважды.</p></div><span class="panel-side">база сфер</span></div>
-    <div id="chg-body" class="changes-body"><div class="empty">читаю снапшоты…</div></div></section>`;
-  fetch("/api/changes").then(r=>r.json()).then(d=>{
+    <div class="panel-head"><div><h2>${escapeHtml(t("tabs.changes"))}</h2><p>${escapeHtml(t("changes.sub"))}</p></div><span class="panel-side">${escapeHtml(t("changes.side"))}</span></div>
+    <div id="chg-body" class="changes-body"><div class="empty">${escapeHtml(t("changes.loading"))}</div></div></section>`;
+  fetch(BASE+"/api/changes").then(r=>r.json()).then(d=>{
     const box=$("chg-body");
-    if(!d.rows||!d.rows.length){box.textContent=d.note||"пока нет двух снапшотов базы";return;}
+    if(!d.rows||!d.rows.length){box.textContent=d.note||t("changes.noSnapshots");return;}
     const rows=d.rows.slice(0,25).map(x=>`<tr>
       <td>${escapeHtml(x.label)}<span class="dim"> · ${x.denom}</span></td>
-      <td>${escapeHtml(x.sphere)}</td>
+      <td>${escapeHtml(sphereRu(x.sphere))}</td>
       <td class="num">${x.then.toFixed(0)}→${x.now.toFixed(0)}</td>
       <td class="num ${x.delta>0?"keep":x.delta<0?"risk":""}">${x.delta>0?"+":""}${x.delta.toFixed(0)}</td>
       <td class="num">${x.impThen.toFixed(0)}→${x.impNow.toFixed(0)}</td></tr>`).join("");
     const corpus=d.reposFrom&&d.reposTo&&d.reposFrom!==d.reposTo
-      ? `<div class="panel-hint">Набор репозиториев изменился: ${d.reposFrom} → ${d.reposTo}. Часть дельты объясняется этим, а не рынком.</div>` : "";
-    box.innerHTML=`<div class="panel-hint">${escapeHtml(d.from)} → ${escapeHtml(d.to)} · репозиториев ${d.reposTo}</div>${corpus}
+      ? `<div class="panel-hint">${escapeHtml(t("changes.corpusChanged",d.reposFrom,d.reposTo))}</div>` : "";
+    box.innerHTML=`<div class="panel-hint">${escapeHtml(d.from)} → ${escapeHtml(d.to)} · ${escapeHtml(t("changes.reposCount",d.reposTo))}</div>${corpus}
       <div class="table-wrap"><table class="simple-table"><colgroup><col class="s-tech"><col class="s-sphere"><col class="s-share"><col class="s-delta"><col class="s-code"></colgroup>
-      <thead><tr><th>технология</th><th>сфера</th><th class="num">манифест</th><th class="num">Δ</th><th class="num">в коде</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  }).catch(()=>{$("chg-body").textContent="не удалось прочитать снапшоты";});
+      <thead><tr><th>${escapeHtml(t("table.tech"))}</th><th>${escapeHtml(t("table.sphere"))}</th><th class="num">${escapeHtml(t("table.manifest"))}</th><th class="num">${escapeHtml(t("table.delta"))}</th><th class="num">${escapeHtml(t("table.code"))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }).catch(()=>{$("chg-body").textContent=t("changes.readError");});
 }
 
 $("form").onsubmit=e=>{
@@ -237,9 +231,9 @@ $("form").onsubmit=e=>{
   clearTimeout(timer);
   $("out").innerHTML="";
   $("kpi").hidden=true;
-  $("eyebrow").innerHTML="обзор · срез <b>—</b>";
+  $("eyebrow").innerHTML=`${escapeHtml(t("overview"))} · ${escapeHtml(t("slice"))} <b>—</b>`;
   $("status").className="status";
-  $("status").textContent="ставлю в очередь…";
+  $("status").textContent=t("status.starting");
   $("go").disabled=true;
   const own=mode==="own";
   const cmp={quarter:90,half:182,year:365}[$("cmp").value]||0;
@@ -250,11 +244,11 @@ $("form").onsubmit=e=>{
   }
   const body=own?{target:$("target").value,sphere:$("sphere").value,compareTo}
                 :{sphere:setSel.value,collection:true};
-  fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},
+  fetch(BASE+"/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify(body)})
   .then(async r=>({code:r.status,body:await r.json()}))
   .then(({code,body})=>{
-    if(code!==200){throw new Error(body.error||("ошибка "+code));}
+    if(code!==200){throw new Error(body.error||t("status.errorCode",code));}
     poll(body.id);
   })
   .catch(err=>{fail(err.message);});
@@ -267,29 +261,29 @@ function fail(msg){
 }
 
 function poll(id){
-  fetch("/api/job?id="+encodeURIComponent(id)).then(r=>r.json()).then(j=>{
+  fetch(BASE+"/api/job?id="+encodeURIComponent(id)).then(r=>r.json()).then(j=>{
     if(j.state==="queued"||j.state==="running"){
-      $("status").textContent=(j.step||"сканирую")+"…";
+      $("status").textContent=(j.step||t("status.defaultStep"))+"…";
       timer=setTimeout(()=>poll(id),1200);
       return;
     }
     $("go").disabled=false;
-    if(j.state==="error"){fail(j.error||"не получилось");return;}
-    if(!j.result){fail("пустой ответ сервера");return;}
+    if(j.state==="error"){fail(j.error||t("status.failed"));return;}
+    if(!j.result){fail(t("status.emptyResponse"));return;}
     j.result.id=id;
-    const isSet=(j.result.target||"").startsWith("готовый набор");
-    $("status").textContent=`готово за ${j.result.elapsed}. ${isSet?"Репозиториев в наборе":"Твоих репозиториев"}: ${j.result.repos}.`;
+    const isSet=!!j.result.collection;
+    $("status").textContent=isSet?t("status.doneSet",j.result.elapsed,j.result.repos):t("status.doneMine",j.result.elapsed,j.result.repos);
     health();
     render(j.result);
-  }).catch(()=>{timer=setTimeout(()=>poll(id),2000);});
+  },()=>{timer=setTimeout(()=>poll(id),2000);});
 }
 
 function render(r){
-  $("eyebrow").innerHTML=`обзор · срез <b>${escapeHtml(fmtDate(r.to))}</b>`;
+  $("eyebrow").innerHTML=`${escapeHtml(t("overview"))} · ${escapeHtml(t("slice"))} <b>${escapeHtml(fmtDate(r.to))}</b>`;
   $("kpi-repos").textContent=r.repos||0;
   $("kpi-techs").textContent=(r.sphereMetrics||r.rows||[]).length;
   $("kpi").hidden=false;
-  const isSet=(r.target||"").startsWith("готовый набор");
+  const isSet=!!r.collection;
   const rows=r.rows||[];
   const sphere=r.sphereMetrics||[];
   const slotKey=t=>t.eco+"|"+t.slot;
@@ -305,31 +299,22 @@ function render(r){
   const chips=`<div class="chips">
     ${chip("removed","risk")}${chip("fading","risk")}${chip("absent","gap")}
     ${chip("standard","keep")}${chip("rising","keep")}${chip("niche","")}
-    <span class="chip"><b>${isSet?rows.length:(r.mine||[]).length}</b> ${isSet?"всего":"всего у тебя"}</span>
+    <span class="chip"><b>${isSet?rows.length:(r.mine||[]).length}</b> ${escapeHtml(isSet?t("render.allSet"):t("render.allMine"))}</span>
   </div>`;
 
   const order=["removed","fading","absent","standard","rising","niche","local"];
-  const titles={
-    removed:"Выпиливается — доля в манифестах падает",
-    fading:"Уходит тихо — манифест ещё держит, код уже нет",
-    absent:"Нет у тебя, а в сфере это норма",
-    standard:"Стандарт — так у большинства",
-    rising:"Приходит — растёт, но пока не стандарт",
-    niche:"Ниша — редко и стабильно",
-    local:"Вне сравнения — такой технологии в сфере нет"
-  };
   const groups=order.map(v=>{
     const items=rows.filter(x=>x.verdict===v);
     if(!items.length)return "";
-    const title=titles[v];
+    const title=t("group."+v);
     return `<tr class="group-row"><td colspan="6">${title}</td></tr>`+items.map(x=>{
       const ecoName=ECONAME[x.eco]||x.eco;
-      const category=x.slotLabel||x.slot;
-      const filesNote=x.impFiles>0?`<div class="tech-sub">${x.impFiles} файлов</div>`:"";
-      const codeCell=x.impDenom>0?`<div class="num-main">${x.impStart.toFixed(0)}→${x.impEnd.toFixed(0)} <span class="${x.impGrowth>0?"keep":x.impGrowth<0?"risk":""}">${x.impGrowth>0?"+":""}${x.impGrowth.toFixed(0)}</span></div>${filesNote}`:`<span class="dim" title="мало репозиториев с выборкой кода">—</span>`;
-      const repl=x.replacement?`<div class="tech-sub tech-repl">вместо него: ${escapeHtml(x.replacement)}${x.replGrowth>0?` +${x.replGrowth.toFixed(0)} п.п.`:""}</div>`:"";
-      const action=x.action?`<div class="verdict-note">${escapeHtml(x.action)}</div>`:"";
-      const tech=x.verdict==="local"?escapeHtml(x.label):`<a class="tech-link" href="/sphere/${encodeURIComponent(sphereSlug(r.sphere))}/tech/${encodeURIComponent(x.id)}">${escapeHtml(x.label)}</a>`;
+      const category=slotName(x);
+      const filesNote=x.impFiles>0?`<div class="tech-sub">${escapeHtml(t("render.files",x.impFiles))}</div>`:"";
+      const codeCell=x.impDenom>0?`<div class="num-main">${x.impStart.toFixed(0)}→${x.impEnd.toFixed(0)} <span class="${x.impGrowth>0?"keep":x.impGrowth<0?"risk":""}">${x.impGrowth>0?"+":""}${x.impGrowth.toFixed(0)}</span></div>${filesNote}`:`<span class="dim" title="${escapeHtml(t("render.lowCodeSample"))}">—</span>`;
+      const repl=x.replacement?`<div class="tech-sub tech-repl">${escapeHtml(t("render.replacementPrefix"))}${escapeHtml(x.replacement)}${x.replGrowth>0?` +${x.replGrowth.toFixed(0)} ${escapeHtml(t("unit.points"))}`:""}</div>`:"";
+      const action=x.action?`<div class="verdict-note">${escapeHtml(actionText(x.action))}</div>`:"";
+      const tech=x.verdict==="local"?escapeHtml(x.label):`<a class="tech-link" href="${BASE}/sphere/${encodeURIComponent(sphereSlug(r.sphere))}/tech/${encodeURIComponent(x.id)}">${escapeHtml(x.label)}</a>`;
       return `<tr class="tech-row">
         <td class="tech-cell"><div class="tech-name"><span class="dot ${x.verdict}"></span>${tech}</div>
           <div class="tech-sub"><span class="eco-tag">${escapeHtml(ecoName)}</span>${escapeHtml(category)}</div>${repl}</td>
@@ -342,26 +327,23 @@ function render(r){
     }).join("");
   }).join("");
 
-  const leftTitle=isSet?`Готовый набор · ${escapeHtml(sphereRu(r.sphere))}`
-                       :`Твои репозитории · ${escapeHtml(r.target)}`;
-  const leftNote=isSet?`Доля репозиториев набора, где технология есть в манифесте и в коде.`
-                      :`«Сейчас» — сколько твоих репозиториев используют технологию. Манифест и код — доли демо-сферы «${escapeHtml(sphereRu(r.sphere))}», с ней и сравниваем.`+(r.pkgs>0?" Читаю и пакеты монорепозитория.":"");
-  const chartSide=isSet?`${r.repos} репозиториев`:`${SPH[r.sphere]||0} репозиториев`;
-  const chartNote=isSet?`Ось X — доля репозиториев набора. Ось Y — изменение доли за три года.`
-                       :`Ось X — доля демо-сферы «${escapeHtml(sphereRu(r.sphere))}». Ось Y — изменение доли за три года. Кольцо — технология есть у тебя.`;
+  const leftTitle=escapeHtml(isSet?t("render.setTitle",sphereRu(r.sphere)):t("render.mineTitle",r.target));
+  const leftNote=escapeHtml(isSet?t("render.setNote"):t("render.mineNote",sphereRu(r.sphere))+(r.pkgs>0?t("render.monoNote"):""));
+  const chartSide=t("count.repos",isSet?r.repos:(SPH[r.sphere]||0));
+  const chartNote=isSet?t("render.chartSetNote"):t("render.chartMineNote",sphereRu(r.sphere));
   const rightCard=`<section class="panel">
       <div class="panel-head">
-        <div><h2>Где растёт, где умирает</h2><p>${chartNote}</p></div>
+        <div><h2>${escapeHtml(t("render.whereGrows"))}</h2><p>${escapeHtml(chartNote)}</p></div>
         <span class="panel-side">${chartSide}</span>
       </div>
       <div id="chart" class="chart"></div>
       <div class="legend">
-        <span><span class="dot standard"></span>стандарт</span>
-        <span><span class="dot rising"></span>приходит</span>
-        <span><span class="dot fading"></span>уходит тихо</span>
-        <span><span class="dot removed"></span>выпиливается</span>
-        <span><span class="dot niche"></span>ниша</span>
-        ${isSet?"":"<span>кольцо — есть у тебя</span>"}
+        <span><span class="dot standard"></span>${escapeHtml(t("state.standard"))}</span>
+        <span><span class="dot rising"></span>${escapeHtml(t("state.rising"))}</span>
+        <span><span class="dot fading"></span>${escapeHtml(t("state.fading"))}</span>
+        <span><span class="dot removed"></span>${escapeHtml(t("state.removed"))}</span>
+        <span><span class="dot niche"></span>${escapeHtml(t("state.niche"))}</span>
+        ${isSet?"":`<span>${escapeHtml(t("render.ring"))}</span>`}
       </div>
     </section>`;
   $("out").innerHTML=`${chips}${compareCard(r.compare,r.compareTo)}
@@ -369,23 +351,23 @@ function render(r){
     <section class="panel">
       <div class="panel-head">
         <div><h2>${leftTitle}</h2><p>${leftNote}</p></div>
-        <span class="panel-side">${r.repos} репозиториев</span>
+        <span class="panel-side">${escapeHtml(t("count.repos",r.repos))}</span>
       </div>
       <div class="table-wrap">
         <table class="tech-table">
           <colgroup><col class="c-tech"><col class="c-repos"><col class="c-share"><col class="c-delta"><col class="c-code"><col class="c-decision"></colgroup>
-          <thead><tr><th>технология</th><th class="num">реп.</th><th class="num">манифест</th><th class="num">Δ</th><th class="num">в коде</th><th>решение</th></tr></thead>
-          <tbody>${groups||`<tr><td colspan="6" class="empty">Совпадений со сферой нет</td></tr>`}</tbody>
+          <thead><tr><th>${escapeHtml(t("table.tech"))}</th><th class="num">${escapeHtml(t("table.reposShort"))}</th><th class="num">${escapeHtml(t("table.manifest"))}</th><th class="num">${escapeHtml(t("table.delta"))}</th><th class="num">${escapeHtml(t("table.code"))}</th><th>${escapeHtml(t("table.decision"))}</th></tr></thead>
+          <tbody>${groups||`<tr><td colspan="6" class="empty">${escapeHtml(t("render.noMatches"))}</td></tr>`}</tbody>
         </table>
       </div>
-      ${r.failed&&r.failed.length?`<div class="panel-hint">Без манифестов: ${escapeHtml(r.failed.join(", "))}</div>`:""}
+      ${r.failed&&r.failed.length?`<div class="panel-hint">${escapeHtml(t("render.noManifests",r.failed.join(", ")))}</div>`:""}
       ${r.id?actions(r.id,r):""}
     </section>
     <div class="stack">
       ${rightCard}
       <section class="panel">
         <div class="panel-head">
-          <div><h2>Слоты · кто вместо</h2><p>Категории заданы отдельно для каждой экосистемы. ${isSet?"Замена считается по этому же набору.":"Замена считается по репозиториям демо-сферы, не по твоим."}</p></div>
+          <div><h2>${escapeHtml(t("render.slotsTitle"))}</h2><p>${escapeHtml(isSet?t("render.slotsNoteSet"):t("render.slotsNoteMine"))}</p></div>
         </div>
         ${slotTable(bySlot)}
       </section>
@@ -404,7 +386,7 @@ function slotTable(bySlot){
     const fall=alive.slice().sort((a,b)=>a.growth-b.growth)[0];
     if(grow.growth<3) return;
     if(fall.id===grow.id||fall.growth>=0) return;
-    (groups[lead.eco]=groups[lead.eco]||[]).push({slot:lead.slot,slotLabel:lead.slotLabel,eco:lead.eco,lead,grow,fall});
+    (groups[lead.eco]=groups[lead.eco]||[]).push({slot:lead.slot,slotLabel:slotName(lead),eco:lead.eco,lead,grow,fall});
   });
   const order=[...ECOORDER,...Object.keys(groups).filter(e=>!ECOORDER.includes(e))];
   let rows="";
@@ -419,16 +401,16 @@ function slotTable(bySlot){
       <td>${evidence(x.grow)}</td>
     </tr>`).join("");
   });
-  if(!rows) return `<div class="empty">В этой сфере пока нет пар технологий одного назначения.</div>`;
+  if(!rows) return `<div class="empty">${escapeHtml(t("render.slotsEmpty"))}</div>`;
   return `<table class="slots-table"><colgroup><col class="s-slot"><col class="s-grow"><col class="s-fall"><col class="s-facts"></colgroup>
-    <thead><tr><th>назначение</th><th>растёт</th><th>сдаёт</th><th>факты</th></tr></thead><tbody>`+rows+`</tbody></table>`;
+    <thead><tr><th>${escapeHtml(t("table.slot"))}</th><th>${escapeHtml(t("table.grows"))}</th><th>${escapeHtml(t("table.falls"))}</th><th>${escapeHtml(t("table.facts"))}</th></tr></thead><tbody>`+rows+`</tbody></table>`;
 }
 
-function evidence(t){
-  const n=(t.adopters||[]).length;
-  if(!n&&!t.impFiles)return `<span class="dim">нет данных</span>`;
-  const names=(t.adopters||[]).slice(0,2).map(escapeHtml).join(", ");
-  const bits=[n?`${n} реп`:"",t.impFiles?`${t.impFiles} ф`:""].filter(Boolean).join(" · ");
+function evidence(x){
+  const n=(x.adopters||[]).length;
+  if(!n&&!x.impFiles)return `<span class="dim">${escapeHtml(t("render.noData"))}</span>`;
+  const names=(x.adopters||[]).slice(0,2).map(escapeHtml).join(", ");
+  const bits=[n?escapeHtml(t("render.evidenceRepos",n)):"",x.impFiles?escapeHtml(t("render.evidenceFiles",x.impFiles)):""].filter(Boolean).join(" · ");
   return `${bits||"—"}${names?`<div class="slot-evidence-sub">${names}</div>`:""}`;
 }
 
@@ -440,18 +422,18 @@ function compareCard(cmp,to){
     <td class="num ${x.delta>0?"keep":x.delta<0?"risk":""}">${x.delta>0?"+":""}${x.delta.toFixed(0)}</td></tr>`).join("");
   if(!rows)return "";
   return `<section class="panel compare-panel">
-    <div class="panel-head"><div><h2>Динамика твоих репозиториев</h2><p>Срез ${escapeHtml(to)}. Сколько репозиториев использовали технологию тогда и сейчас.</p></div></div>
+    <div class="panel-head"><div><h2>${escapeHtml(t("render.compareTitle"))}</h2><p>${escapeHtml(t("render.compareNote",to))}</p></div></div>
     <div class="table-wrap"><table class="simple-table"><colgroup><col class="s-tech"><col class="s-share"><col class="s-delta"></colgroup>
-    <thead><tr><th>технология</th><th class="num">тогда → сейчас</th><th class="num">Δ</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    <thead><tr><th>${escapeHtml(t("table.tech"))}</th><th class="num">${escapeHtml(t("render.thenNow"))}</th><th class="num">Δ</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 
 function actions(id,res){
-  const b=[`<a class="act" href="/api/export?id=${encodeURIComponent(id)}&format=csv">CSV</a>`,
-           `<a class="act" href="/api/export?id=${encodeURIComponent(id)}&format=sarif">SARIF</a>`,
-           `<a class="act" href="/badge.svg?id=${encodeURIComponent(id)}">Бейдж</a>`,
-           `<a class="act" href="/sphere/${encodeURIComponent(sphereSlug(res.sphere))}">Публичная страница</a>`];
-  if(!(res.target||"").startsWith("готовый набор")){
-    b.push(`<button type="button" class="act" onclick="watchMe('${escapeHtml(res.target)}','${escapeHtml(res.sphere)}')">Следить</button>`);
+  const b=[`<a class="act" href="${BASE}/api/export?id=${encodeURIComponent(id)}&format=csv">CSV</a>`,
+           `<a class="act" href="${BASE}/api/export?id=${encodeURIComponent(id)}&format=sarif">SARIF</a>`,
+           `<a class="act" href="${BASE}/badge.svg?id=${encodeURIComponent(id)}">${escapeHtml(t("actions.badge"))}</a>`,
+           `<a class="act" href="${BASE}/sphere/${encodeURIComponent(sphereSlug(res.sphere))}">${escapeHtml(t("actions.public"))}</a>`];
+  if(!res.collection){
+    b.push(`<button type="button" class="act" onclick="watchMe('${escapeHtml(res.target)}','${escapeHtml(res.sphere)}')">${escapeHtml(t("actions.watch"))}</button>`);
   }
   return `<div class="acts">${b.join("")}</div>`;
 }
@@ -459,11 +441,11 @@ function actions(id,res){
 function sphereSlug(n){return n.toLowerCase().replace(/ and /g,"-").replace(/ /g,"-");}
 
 function watchMe(target,sphere){
-  const email=prompt("Email для алертов (можно оставить пустым):","");
+  const email=prompt(t("watch.prompt"),"");
   if(email===null)return;
-  fetch("/api/watch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target,sphere,email})})
-    .then(r=>r.json()).then(d=>{alert(d.status||d.error||"ок");})
-    .catch(()=>alert("не получилось"));
+  fetch(BASE+"/api/watch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target,sphere,email})})
+    .then(r=>r.json()).then(d=>{alert(d.status||d.error||t("watch.ok"));})
+    .catch(()=>alert(t("watch.error")));
 }
 
 function escapeHtml(s){
@@ -474,7 +456,7 @@ function radar(rows,mineSet){
   const W=520,H=400,M={l:44,r:14,t:16,b:38};
   const data=rows.slice().sort((a,b)=>b.repos-a.repos);
   if(!data.length){
-    $("chart").innerHTML='<div class="empty">Недостаточно данных для диаграммы.</div>';
+    $("chart").innerHTML='<div class="empty">'+escapeHtml(t("render.chartEmpty"))+'</div>';
     return;
   }
   const ns="http://www.w3.org/2000/svg";

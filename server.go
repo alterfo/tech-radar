@@ -65,6 +65,7 @@ type pendingJob struct {
 	ip         string
 	collection bool
 	compareTo  time.Time
+	lang       locale
 }
 
 func newScanner(cfg config, base *sphere, dir string, from, to time.Time) *scanner {
@@ -121,7 +122,7 @@ func (s *scanner) take(n int) bool {
 	return true
 }
 
-func (s *scanner) submit(targets []string, sphereName, ip string, collection bool, compareTo time.Time) (*jobState, error) {
+func (s *scanner) submit(targets []string, sphereName, ip string, collection bool, compareTo time.Time, l locale) (*jobState, error) {
 	key := sphereName + "|" + strings.Join(targets, ",")
 	if !compareTo.IsZero() {
 		key += "|cmp:" + compareTo.Format("2006-01-02")
@@ -140,10 +141,10 @@ func (s *scanner) submit(targets []string, sphereName, ip string, collection boo
 		s.mu.Unlock()
 		return j, nil
 	}
-	j := &jobState{ID: newID(), State: "queued", Step: "в очереди", Created: time.Now()}
+	j := &jobState{ID: newID(), State: "queued", Step: message(l, "job.queued"), Created: time.Now()}
 	s.jobs[j.ID] = j
 	s.mu.Unlock()
-	s.queue <- &pendingJob{j: j, targets: targets, sphere: sphereName, ip: ip, collection: collection, compareTo: compareTo}
+	s.queue <- &pendingJob{j: j, targets: targets, sphere: sphereName, ip: ip, collection: collection, compareTo: compareTo, lang: l}
 	return j, nil
 }
 
@@ -168,7 +169,7 @@ func (s *scanner) set(p *pendingJob, state, step string) {
 
 func (s *scanner) run(p *pendingJob) {
 	started := time.Now()
-	s.set(p, "running", "читаю манифесты")
+	s.set(p, "running", message(p.lang, "job.reading"))
 	dates := spread(s.from, s.to, 7)
 	results := scanAll([]collection{{Name: p.sphere, Repos: p.targets}}, 4, false, dates)
 	okRepos := 0
@@ -197,7 +198,7 @@ func (s *scanner) run(p *pendingJob) {
 			ecos[e]++
 		}
 	}
-	s.set(p, "running", "сравниваю со сферой")
+	s.set(p, "running", message(p.lang, "job.comparing"))
 	mine := projectTechs(results, s.to)
 	res := join(p.sphere, s.base, mine, okRepos, failed, ecos, time.Since(started).Round(time.Second).String(), p.collection)
 	res.Pkgs = pkgs
@@ -215,24 +216,25 @@ func (s *scanner) run(p *pendingJob) {
 		res.Compare = diffRows(oldRes.Rows, res.Rows)
 	}
 	if okRepos == 0 {
-		msg := "ни в одном репозитории нет поддерживаемого манифеста"
+		baseMsg := message(p.lang, "job.noManifest")
+		msg := baseMsg
 		for _, f := range reports {
 			if strings.Contains(f, "rate limit") || strings.Contains(f, "403") {
-				msg = "GitHub исчерпал лимит запросов. Без токена это 60 запросов в час."
+				msg = message(p.lang, "job.rateLimit")
 				break
 			}
 			if strings.Contains(f, "404") {
-				msg = "репозиторий не найден или приватный"
+				msg = message(p.lang, "job.notFound")
 				break
 			}
 		}
-		if msg == "ни в одном репозитории нет поддерживаемого манифеста" && len(reports) > 0 {
+		if msg == baseMsg && len(reports) > 0 {
 			shown := reports
 			if len(shown) > 3 {
 				shown = shown[:3]
 			}
 			msg += ": " + strings.Join(shown, "; ")
-			msg += ". Поддерживаются package.json, go.mod, Cargo.toml, pom.xml, build.gradle, pyproject.toml, requirements.txt, setup.py, Pipfile, CMakeLists.txt, configure.ac"
+			msg += ". " + message(p.lang, "job.supported")
 		}
 		if s.mon != nil {
 			s.mon.scanFailed(msg)
@@ -326,9 +328,6 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 	scanLimit := newLimiter(6, time.Hour)
 	suggestLimit := newLimiter(400, time.Hour)
 	sg := newSuggester(cfg, dir)
-	app, _ := appFS.ReadFile("web/app.html")
-	app = []byte(strings.Replace(string(app), `<div data-methodology></div>`, `<div data-methodology>`+methodologyBody()+`</div>`, 1))
-
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
@@ -341,7 +340,12 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
-		w.Write(app)
+		b, err := renderApp(langOf(r), r.URL.RawQuery)
+		if err != nil {
+			http.Error(w, "render failed", http.StatusInternalServerError)
+			return
+		}
+		w.Write(b)
 	})
 	for _, asset := range []string{"tokens.css", "components.css"} {
 		name := asset
@@ -382,7 +386,7 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 	})
 	mux.HandleFunc("/api/suggest", func(w http.ResponseWriter, r *http.Request) {
 		if !suggestLimit.allow(clientIP(r)) {
-			writeJSON(w, 429, map[string]string{"error": "слишком много запросов"})
+			writeJSON(w, 429, map[string]string{"error": message(langOf(r), "error.tooMany")})
 			return
 		}
 		items := sg.query(r.URL.Query().Get("q"), 8)
@@ -392,13 +396,14 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 		writeJSON(w, 200, map[string]any{"items": items})
 	})
 	mux.HandleFunc("/api/scan", func(w http.ResponseWriter, r *http.Request) {
+		l := langOf(r)
 		if r.Method != http.MethodPost {
 			writeJSON(w, 405, map[string]string{"error": "method not allowed"})
 			return
 		}
 		ip := clientIP(r)
 		if !scanLimit.allow(ip) {
-			writeJSON(w, 429, map[string]string{"error": "лимит: 6 сканов в час"})
+			writeJSON(w, 429, map[string]string{"error": message(l, "error.scanLimit")})
 			return
 		}
 		var req scanReq
@@ -406,11 +411,11 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 		dec := json.NewDecoder(r.Body)
 		dec.DisallowUnknownFields()
 		if err := dec.Decode(&req); err != nil {
-			writeJSON(w, 400, map[string]string{"error": "плохой запрос"})
+			writeJSON(w, 400, map[string]string{"error": message(l, "error.badRequest")})
 			return
 		}
 		if _, ok := base.Metrics[req.Sphere]; !ok {
-			writeJSON(w, 400, map[string]string{"error": "неизвестная сфера"})
+			writeJSON(w, 400, map[string]string{"error": message(l, "error.unknownSphere")})
 			return
 		}
 		var targets []string
@@ -425,12 +430,12 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 				}
 			}
 			if len(targets) == 0 {
-				writeJSON(w, 400, map[string]string{"error": "пустой набор"})
+				writeJSON(w, 400, map[string]string{"error": message(l, "error.emptySet")})
 				return
 			}
 		} else {
 			var err error
-			targets, err = resolveTargets(req.Target)
+			targets, err = resolveTargetsLang(l, req.Target)
 			if err != nil {
 				writeJSON(w, 400, map[string]string{"error": err.Error()})
 				return
@@ -438,19 +443,19 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 		}
 		need := len(targets) - cachedRepos(targets, spread(sc.from, sc.to, 7))
 		if need > 0 && !sc.take(need) {
-			writeJSON(w, 429, map[string]string{"error": "общий лимит GitHub исчерпан, попробуй позже"})
+			writeJSON(w, 429, map[string]string{"error": message(l, "error.globalGithub")})
 			return
 		}
 		var compareTo time.Time
 		if req.CompareTo != "" {
 			t, err := time.Parse("2006-01-02", req.CompareTo)
 			if err != nil || !t.After(sc.from) || !t.Before(sc.to) {
-				writeJSON(w, 400, map[string]string{"error": "compareTo: дата вне окна"})
+				writeJSON(w, 400, map[string]string{"error": message(l, "error.compareOutOfWindow")})
 				return
 			}
 			compareTo = t
 		}
-		j, err := sc.submit(targets, req.Sphere, ip, req.Collection, compareTo)
+		j, err := sc.submit(targets, req.Sphere, ip, req.Collection, compareTo, l)
 		if err != nil {
 			writeJSON(w, 400, map[string]string{"error": err.Error()})
 			return
@@ -458,14 +463,15 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 		writeJSON(w, 200, map[string]string{"id": j.ID})
 	})
 	mux.HandleFunc("/api/job", func(w http.ResponseWriter, r *http.Request) {
+		l := langOf(r)
 		id := r.URL.Query().Get("id")
 		if id == "" || len(id) > 40 {
-			writeJSON(w, 400, map[string]string{"error": "нет id"})
+			writeJSON(w, 400, map[string]string{"error": message(l, "error.noID")})
 			return
 		}
 		j := sc.get(id)
 		if j == nil {
-			writeJSON(w, 404, map[string]string{"error": "job not found"})
+			writeJSON(w, 404, map[string]string{"error": message(l, "error.noResult")})
 			return
 		}
 		writeJSON(w, 200, j)
@@ -505,7 +511,7 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           mux,
+		Handler:           withLocale(mux),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      20 * time.Second,
@@ -517,9 +523,13 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 }
 
 func resolveTargets(raw string) ([]string, error) {
+	return resolveTargetsLang(langRU, raw)
+}
+
+func resolveTargetsLang(l locale, raw string) ([]string, error) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
-		return nil, fmt.Errorf("укажи репозиторий или организацию")
+		return nil, fmt.Errorf("%s", message(l, "error.needTarget"))
 	}
 	var out []string
 	seen := map[string]bool{}
@@ -556,7 +566,7 @@ func resolveTargets(raw string) ([]string, error) {
 		if reOrg.MatchString(tok) {
 			repos, err := orgRepos(tok)
 			if err != nil {
-				return nil, fmt.Errorf("организация %s: %v", tok, err)
+				return nil, fmt.Errorf("%s", messagef(l, "error.org", tok, err))
 			}
 			if len(repos) > maxOrgRepos {
 				repos = repos[:maxOrgRepos]
@@ -569,10 +579,10 @@ func resolveTargets(raw string) ([]string, error) {
 			}
 			continue
 		}
-		return nil, fmt.Errorf("не понимаю %q: нужен owner/repo или имя организации", tok)
+		return nil, fmt.Errorf("%s", messagef(l, "error.badTarget", fmt.Sprintf("%q", tok)))
 	}
 	if len(out) == 0 {
-		return nil, fmt.Errorf("не нашёл репозиториев")
+		return nil, fmt.Errorf("%s", message(l, "error.noRepos"))
 	}
 	if len(out) > maxReposPerJob {
 		out = out[:maxReposPerJob]

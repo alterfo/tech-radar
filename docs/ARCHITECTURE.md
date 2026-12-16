@@ -32,9 +32,12 @@ baseline file rebuilt offline.
 | `features.go` | snapshot diffs, watch alerts, PR webhook, exports, badge, sphere pages |
 | `tech_page.go` | server-rendered technology page, series chart, per-repo evidence |
 | `method.go` | the shared calculation rules shown in the overview and sphere pages |
+| `locale.go` | locale middleware, message catalog, dates, canonical and hreflang helpers |
+| `render.go` | `html/template` renderer for the overview and its localized dictionary |
 | `web/app.html` | the whole UI: form, table, radar chart, slots |
+| `web/i18n/messages.json` | interface messages, two values per key: Russian and Estonian |
 | `web/fonts/` | Onest and IBM Plex Mono files, served from the binary |
-| `repos.json` | ten collections, 198 unique repositories |
+| `repos.json` | ten collections, 294 unique repositories |
 | `baseline.json` | per-sphere metrics, generated offline, shipped read-only |
 | `baselines/` | dated snapshots of the baseline, the source of the changes tab |
 | `state/` | service state: watched targets, mode 600 |
@@ -62,7 +65,8 @@ The manifest curve trails, the import curve leads. A row is `risk` when the mani
 reported as zero. `Evidence` is the first twelve repositories with the technology in the
 manifest or in code, `repoEvidence{Repo, Manifest, Code, Files}`, sorted code-first;
 `EvidenceTotal` is the full count. The scan result carries `From` and `To`, so the client can
-label the slice.
+label the slice. `scanResult.Collection` distinguishes a ready set from own repositories without
+parsing the localized `Target`; `watchEntry.Lang` keeps the alert recipient's locale.
 
 ## Scan pipeline
 
@@ -74,7 +78,7 @@ label the slice.
 5. Imports: the tree and up to 24 source files at the first and the last date only.
 6. Results merge into `repoResult.Samples`, keyed by commit date.
 
-Cache file per repository: `.cache/<owner>__<repo>_v4_<from>_<to>.json`. Import samples live
+Cache file per repository: `.cache/<owner>__<repo>_v5_<from>_<to>.json`. Import samples live
 separately in `.cache/imps/`, so they can be recomputed without refetching manifests
 (`-imports-refresh`). Bump the `_vN_` marker whenever `sample` changes shape.
 
@@ -85,7 +89,7 @@ separately in `.cache/imps/`, so they can be recomputed without refetching manif
 order: `fading` (code share −5 pp or worse, end code denominator ≥ 3, manifest growth > −5),
 `removed` (manifest growth ≤ −5, regardless of absolute share), `standard` (end share ≥ 50%,
 growth > −5), `rising` (growth ≥ 8 and end share ≥ 10%), `niche`. `removed` beats `standard`:
-100% → 75% is a 25 pp fall and is a `removed` row. The thresholds are explained in `methodologyBody`
+100% → 75% is a 25 pp fall and is a `removed` row. The thresholds are explained in `methodologyBodyFor`
 in `method.go`; README carries the same ordered rules.
 
 `join()` maps a match to `absent` when the user lacks a technology the sphere treats as normal, and
@@ -96,9 +100,10 @@ among candidates with `Growth ≥ 3` and `End ≥ 3%`.
 
 Each technology belongs to one ecosystem and one slot inside that ecosystem. Slots are not
 global: `bundler` exists only in JS / TS, while Go has `messaging`, `db` and `server` and no
-bundler. `slotLabels` in `catalog.go` defines the Russian label for every `eco|slot`; a metric
-carries both `slot` (key) and `slotLabel` (display). A test rejects a technology whose slot has
-no label for its ecosystem, a duplicate ID, and a label without consumers.
+bundler. `slotLabels` in `catalog.go` defines the Russian fallback for every `eco|slot`; a metric
+carries both `slot` (key) and `slotLabel` (display). `slotText` resolves the label from the
+locale catalog and falls back to that field. A test rejects a technology whose slot has no label
+for its ecosystem, a duplicate ID, a label without consumers and a missing Estonian translation.
 
 Bundlers build bundles: Rspack and Turbopack use `bundler`, Turborepo is a monorepo task runner
 and uses `monorepo`. Owners and drivers are separate: GORM, Prisma and SQLAlchemy use `orm`;
@@ -107,21 +112,34 @@ Replacement search is always scoped to the same `eco|slot`.
 
 ## Interface layer
 
-Four asset groups are embedded into the binary: `web/app.html`, `web/tokens.css`,
-`web/components.css` and `web/fonts/*.woff2`, served at `/`, `/tokens.css`,
-`/components.css` and `/fonts/{name}.woff2`. Tokens are generated
+Five asset groups are embedded into the binary: `web/app.html`, `web/i18n/messages.json`,
+`web/tokens.css`, `web/components.css` and `web/fonts/*.woff2`, served at `/`,
+`/tokens.css`, `/components.css` and `/fonts/{name}.woff2`. Tokens are generated
 upstream by `system/design-system`; `make tokens` copies the build output, so never edit
 `web/tokens.css` by hand. `web/components.css` is the only place that maps semantic tokens to
 classes; the page markup holds no colour values, and chart colours are `var(--success)` and peers.
 `design_test.go` is the gate: it fails on a raw colour, an undefined token, a px value above 2, a rem
 value in a spacing property, or a font size and radius that are not tokens.
 
+`locale.go` holds the Russian and Estonian interface: a flat message catalog (two non-empty
+values per key), locale middleware, month names and SEO helpers. `/et/...` is stripped before
+the mux and stored in the request context; `/et` redirects to `/et/` with the query. `renderApp`
+in `render.go` parses the overview with `html/template`, injects `t` and the current-locale
+dictionary, and fails on a missing key. The same `message`/`messagef` helpers feed server
+pages, API errors, job steps and alert mail; `pendingJob.lang` carries the request locale to the
+worker. State labels, actions and slot labels are translated by code. Dates and month names use
+the locale. `seoBlock` writes canonical, hreflang and Open Graph metadata; `/sitemap.xml` lists
+both locales with alternates and `/robots.txt` points to it. The language switch preserves the
+query string; JavaScript uses `BASE` (`""` or `"/et"`), so API calls, links, exports and the
+badge stay in the selected locale.
+
 The overview and technology pages follow the Penpot screens exported in `docs/mockups/`.
 `/sphere/{slug}` lists a ready sphere, and `/sphere/{slug}/tech/{id}` is the server-rendered
 technology page from `tech_page.go`: facts, the penetration chart from `metric.Series`, the
 replacement, per-repository evidence and the verdict rule. Overview rows link to it. The full
-ordered thresholds live in `methodologyBody` in `method.go`. The overview injects the same body
-into its `<details>` block, and `/sphere/{slug}` renders it directly.
+ordered thresholds live in `methodologyBodyFor` in `method.go`. The overview injects the same body
+into its `<details>` block, and `/sphere/{slug}` renders it directly. Both pages are available
+under `/et/sphere/{slug}` and `/et/sphere/{slug}/tech/{id}`.
 
 ## Serving
 
@@ -134,6 +152,10 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 - Own-repository scans hit the API; quota is charged only for uncached repositories.
 - Limits: body size, repositories per scan, scans per IP and globally, `owner/repo` regex.
 - `/api/health` reports uptime, last scan, jobs, quota. `/metrics` exports Prometheus text.
+- `withLocale` serves `/et/...` from the same mux, keeps `/` Russian, and sets
+  `Content-Language`. `/et` redirects to `/et/` with the query preserved.
+- `seoBlock` emits absolute canonical, `hreflang="ru"`, `hreflang="et"` and `x-default`;
+  `/sitemap.xml` lists both locales for every page, `/robots.txt` links the sitemap.
 
 ## Data flow of one page
 
@@ -153,7 +175,7 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 | Evidence | `metric.Adopters`, `metric.ImpFiles` | rows in `/api/scan` |
 | Export | scan result | `/api/export?format=csv\|sarif` |
 | Badge | baseline metrics per sphere | `/badge.svg` |
-| Public sphere page | baseline metrics | `/sphere/{slug}`, `/sitemap.xml` |
+| Public sphere page | baseline metrics | `/sphere/{slug}` and `/et/sphere/{slug}`, `/sitemap.xml` |
 | Technology page | `metric.Series`, `metric.Evidence` | `/sphere/{slug}/tech/{id}` |
 
 The watch loop rescans with two workers every `-watch-every` and mails only risks missing from
@@ -164,7 +186,8 @@ the previous run. Without SMTP variables it logs instead of failing.
 | Failure | Guard |
 |---|---|
 | Quota death mid-run | `baseline incomplete: N of M` and a non-zero exit, never a silently smaller file |
-| Cold cache on a live host | ship `.cache/*_v4_*.json` with the binary, collection scans then cost nothing; a cache-key bump is a cache-shipping deploy, never a binary-only one |
+| Cold cache on a live host | ship `.cache/*_v5_*.json` with the binary, collection scans then cost nothing; a cache-key bump is a cache-shipping deploy, never a binary-only one |
+| Missing interface translation | `renderApp` fails on an unknown `t` key; message loading rejects uneven pairs; tests cover every baseline state, action, slot and sphere |
 | Template edit not shipped | `//go:embed`, rebuild required |
 | Stale schema in cache | cache key version bump |
 | Vendor repository skew | self-exclusion of the technology a repository publishes |

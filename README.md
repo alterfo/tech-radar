@@ -29,7 +29,8 @@ decision by a year or two, imports lead it. Every technology therefore carries t
 | Code | sampled import statements | what projects actually use |
 
 A row is flagged `исчезает из кода` when code penetration falls by five points or more while the
-manifest stays flat. The UI is Russian; the data is language-independent.
+manifest stays flat. The interface is Russian at `/` and Estonian at `/et/`; the data is
+language-independent. The language switch keeps the current query string.
 
 ## Quick start
 
@@ -132,9 +133,13 @@ inflate themselves. Small denominators are shown as numbers, not hidden.
 | GET | `/badge.svg?sphere=` | README badge with risk and gap counts |
 | GET | `/sphere/{slug}` | server-rendered sphere page, indexable and fast |
 | GET | `/sphere/{slug}/tech/{id}` | technology page with series, replacement and repository evidence |
-| GET | `/sitemap.xml` | sphere pages |
+| GET | `/sitemap.xml` | both locales with hreflang alternates |
+| GET | `/robots.txt` | crawler policy and sitemap URL |
 | POST | `/api/github/webhook` | pull request event, comments the diff on the PR |
 | GET | `/metrics` | Prometheus text |
+
+Every service route also works under `/et/`: the prefix selects Estonian for the app, server
+pages and API messages. `/et` redirects to `/et/` and keeps the query string.
 
 Verdicts: `keep` — you have it and the sphere grows; `risk` — you have it and the sphere declines;
 `gap` — the sphere grows and you do not have it; `hold` — no movement; `local` — only you have it.

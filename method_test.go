@@ -12,7 +12,7 @@ func TestMethodologyCoversTheRules(t *testing.T) {
 			t.Errorf("methodology misses %q", want)
 		}
 	}
-	if !strings.Contains(readAsset(t, "web/app.html"), "<div data-methodology></div>") {
+	if !strings.Contains(readAsset(t, "web/app.html"), "<div data-methodology>{{.Methodology}}</div>") {
 		t.Error("overview lost the methodology placeholder")
 	}
 }

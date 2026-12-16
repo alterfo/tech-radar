@@ -11,6 +11,7 @@ import (
 	"io"
 	"net/http"
 	"net/smtp"
+	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
@@ -143,6 +144,7 @@ type watchEntry struct {
 	Target string    `json:"target"`
 	Sphere string    `json:"sphere"`
 	Email  string    `json:"email,omitempty"`
+	Lang   string    `json:"lang,omitempty"`
 	Added  time.Time `json:"added"`
 	Last   time.Time `json:"last,omitempty"`
 	Risks  []string  `json:"risks,omitempty"`
@@ -277,8 +279,12 @@ func (s *scanner) watchLoop(every time.Duration, store *watchStore) {
 				}
 			}
 			if len(fresh) > 0 {
-				subject := "Tech Radar: " + e.Target + " — новые риски"
-				body := "Репозитории: " + e.Target + "\nСфера: " + e.Sphere + "\nНовые риски: " + strings.Join(fresh, ", ") + "\n\nhttps://radar.oleg-sidorkin.ru/?target=" + e.Target
+				l := locale(e.Lang)
+				if l != langET {
+					l = langRU
+				}
+				subject := messagef(l, "watch.subject", e.Target)
+				body := messagef(l, "watch.body", e.Target, e.Sphere, strings.Join(fresh, ", "), e.Target)
 				if err := sendMail(e.Email, subject, body); err != nil {
 					fmt.Println("watch mail:", err)
 				}
@@ -484,9 +490,10 @@ func sphereFromSlug(base *sphere, cfg config, slug string) string {
 
 func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, snapDir string, store *watchStore, scanLimit *limiter) {
 	mux.HandleFunc("/api/changes", func(w http.ResponseWriter, r *http.Request) {
+		l := langOf(r)
 		names := listSnapshots(snapDir)
 		if len(names) < 2 {
-			writeJSON(w, 200, map[string]any{"snapshots": names, "rows": []deltaRow{}, "note": "нужно минимум два снапшота базы"})
+			writeJSON(w, 200, map[string]any{"snapshots": names, "rows": []deltaRow{}, "note": message(l, "error.noTwoSnapshots")})
 			return
 		}
 		from := r.URL.Query().Get("from")
@@ -499,12 +506,12 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 		}
 		oldS, err := loadSnapshot(snapDir, from)
 		if err != nil {
-			writeJSON(w, 400, map[string]string{"error": "нет снапшота " + from})
+			writeJSON(w, 400, map[string]string{"error": messagef(l, "error.noSnapshot", from)})
 			return
 		}
 		curS, err := loadSnapshot(snapDir, to)
 		if err != nil {
-			writeJSON(w, 400, map[string]string{"error": "нет снапшота " + to})
+			writeJSON(w, 400, map[string]string{"error": messagef(l, "error.noSnapshot", to)})
 			return
 		}
 		rows := diffSpheres(oldS, curS)
@@ -523,6 +530,7 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 	})
 
 	mux.HandleFunc("/api/watch", func(w http.ResponseWriter, r *http.Request) {
+		l := langOf(r)
 		switch r.Method {
 		case http.MethodGet:
 			items := store.snapshot()
@@ -534,43 +542,45 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 			writeJSON(w, 200, map[string]any{"items": masked, "mail": mailerConfigured()})
 		case http.MethodPost:
 			if !scanLimit.allow(clientIP(r)) {
-				writeJSON(w, 429, map[string]string{"error": "слишком много запросов"})
+				writeJSON(w, 429, map[string]string{"error": message(l, "error.tooMany")})
 				return
 			}
 			var req watchEntry
 			r.Body = http.MaxBytesReader(w, r.Body, 2048)
 			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-				writeJSON(w, 400, map[string]string{"error": "плохой запрос"})
+				writeJSON(w, 400, map[string]string{"error": message(l, "error.badRequest")})
 				return
 			}
 			if _, ok := base.Metrics[req.Sphere]; !ok {
-				writeJSON(w, 400, map[string]string{"error": "неизвестная сфера"})
+				writeJSON(w, 400, map[string]string{"error": message(l, "error.unknownSphere")})
 				return
 			}
-			if _, err := resolveTargets(req.Target); err != nil {
+			if _, err := resolveTargetsLang(l, req.Target); err != nil {
 				writeJSON(w, 400, map[string]string{"error": err.Error()})
 				return
 			}
 			if req.Email != "" && !strings.Contains(req.Email, "@") {
-				writeJSON(w, 400, map[string]string{"error": "плохой email"})
+				writeJSON(w, 400, map[string]string{"error": message(l, "error.badEmail")})
 				return
 			}
 			req.Added = time.Now().UTC()
+			req.Lang = string(l)
 			if !store.add(req) {
-				writeJSON(w, 200, map[string]string{"status": "уже следим"})
+				writeJSON(w, 200, map[string]string{"status": message(l, "watch.already")})
 				return
 			}
-			writeJSON(w, 200, map[string]string{"status": "следим"})
+			writeJSON(w, 200, map[string]string{"status": message(l, "watch.added")})
 		default:
 			writeJSON(w, 405, map[string]string{"error": "method not allowed"})
 		}
 	})
 
 	mux.HandleFunc("/api/export", func(w http.ResponseWriter, r *http.Request) {
+		l := langOf(r)
 		id := r.URL.Query().Get("id")
 		job := sc.get(id)
 		if job == nil || job.Result == nil {
-			writeJSON(w, 404, map[string]string{"error": "нет результата"})
+			writeJSON(w, 404, map[string]string{"error": message(l, "error.noResult")})
 			return
 		}
 		switch r.URL.Query().Get("format") {
@@ -627,13 +637,13 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		if len(rest) == 1 {
-			w.Write(spherePage(name, base))
+			w.Write(spherePageFor(langOf(r), name, base))
 			return
 		}
 		if len(rest) == 3 && rest[1] == "tech" {
 			for _, m := range base.Metrics[name] {
 				if m.ID == rest[2] {
-					w.Write(techPage(name, base, m))
+					w.Write(techPageFor(langOf(r), name, base, m))
 					return
 				}
 			}
@@ -644,13 +654,21 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 	mux.HandleFunc("/sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/xml; charset=utf-8")
 		var b strings.Builder
-		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
-		b.WriteString("<url><loc>/</loc></url>")
+		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`)
+		b.WriteString(sitemapEntry("/"))
 		for _, c := range cfg.Collections {
-			fmt.Fprintf(&b, "<url><loc>/sphere/%s</loc></url>", sphereSlug(c.Name))
+			slug := sphereSlug(c.Name)
+			b.WriteString(sitemapEntry("/sphere/" + slug))
+			for _, m := range base.Metrics[c.Name] {
+				b.WriteString(sitemapEntry("/sphere/" + slug + "/tech/" + m.ID))
+			}
 		}
 		b.WriteString("</urlset>")
 		w.Write([]byte(b.String()))
+	})
+	mux.HandleFunc("/robots.txt", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		fmt.Fprintf(w, "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n", siteOrigin)
 	})
 
 	mux.HandleFunc("/api/github/webhook", func(w http.ResponseWriter, r *http.Request) {
@@ -697,21 +715,11 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 	})
 }
 
-func stateRu(s string) string {
-	switch s {
-	case "removed":
-		return "выпиливается"
-	case "fading":
-		return "уходит из кода"
-	case stateStandard:
-		return "стандарт"
-	case "rising":
-		return "приходит"
-	}
-	return "ниша"
+func spherePage(name string, base *sphere) []byte {
+	return spherePageFor(langRU, name, base)
 }
 
-func spherePage(name string, base *sphere) []byte {
+func spherePageFor(l locale, name string, base *sphere) []byte {
 	rows := append([]metric(nil), base.Metrics[name]...)
 	rank := map[string]int{"removed": 0, "fading": 1, stateStandard: 2, "rising": 3, "niche": 4}
 	sort.SliceStable(rows, func(i, j int) bool {
@@ -720,44 +728,55 @@ func spherePage(name string, base *sphere) []byte {
 		}
 		return rows[i].Growth > rows[j].Growth
 	})
+	slug := sphereSlug(name)
+	path := "/sphere/" + slug
+	title := messagef(l, "page.sphere.title", sphereName(l, name))
+	desc := messagef(l, "page.sphere.description", sphereName(l, name))
 	var b strings.Builder
 	fmt.Fprintf(&b, `<!doctype html>
-<html lang="ru" data-theme="dark" data-accent="radar">
+<html lang="%s" data-theme="dark" data-accent="radar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>%s — радар</title>
-<meta name="description" content="Динамика технологий в сфере «%s» по истории коммитов: что растёт и что уходит.">
-<link rel="canonical" href="/sphere/%s">
-<link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/components.css">
+%s<link rel="stylesheet" href="%stokens.css">
+<link rel="stylesheet" href="%scomponents.css">
 </head>
 <body class="sphere-page">
 <div class="shell">
 <header class="bar">
-  <a class="brand" href="/">радар</a>
-  <span class="brand-note">тек-радар по истории git</span>
-  <div class="health"><span>срез %s</span></div>
+  <a class="brand" href="%s">%s</a>
+  <span class="brand-note">%s</span>
+  %s
+  <div class="health"><span>%s</span></div>
 </header>
-<nav class="crumbs" aria-label="Навигация"><a href="/">← радар</a><span>/</span><span>готовый набор</span></nav>
+<nav class="crumbs" aria-label="%s"><a href="%s">%s</a><span>/</span><span>%s</span></nav>
 <header class="tech-head">
   <div>
-    <p class="eyebrow">готовый набор · срез %s</p>
+    <p class="eyebrow">%s</p>
     <h1 class="tech-title">%s</h1>
-    <p class="tech-deck">Доля репозиториев набора, где технология есть в манифесте и в коде. Данные из истории коммитов %s — %s.</p>
+    <p class="tech-deck">%s</p>
   </div>
-  <a class="inline-act" href="/?mode=set&amp;sphere=%s">Открыть в радаре →</a>
+  <a class="inline-act" href="%s">%s</a>
 </header>
 <section class="panel">
-  <div class="panel-head"><div><h2>Технологии · %d</h2><p>Сортировка: сначала выпиливается, затем приходит. <a href="#method">Как считается →</a></p></div><span class="panel-side">%d репозиториев</span></div>
+  <div class="panel-head"><div><h2>%s</h2><p>%s <a href="#method">%s →</a></p></div><span class="panel-side">%s</span></div>
   <div class="table-wrap">
     <table class="tech-table">
       <colgroup><col class="c-tech"><col class="c-repos"><col class="c-share"><col class="c-delta"><col class="c-code"><col class="c-decision"></colgroup>
-      <thead><tr><th>технология</th><th class="num">реп.</th><th class="num">манифест</th><th class="num">Δ</th><th class="num">в коде</th><th>решение</th></tr></thead>
+      <thead><tr><th>%s</th><th class="num">%s</th><th class="num">%s</th><th class="num">%s</th><th class="num">%s</th><th>%s</th></tr></thead>
       <tbody>
 `,
-		html.EscapeString(sphereRu(name)), html.EscapeString(name), sphereSlug(name), ruDate(base.To), ruDate(base.To),
-		html.EscapeString(sphereRu(name)), base.From, base.To, html.EscapeString(sphereSlug(name)), len(rows), base.Repos[name])
+		l, seoBlock(l, path, title, desc), localePath(l, "/"), localePath(l, "/"), localePath(l, "/"),
+		html.EscapeString(message(l, "brand")), html.EscapeString(message(l, "tagline")), langSwitch(l, path, ""),
+		html.EscapeString(messagef(l, "slice", longDateFor(l, base.To))), html.EscapeString(message(l, "nav.label")),
+		localePath(l, "/"), html.EscapeString(message(l, "brand.back")), html.EscapeString(message(l, "page.sphere.crumbsSet")),
+		html.EscapeString(messagef(l, "page.sphere.eyebrow", longDateFor(l, base.To))), html.EscapeString(sphereName(l, name)),
+		html.EscapeString(messagef(l, "page.sphere.deck", longDateFor(l, base.From), longDateFor(l, base.To))),
+		html.EscapeString(localePath(l, "/?mode=set&sphere="+url.QueryEscape(name))), html.EscapeString(message(l, "page.sphere.open")),
+		html.EscapeString(messagef(l, "page.sphere.techs", len(rows))), html.EscapeString(message(l, "page.sphere.sort")),
+		html.EscapeString(message(l, "method.summary")), html.EscapeString(messagef(l, "page.sphere.count", base.Repos[name])),
+		html.EscapeString(message(l, "table.tech")), html.EscapeString(message(l, "table.reposShort")), html.EscapeString(message(l, "table.manifest")),
+		html.EscapeString(message(l, "table.delta")), html.EscapeString(message(l, "table.code")), html.EscapeString(message(l, "table.decision")))
 	for _, m := range rows {
 		deltaClass := "keep"
 		if m.Growth < 0 {
@@ -767,20 +786,20 @@ func spherePage(name string, base *sphere) []byte {
 		if m.ImpDenom > 0 {
 			code = fmt.Sprintf("%.0f%% → %.0f%%", m.ImpStart, m.ImpEnd)
 		}
-		fmt.Fprintf(&b, `<tr class="tech-row"><td class="tech-cell"><div class="tech-name"><span class="dot %s"></span><a class="tech-link" href="/sphere/%s/tech/%s">%s</a></div><div class="tech-sub"><span class="eco-tag">%s</span>%s</div></td><td class="num">%d</td><td class="num">%.0f%% → %.0f%%</td><td class="num delta %s">%s</td><td class="num">%s</td><td class="decision"><div class="v %s">%s</div><div class="verdict-note">%s</div></td></tr>`,
-			html.EscapeString(m.State), sphereSlug(name), html.EscapeString(m.ID), html.EscapeString(m.Label),
-			html.EscapeString(ecoRu(m.Eco)), html.EscapeString(m.SlotLabel), m.Repos, m.Start, m.End,
-			deltaClass, signedNum(m.Growth), code, html.EscapeString(m.State), html.EscapeString(stateRu(m.State)), html.EscapeString(m.Action))
+		fmt.Fprintf(&b, `<tr class="tech-row"><td class="tech-cell"><div class="tech-name"><span class="dot %s"></span><a class="tech-link" href="%s">%s</a></div><div class="tech-sub"><span class="eco-tag">%s</span>%s</div></td><td class="num">%d</td><td class="num">%.0f%% → %.0f%%</td><td class="num delta %s">%s</td><td class="num">%s</td><td class="decision"><div class="v %s">%s</div><div class="verdict-note">%s</div></td></tr>`,
+			html.EscapeString(m.State), localePath(l, "/sphere/"+slug+"/tech/"+m.ID), html.EscapeString(m.Label),
+			html.EscapeString(ecoRu(m.Eco)), html.EscapeString(slotText(l, m.Eco, m.Slot, m.SlotLabel)), m.Repos, m.Start, m.End,
+			deltaClass, signedNum(m.Growth), code, html.EscapeString(m.State), html.EscapeString(stateText(l, m.State)), html.EscapeString(actionText(l, m.Action)))
 	}
 	b.WriteString(`      </tbody>
     </table>
   </div>
 </section>
 <details class="method" id="method">
-  <summary>Как считается</summary>
-` + methodologyBody() + `
+  <summary>` + html.EscapeString(message(l, "method.summary")) + `</summary>
+` + methodologyBodyFor(l) + `
 </details>
-<footer class="foot">Срез ` + ruDate(base.To) + ` · данные из истории коммитов.</footer>
+<footer class="foot">` + html.EscapeString(messagef(l, "page.sphere.footer", longDateFor(l, base.To))) + `</footer>
 </div>
 </body>
 </html>`)

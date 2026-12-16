@@ -154,6 +154,36 @@ select {
   white-space: nowrap;
 }
 
+.lang {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.lang a {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-2);
+  color: var(--text-muted);
+}
+
+.lang a:hover {
+  color: var(--text);
+}
+
+.lang a.on {
+  color: var(--text);
+  background: var(--surface-raised);
+}
+
+.lang + .health {
+  margin-left: 0;
+}
+
 .hdot {
   display: inline-block;
   width: var(--space-2);
@@ -1301,6 +1331,10 @@ select {
     width: 100%;
     justify-content: flex-start;
     margin-left: 0;
+  }
+
+  .lang {
+    margin-left: auto;
   }
 
   .mast {

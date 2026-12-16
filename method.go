@@ -1,6 +1,32 @@
 package main
 
 func methodologyBody() string {
+	return methodologyBodyFor(langRU)
+}
+
+func methodologyBodyFor(l locale) string {
+	if l == langET {
+		return `
+<p class="method-lede">Hinnang räägib tehnoloogia osakaalu muutusest ühes valdkonnas. See pole ennustus: „kaob kasutusest“ saab ka enamik, kui selle osakaal langes 5 p.p.</p>
+<h3>Arv</h3>
+<p>Osakaal = 100 × repositooriumid, kus on tehnoloogia / repositooriumid, kus on selle ökosüsteemi manifest. Repositooriumi arvestatakse üks kord, isegi kui tehnoloogia on mitmes selle manifestis. JS ja TS on üks ökosüsteem, Go-ga see ei segune. Tootja ei lähe oma tehnoloogia lugejasse. Tehnoloogiad, mille nimetaja on väiksem kui 3, baasi ei jõua.</p>
+<div class="formula"><code>Δ = osakaal(lõpp) − osakaal(algus)</code><span>protsendipunktides, mitte protsentides</span></div>
+<p>Koodi osakaal — sama valem, kuid repositooriumide järele, kus selle akna otsas oli lähtekoodi valim. Kuupäeval loetakse kuni 24 faili repositooriumi kohta. Valimit pole — punkti pole: see pole null.</p>
+<p>Lävendit kontrollitakse ümardamata arvude järgi. Tabelis on protsendid ja Δ ümardatud, seepärast Δ võib ümardatud veergude vahest erineda 1 p.p.</p>
+<h3>Lävendid järjekorras</h3>
+<ol>
+<li><strong>kaob vaikselt</strong>: <code>ImpDenom ≥ 3</code>, <code>ImpGrowth ≤ −5</code>, <code>Growth &gt; −5</code>. Manifest püsib, impordid koodis langevad.</li>
+<li><strong>kaob kasutusest</strong>: <code>Growth ≤ −5</code>. Absoluutne osakaal pole tähtis: 100% → 75% on −25 p.p. ja ka „kaob kasutusest“.</li>
+<li><strong>standard</strong>: <code>End ≥ 50%</code> ja <code>Growth &gt; −5</code>, kui „kaob vaikselt“ ei rakendunud.</li>
+<li><strong>tuleb peale</strong>: <code>Growth ≥ 8</code> ja <code>End ≥ 10%</code>, kui eelmised reeglid ei rakendunud.</li>
+<li><strong>nišš</strong>: ülejäänud.</li>
+</ol>
+<h3>Asendus</h3>
+<p>Ainult „kaob kasutusest“ ja „kaob vaikselt“ jaoks. Kandidaat on teine ID samas <code>eco|slot</code> asukohas, kus <code>Growth ≥ 3</code> ja <code>End ≥ 3%</code>. Valitakse suurim <code>Growth</code>; kui kandidaati pole, asendust ei näidata.</p>
+<h3>Punktid graafikul</h3>
+<p>Seitse ühtlast kuupäeva <code>from</code>-ist <code>to</code>-ni. Kuupäeval võetakse repositooriumi viimane manifest, mis ei ole hiljem. Importe loetakse ainult esimesel ja viimasel kuupäeval. Otste osakaalud arvestatakse oma nimetajate järgi: kasv on osakaalude vahe, mitte ühe repositooriumirühma nihe.</p>
+`
+	}
 	return `
 <p class="method-lede">Вердикт — про изменение доли технологии в одной сфере. Это не прогноз: «выпиливается» получает и большинство, если его доля упала на 5 п.п.</p>
 <h3>Число</h3>
