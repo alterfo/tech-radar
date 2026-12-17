@@ -12,6 +12,7 @@ Rules for this project. Global rules live in `~/.agents/AGENTS.md`.
 
 - **Read the token list before writing CSS.** The scale is `--space-1 2 3 4 6 8 12 16 24`, there is no `--space-5`; radii stop at `--radius-6`. `design_test.go` fails on a raw colour, an undefined `var()`, or a `px` value other than 1–2, so an invented name surfaces as a red test instead of a silent fallback. Evidence: the first component pass used `--space-5`, `4px` and `#888`; all three rendered, none existed.
 - **`web/tokens.css` is generated.** Refresh it with `make tokens`; never hand-edit. `web/components.css` is the only style layer, `web/app.html` holds no `<style>` and no colours.
+- **Do not shadow the inline translation helper `t()`.** Rename any `t` parameter or callback variable in `web/app.html`; `node --check` passes while the rendered page throws `t is not a function` after the scan. Keep promise retries in `.then(ok, retry)`, not `.catch`, so render errors are not retried forever. Evidence: `function evidence(t)` broke the Estonian set render; the catch hid it as an endless poll.
 
 ## Data correctness
 
