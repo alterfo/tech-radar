@@ -489,6 +489,8 @@ func sphereFromSlug(base *sphere, cfg config, slug string) string {
 }
 
 func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, snapDir string, store *watchStore, scanLimit *limiter) {
+	feedbackStore := newFeedbackStore(filepath.Join(filepath.Dir(store.path), "feedback.json"))
+	mux.HandleFunc("/feedback", feedbackHandler(feedbackStore, newLimiter(5, time.Hour), base))
 	mux.HandleFunc("/api/changes", func(w http.ResponseWriter, r *http.Request) {
 		l := langOf(r)
 		names := listSnapshots(snapDir)
@@ -656,6 +658,7 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 		var b strings.Builder
 		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`)
 		b.WriteString(sitemapEntry("/", base.Generated))
+		b.WriteString(sitemapEntry("/feedback", base.Generated))
 		for _, c := range cfg.Collections {
 			slug := sphereSlug(c.Name)
 			b.WriteString(sitemapEntry("/sphere/"+slug, base.Generated))
@@ -799,7 +802,7 @@ func spherePageFor(l locale, name string, base *sphere) []byte {
   <summary>` + html.EscapeString(message(l, "method.summary")) + `</summary>
 ` + methodologyBodyFor(l) + `
 </details>
-<footer class="foot">` + html.EscapeString(messagef(l, "page.sphere.footer", longDateFor(l, base.To))) + `</footer>
+<footer class="foot">` + html.EscapeString(messagef(l, "page.sphere.footer", longDateFor(l, base.To))) + ` · ` + feedbackFooterLink(l) + `</footer>
 </div>
 </body>
 </html>`)

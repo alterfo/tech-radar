@@ -30,6 +30,7 @@ baseline file rebuilt offline.
 | `monitor.go` | health, Prometheus metrics, GitHub quota state |
 | `suggest.go` | autocomplete for repositories and organisations |
 | `features.go` | snapshot diffs, watch alerts, PR webhook, exports, badge, sphere pages |
+| `feedback.go` | localized feedback page, validation, private message store and optional mail |
 | `tech_page.go` | server-rendered technology page, series chart, per-repo evidence |
 | `method.go` | the shared calculation rules shown in the overview and sphere pages |
 | `locale.go` | locale middleware, message catalog, dates, canonical and hreflang helpers |
@@ -40,7 +41,7 @@ baseline file rebuilt offline.
 | `repos.json` | ten collections, 294 unique repositories |
 | `baseline.json` | per-sphere metrics, generated offline, shipped read-only |
 | `baselines/` | dated snapshots of the baseline, the source of the changes tab |
-| `state/` | service state: watched targets, mode 600 |
+| `state/` | service state: watched targets and feedback messages, mode 600 |
 
 `web/app.html` is embedded, so a template edit needs `go build` before it ships.
 
@@ -157,6 +158,11 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 - Own-repository scans hit the API; quota is charged only for uncached repositories.
 - Limits: body size, repositories per scan, scans per IP and globally, `owner/repo` regex.
 - `/api/health` reports uptime, last scan, jobs, quota. `/metrics` exports Prometheus text.
+- `/feedback` is a server-rendered form in both locales. `POST` stores the message and optional
+  reply email in `state/feedback.json`; per-IP limit is five posts per hour, body limit 64 KiB,
+  message limit 4,000 characters, and the store keeps 2,000 messages. A hidden field rejects bots.
+  When both SMTP variables and `RADAR_FEEDBACK_TO` are set, the service also mails the message.
+  Stored messages survive a mail failure and have no public read endpoint.
 - `withLocale` serves `/et/...` from the same mux, keeps `/` Russian, and sets
   `Content-Language`. `/et` redirects to `/et/` with the query preserved.
 - `seoBlock` emits absolute canonical, `hreflang="ru"`, `hreflang="et"`, `x-default`, OG/Twitter
@@ -177,6 +183,7 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 |---|---|---|
 | Changes since | two files in `baselines/` | `/api/changes` |
 | Watch and alert | `state/watch.json`, SMTP env vars | `/api/watch` |
+| Feedback | `state/feedback.json`, `RADAR_FEEDBACK_TO` | `/feedback` |
 | PR comment | webhook payload, `RADAR_WEBHOOK_SECRET` | `/api/github/webhook` |
 | Evidence | `metric.Adopters`, `metric.ImpFiles` | rows in `/api/scan` |
 | Export | scan result | `/api/export?format=csv\|sarif` |
@@ -198,6 +205,7 @@ the previous run. Without SMTP variables it logs instead of failing.
 | Template edit not shipped | `//go:embed`, rebuild required |
 | Stale schema in cache | cache key version bump |
 | Vendor repository skew | self-exclusion of the technology a repository publishes |
+| Feedback flood | per-IP limiter, 64 KiB body limit, 4,000-character message, honeypot and 2,000-entry store cap |
 
 ## Deployment
 

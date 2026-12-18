@@ -134,6 +134,7 @@ inflate themselves. Small denominators are shown as numbers, not hidden.
 | GET | `/og-ru.png`, `/og-et.png` | localized 1200×630 Open Graph cards |
 | GET | `/sphere/{slug}` | server-rendered sphere page, indexable and fast |
 | GET | `/sphere/{slug}/tech/{id}` | technology page with series, replacement and repository evidence |
+| GET, POST | `/feedback` | localized feedback form; POST stores a message and optional reply email |
 | GET | `/sitemap.xml` | both locales with hreflang alternates |
 | GET | `/robots.txt` | crawler policy and sitemap URL |
 | POST | `/api/github/webhook` | pull request event, comments the diff on the PR |
@@ -162,6 +163,10 @@ a token GitHub allows 60 requests per hour and the service caps itself at seven 
 - **Blast radius.** The code column shows how many sampled files import the technology.
 - **Snapshots.** Each `-dump-baseline` run writes `baselines/YYYY-MM-DD.json`; the changes tab
   diffs the two newest ones.
+- **Feedback.** `/feedback` posts to `state/feedback.json`; the file is mode 600 and has no HTTP
+  read endpoint. The form allows five posts per IP per hour, a 64 KiB body and 4,000 characters.
+  It has a hidden honeypot and a 2,000-message store cap. With `RADAR_SMTP_HOST` and
+  `RADAR_FEEDBACK_TO` set, the service also mails the message. A mail failure keeps the message.
 
 The service reads a token from `GITHUB_TOKEN`, else from `/usr/local/etc/radar/token`
 (`GITHUB_TOKEN=...`, mode 640 `root:radar`), else from `gh auth token`. Without a token the

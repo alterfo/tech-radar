@@ -1194,5 +1194,81 @@
   "watch.body": [
     "Репозитории: {0}\nСфера: {1}\nНовые риски: {2}\n\nhttps://radar.oleg-sidorkin.ru/?target={3}",
     "Repositooriumid: {0}\nValdkond: {1}\nUued riskid: {2}\n\nhttps://radar.oleg-sidorkin.ru/et/?target={3}"
+  ],
+  "feedback.link": [
+    "Обратная связь",
+    "Tagasiside"
+  ],
+  "feedback.title": [
+    "Обратная связь — Tech Radar",
+    "Tagasiside — Tech Radar"
+  ],
+  "feedback.description": [
+    "Форма обратной связи Tech Radar: ошибка, непонятное число или предложение.",
+    "Tech Radari tagasisidevorm: viga, arusaamatu number või ettepanek."
+  ],
+  "feedback.eyebrow": [
+    "обратная связь",
+    "tagasiside"
+  ],
+  "feedback.heading": [
+    "Что поправить в радаре?",
+    "Mis võiks radaril parem olla?"
+  ],
+  "feedback.lead": [
+    "Напишите, что случилось, и добавьте адрес страницы. Email нужен только для ответа.",
+    "Kirjuta, mis juhtus, ja lisa lehe aadress. E-post on vajalik ainult vastamiseks."
+  ],
+  "feedback.message": [
+    "Сообщение",
+    "Sõnum"
+  ],
+  "feedback.messageHint": [
+    "До 4000 символов. Не присылайте токены и пароли.",
+    "Kuni 4000 tähemärki. Ära saada tokeneid ega paroole."
+  ],
+  "feedback.email": [
+    "Email для ответа",
+    "E-post vastamiseks"
+  ],
+  "feedback.optional": [
+    "необязательно",
+    "valikuline"
+  ],
+  "feedback.submit": [
+    "Отправить",
+    "Saada"
+  ],
+  "feedback.sent": [
+    "Сообщение получено. Спасибо.",
+    "Sõnum on kohal. Aitäh."
+  ],
+  "feedback.error.message": [
+    "Напишите сообщение.",
+    "Kirjuta sõnum."
+  ],
+  "feedback.error.long": [
+    "Сообщение длиннее 4000 символов.",
+    "Sõnum on pikem kui 4000 tähemärki."
+  ],
+  "feedback.error.email": [
+    "Проверьте адрес email.",
+    "Kontrolli e-posti aadressi."
+  ],
+  "feedback.error.rate": [
+    "Слишком много сообщений с этого адреса. Попробуйте позже.",
+    "Sellelt aadressilt on liiga palju sõnumeid. Proovi hiljem."
+  ],
+  "feedback.error.bad": [
+    "Не удалось прочитать сообщение. Попробуйте ещё раз.",
+    "Sõnumi lugemine ebaõnnestus. Proovi uuesti."
+  ],
+  "feedback.error.full": [
+    "Сейчас приём сообщений переполнен. Попробуйте позже.",
+    "Sõnumite vastuvõtt on täis. Proovi hiljem."
+  ],
+  "feedback.error.generic": [
+    "Не удалось сохранить сообщение. Попробуйте ещё раз.",
+    "Sõnumi salvestamine ebaõnnestus. Proovi uuesti."
   ]
 }

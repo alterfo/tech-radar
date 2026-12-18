@@ -229,7 +229,7 @@ func techPageFor(l locale, name string, base *sphere, m metric) []byte {
   <summary>` + html.EscapeString(message(l, "page.tech.whyTitle")) + `</summary>
   <p>` + html.EscapeString(stateExplain(l, m)) + ` ` + html.EscapeString(actionText(l, m.Action)) + `. ` + messagef(l, "page.tech.whySuffix", "#method") + `</p>
 </details>
-<footer class="foot">` + html.EscapeString(messagef(l, "page.sphere.footer", longDateFor(l, base.To))) + ` ` + html.EscapeString(message(l, "page.tech.footerSphere")) + `<a href="` + localePath(l, "/sphere/"+slug) + `">` + html.EscapeString(sphereName(l, name)) + `</a></footer>
+<footer class="foot">` + html.EscapeString(messagef(l, "page.sphere.footer", longDateFor(l, base.To))) + ` ` + html.EscapeString(message(l, "page.tech.footerSphere")) + `<a href="` + localePath(l, "/sphere/"+slug) + `">` + html.EscapeString(sphereName(l, name)) + `</a> · ` + feedbackFooterLink(l) + `</footer>
 </div>
 </body>
 </html>`)
