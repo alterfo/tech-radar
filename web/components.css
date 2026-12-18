@@ -1029,6 +1029,27 @@ select {
   color: var(--border-strong);
 }
 
+.sphere-links {
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  text-transform: none;
+}
+
+.sphere-links .sphere-links-label {
+  margin-right: var(--space-2);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sphere-links a {
+  color: var(--text);
+}
+
+.sphere-links a:hover {
+  color: var(--accent);
+}
+
 .tech-head {
   display: flex;
   flex-wrap: wrap;

@@ -131,6 +131,7 @@ inflate themselves. Small denominators are shown as numbers, not hidden.
 | GET | `/api/watch` | watched targets, whether mail is configured |
 | GET | `/api/export?id=&format=csv\|sarif` | scan result as CSV or SARIF |
 | GET | `/badge.svg?sphere=` | README badge with risk and gap counts |
+| GET | `/og-ru.png`, `/og-et.png` | localized 1200×630 Open Graph cards |
 | GET | `/sphere/{slug}` | server-rendered sphere page, indexable and fast |
 | GET | `/sphere/{slug}/tech/{id}` | technology page with series, replacement and repository evidence |
 | GET | `/sitemap.xml` | both locales with hreflang alternates |

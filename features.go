@@ -655,12 +655,12 @@ func registerExtras(mux *http.ServeMux, sc *scanner, cfg config, base *sphere, s
 		w.Header().Set("Content-Type", "application/xml; charset=utf-8")
 		var b strings.Builder
 		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`)
-		b.WriteString(sitemapEntry("/"))
+		b.WriteString(sitemapEntry("/", base.Generated))
 		for _, c := range cfg.Collections {
 			slug := sphereSlug(c.Name)
-			b.WriteString(sitemapEntry("/sphere/" + slug))
+			b.WriteString(sitemapEntry("/sphere/"+slug, base.Generated))
 			for _, m := range base.Metrics[c.Name] {
-				b.WriteString(sitemapEntry("/sphere/" + slug + "/tech/" + m.ID))
+				b.WriteString(sitemapEntry("/sphere/"+slug+"/tech/"+m.ID, base.Generated))
 			}
 		}
 		b.WriteString("</urlset>")
@@ -766,7 +766,7 @@ func spherePageFor(l locale, name string, base *sphere) []byte {
       <thead><tr><th>%s</th><th class="num">%s</th><th class="num">%s</th><th class="num">%s</th><th class="num">%s</th><th>%s</th></tr></thead>
       <tbody>
 `,
-		l, seoBlock(l, path, title, desc), localePath(l, "/"), localePath(l, "/"), localePath(l, "/"),
+		l, seoBlock(l, path, title, desc)+structuredData(l, path, title, desc, "WebPage", base.Generated), localePath(l, "/"), localePath(l, "/"), localePath(l, "/"),
 		html.EscapeString(message(l, "brand")), html.EscapeString(message(l, "tagline")), langSwitch(l, path, ""),
 		html.EscapeString(messagef(l, "slice", longDateFor(l, base.To))), html.EscapeString(message(l, "nav.label")),
 		localePath(l, "/"), html.EscapeString(message(l, "brand.back")), html.EscapeString(message(l, "page.sphere.crumbsSet")),

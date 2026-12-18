@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-//go:embed web/app.html web/tokens.css web/components.css web/fonts
+//go:embed web/app.html web/tokens.css web/components.css web/fonts web/og-ru.png web/og-et.png
 var appFS embed.FS
 
 var (
@@ -340,7 +340,7 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
-		b, err := renderApp(langOf(r), r.URL.RawQuery)
+		b, err := renderAppFor(langOf(r), r.URL.RawQuery, base)
 		if err != nil {
 			http.Error(w, "render failed", http.StatusInternalServerError)
 			return
@@ -357,6 +357,19 @@ func serveService(addr string, cfg config, base *sphere, dir string, from, to ti
 			}
 			w.Header().Set("Content-Type", "text/css; charset=utf-8")
 			w.Header().Set("Cache-Control", "public, max-age=600")
+			w.Write(b)
+		})
+	}
+	for _, asset := range []string{"og-ru.png", "og-et.png"} {
+		name := asset
+		mux.HandleFunc("/"+name, func(w http.ResponseWriter, r *http.Request) {
+			b, err := appFS.ReadFile("web/" + name)
+			if err != nil {
+				http.NotFound(w, r)
+				return
+			}
+			w.Header().Set("Content-Type", "image/png")
+			w.Header().Set("Cache-Control", "public, max-age=86400")
 			w.Write(b)
 		})
 	}

@@ -19,7 +19,11 @@ const (
 	langET locale = "et"
 )
 
-const siteOrigin = "https://radar.oleg-sidorkin.ru"
+const (
+	siteOrigin             = "https://radar.oleg-sidorkin.ru"
+	googleSiteVerification = "gOmoB2MD5otGYCowu1GKh64v2jjpcbj1R6H817Uwb0Q"
+	yandexSiteVerification = "f18e91040bf979d1"
+)
 
 //go:embed web/i18n/messages.json
 var i18nFS embed.FS
@@ -175,6 +179,11 @@ func seoBlock(l locale, path, title, description string) string {
 	if l == langET {
 		ogLocale, altLocale = "et_EE", "ru_RU"
 	}
+	ogImage := siteOrigin + "/og-ru.png"
+	if l == langET {
+		ogImage = siteOrigin + "/og-et.png"
+	}
+	ogImage = html.EscapeString(ogImage)
 	fmt.Fprintf(&b, `<title>%s</title>
 <meta name="description" content="%s">
 <link rel="canonical" href="%s">
@@ -187,19 +196,63 @@ func seoBlock(l locale, path, title, description string) string {
 <meta property="og:type" content="website">
 <meta property="og:locale" content="%s">
 <meta property="og:locale:alternate" content="%s">
+<meta property="og:site_name" content="Tech Radar">
+<meta property="og:image" content="%s">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%s">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%s">
+<meta name="twitter:description" content="%s">
+<meta name="twitter:image" content="%s">
+<meta name="google-site-verification" content="%s">
+<meta name="yandex-verification" content="%s">
 `,
 		html.EscapeString(title), html.EscapeString(description), html.EscapeString(curURL),
 		html.EscapeString(ruURL), html.EscapeString(etURL), html.EscapeString(ruURL),
-		html.EscapeString(title), html.EscapeString(description), html.EscapeString(curURL), ogLocale, altLocale)
+		html.EscapeString(title), html.EscapeString(description), html.EscapeString(curURL), ogLocale, altLocale,
+		ogImage, html.EscapeString(message(l, "app.title")), html.EscapeString(title), html.EscapeString(description), ogImage, googleSiteVerification, yandexSiteVerification)
 	return b.String()
 }
 
-func sitemapEntry(path string) string {
+func structuredData(l locale, path, title, description, kind, modified string) string {
+	data := map[string]any{
+		"@context":    "https://schema.org",
+		"@type":       kind,
+		"name":        title,
+		"description": description,
+		"url":         absoluteURL(l, path),
+		"inLanguage":  string(l),
+		"isPartOf": map[string]any{
+			"@type": "WebSite",
+			"name":  "Tech Radar",
+			"url":   absoluteURL(l, "/"),
+		},
+	}
+	if kind == "TechArticle" {
+		data["headline"] = title
+	}
+	if modified != "" {
+		data["dateModified"] = modified
+	}
+	b, err := json.Marshal(data)
+	if err != nil {
+		return ""
+	}
+	return `<script type="application/ld+json">` + string(b) + "</script>\n"
+}
+
+func sitemapEntry(path, lastmod string) string {
 	var b strings.Builder
 	ruURL := html.EscapeString(absoluteURL(langRU, path))
 	etURL := html.EscapeString(absoluteURL(langET, path))
+	last := ""
+	if lastmod != "" {
+		last = "<lastmod>" + html.EscapeString(lastmod) + "</lastmod>"
+	}
 	add := func(loc string) {
-		fmt.Fprintf(&b, `<url><loc>%s</loc><xhtml:link rel="alternate" hreflang="ru" href="%s"/><xhtml:link rel="alternate" hreflang="et" href="%s"/><xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>`, loc, ruURL, etURL, ruURL)
+		fmt.Fprintf(&b, `<url><loc>%s</loc>%s<xhtml:link rel="alternate" hreflang="ru" href="%s"/><xhtml:link rel="alternate" hreflang="et" href="%s"/><xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>`, loc, last, ruURL, etURL, ruURL)
 	}
 	add(ruURL)
 	add(etURL)

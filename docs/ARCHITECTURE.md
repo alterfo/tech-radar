@@ -123,15 +123,20 @@ value in a spacing property, or a font size and radius that are not tokens.
 
 `locale.go` holds the Russian and Estonian interface: a flat message catalog (two non-empty
 values per key), locale middleware, month names and SEO helpers. `/et/...` is stripped before
-the mux and stored in the request context; `/et` redirects to `/et/` with the query. `renderApp`
-in `render.go` parses the overview with `html/template`, injects `t` and the current-locale
+the mux and stored in the request context; `/et` redirects to `/et/` with the query. `renderAppFor`
+in `render.go` parses the overview with `html/template`, takes the baseline for the server-rendered
+sphere navigation, injects `t` and the current-locale
 dictionary, and fails on a missing key. The same `message`/`messagef` helpers feed server
 pages, API errors, job steps and alert mail; `pendingJob.lang` carries the request locale to the
 worker. State labels, actions and slot labels are translated by code. Dates and month names use
-the locale. `seoBlock` writes canonical, hreflang and Open Graph metadata; `/sitemap.xml` lists
-both locales with alternates and `/robots.txt` points to it. The language switch preserves the
-query string; JavaScript uses `BASE` (`""` or `"/et"`), so API calls, links, exports and the
-badge stay in the selected locale.
+the locale. `seoBlock` writes canonical, hreflang, Open Graph/Twitter metadata, the
+locale-specific 1200×630 `/og-ru.png` or `/og-et.png` card, and the Google and Yandex verification
+meta tags. `structuredData` adds one JSON-LD block: `WebSite` on the overview, `WebPage` on a
+sphere and `TechArticle` on a technology. `/sitemap.xml` lists both locales with alternates and
+`lastmod` from `base.Generated`; `/robots.txt` points to it. The overview renders `.sphere-links`
+from the baseline with all ten sphere URLs. The language switch preserves the query string;
+JavaScript uses `BASE` (`""` or `"/et"`), so API calls, links, exports and the badge stay in the
+selected locale.
 
 The overview and technology pages follow the Penpot screens exported in `docs/mockups/`.
 `/sphere/{slug}` lists a ready sphere, and `/sphere/{slug}/tech/{id}` is the server-rendered
@@ -154,8 +159,9 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 - `/api/health` reports uptime, last scan, jobs, quota. `/metrics` exports Prometheus text.
 - `withLocale` serves `/et/...` from the same mux, keeps `/` Russian, and sets
   `Content-Language`. `/et` redirects to `/et/` with the query preserved.
-- `seoBlock` emits absolute canonical, `hreflang="ru"`, `hreflang="et"` and `x-default`;
-  `/sitemap.xml` lists both locales for every page, `/robots.txt` links the sitemap.
+- `seoBlock` emits absolute canonical, `hreflang="ru"`, `hreflang="et"`, `x-default`, OG/Twitter
+  tags and verification meta; `/sitemap.xml` lists both locales with `lastmod` for every page,
+  `/robots.txt` links the sitemap.
 
 ## Data flow of one page
 
@@ -175,6 +181,7 @@ client → Caddy (443, Let's Encrypt) → 127.0.0.1:8099 → radarsvc (user rada
 | Evidence | `metric.Adopters`, `metric.ImpFiles` | rows in `/api/scan` |
 | Export | scan result | `/api/export?format=csv\|sarif` |
 | Badge | baseline metrics per sphere | `/badge.svg` |
+| Open Graph card | `web/og-ru.png`, `web/og-et.png` | `/og-ru.png`, `/og-et.png` |
 | Public sphere page | baseline metrics | `/sphere/{slug}` and `/et/sphere/{slug}`, `/sitemap.xml` |
 | Technology page | `metric.Series`, `metric.Evidence` | `/sphere/{slug}/tech/{id}` |
 

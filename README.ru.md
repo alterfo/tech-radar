@@ -133,6 +133,7 @@ make baseline   # пишет baseline.json, один скан на сферу, �
 | GET | `/api/watch` | что под наблюдением и настроена ли почта |
 | GET | `/api/export?id=&format=csv\|sarif` | результат скана в CSV или SARIF |
 | GET | `/badge.svg?sphere=` | бейдж для README с числом рисков и пробелов |
+| GET | `/og-ru.png`, `/og-et.png` | локализованные Open Graph-карточки 1200×630 |
 | GET | `/sphere/{slug}` | серверная страница сферы, индексируемая и быстрая |
 | GET | `/sphere/{slug}/tech/{id}` | страница технологии с сериями, заменой и доказательствами по репозиториям |
 | GET | `/sitemap.xml` | оба языка с hreflang-альтернативами |

@@ -108,10 +108,11 @@ func TestLocalizedDatesAndCollectionFlag(t *testing.T) {
 }
 
 func TestSitemapListsBothLocaleURLs(t *testing.T) {
-	entry := sitemapEntry("/sphere/ai")
+	entry := sitemapEntry("/sphere/ai", "2026-12-16T05:57:15Z")
 	for _, want := range []string{
 		"<loc>https://radar.oleg-sidorkin.ru/sphere/ai</loc>",
 		"<loc>https://radar.oleg-sidorkin.ru/et/sphere/ai</loc>",
+		"<lastmod>2026-12-16T05:57:15Z</lastmod>",
 	} {
 		if !strings.Contains(entry, want) {
 			t.Errorf("sitemap misses %q", want)

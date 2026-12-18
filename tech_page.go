@@ -102,13 +102,18 @@ func techPage(name string, base *sphere, m metric) []byte {
 	return techPageFor(langRU, name, base, m)
 }
 
+func techMetadata(l locale, name string, m metric) (string, string) {
+	title := messagef(l, "page.tech.title", m.Label, ecoRu(m.Eco), sphereName(l, name))
+	desc := messagef(l, "page.tech.description", m.Label, ecoRu(m.Eco), sphereName(l, name), fmtPct(m.Start), fmtPct(m.End))
+	return title, desc
+}
+
 func techPageFor(l locale, name string, base *sphere, m metric) []byte {
 	slug := sphereSlug(name)
 	path := "/sphere/" + slug + "/tech/" + m.ID
 	rows := base.Metrics[name]
 	var b strings.Builder
-	title := messagef(l, "page.tech.title", m.Label, sphereName(l, name))
-	desc := messagef(l, "page.tech.description", m.Label, fmtPct(m.Start), fmtPct(m.End))
+	title, desc := techMetadata(l, name, m)
 	fmt.Fprintf(&b, `<!doctype html>
 <html lang="%s" data-theme="dark" data-accent="radar">
 <head>
@@ -132,7 +137,7 @@ func techPageFor(l locale, name string, base *sphere, m metric) []byte {
   <span>/</span>
   <span>%s</span>
 </nav>
-`, l, seoBlock(l, path, title, desc), localePath(l, "/"), localePath(l, "/"), localePath(l, "/"), html.EscapeString(message(l, "brand")), html.EscapeString(message(l, "tagline")), langSwitch(l, path, ""), html.EscapeString(messagef(l, "slice", longDateFor(l, base.To))), html.EscapeString(message(l, "nav.label")), localePath(l, "/sphere/"+slug), html.EscapeString(sphereName(l, name)), localePath(l, "/sphere/"+slug), html.EscapeString(sphereName(l, name)), html.EscapeString(m.Label))
+`, l, seoBlock(l, path, title, desc)+structuredData(l, path, title, desc, "TechArticle", base.Generated), localePath(l, "/"), localePath(l, "/"), localePath(l, "/"), html.EscapeString(message(l, "brand")), html.EscapeString(message(l, "tagline")), langSwitch(l, path, ""), html.EscapeString(messagef(l, "slice", longDateFor(l, base.To))), html.EscapeString(message(l, "nav.label")), localePath(l, "/sphere/"+slug), html.EscapeString(sphereName(l, name)), localePath(l, "/sphere/"+slug), html.EscapeString(sphereName(l, name)), html.EscapeString(m.Label))
 	b.WriteString(`
 <header class="tech-head">
   <div>

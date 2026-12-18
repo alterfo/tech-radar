@@ -110,14 +110,19 @@ node-postgres и sqlx — `db`. Kafka и NATS — `messaging`, Celery — `queue
 `locale.go` держит русский и эстонский интерфейс: плоский словарь сообщений (по два непустых
 значения на ключ), middleware локали, названия месяцев и SEO-хелперы. `/et/...` срезается
 до mux и кладётся в контекст запроса; `/et` перенаправляет на `/et/` с сохранением query.
-`renderApp` в `render.go` разбирает обзор через `html/template`, подставляет `t` и словарь
+`renderAppFor` в `render.go` разбирает обзор через `html/template`, берёт базу для серверной
+навигации по сферам, подставляет `t` и словарь
 текущей локали и падает на неизвестном ключе. Те же `message`/`messagef` кормят серверные
 страницы, ошибки API, шаги задач и письма алертов; `pendingJob.lang` несёт locale запроса в
 воркер. Подписи состояний, действий и слотов переводятся по коду. Даты и месяцы берутся из
-локали. `seoBlock` пишет canonical, hreflang и Open Graph; `/sitemap.xml` перечисляет обе
-локали с альтернативами, `/robots.txt` ссылается на карту. Переключатель языка сохраняет
-строку запроса; JavaScript использует `BASE` (`""` или `"/et"`), поэтому API, ссылки,
-экспорт и бейдж остаются в выбранной локали.
+локали. `seoBlock` пишет canonical, hreflang, метаданные Open Graph/Twitter, локальную
+карточку 1200×630 `/og-ru.png` или `/og-et.png` и метатеги подтверждения Google и Яндекса.
+`structuredData` добавляет один блок JSON-LD: `WebSite` в обзоре, `WebPage` на странице сферы
+и `TechArticle` на странице технологии. `/sitemap.xml` перечисляет обе локали с альтернативами
+и `lastmod` из `base.Generated`; `/robots.txt` ссылается на карту. Обзор рисует `.sphere-links`
+из базы со всеми десятью адресами сфер. Переключатель языка сохраняет строку запроса;
+JavaScript использует `BASE` (`""` или `"/et"`), поэтому API, ссылки, экспорт и бейдж остаются
+в выбранной локали.
 
 Обзор и страница технологии повторяют экраны Penpot из `docs/mockups/`. `/sphere/{slug}`
 перечисляет готовую сферу, `/sphere/{slug}/tech/{id}` — серверная страница технологии из
@@ -154,8 +159,9 @@ node-postgres и sqlx — `db`. Kafka и NATS — `messaging`, Celery — `queue
 - `/api/health` отдаёт аптайм, последний скан, очередь, квоту. `/metrics` — текст Prometheus.
 - `withLocale` отдаёт `/et/...` тем же mux, оставляет `/` русским и ставит `Content-Language`.
   `/et` перенаправляет на `/et/` с сохранением query.
-- `seoBlock` пишет абсолютные canonical, `hreflang="ru"`, `hreflang="et"` и `x-default`;
-  `/sitemap.xml` перечисляет обе локали каждой страницы, `/robots.txt` ссылается на карту.
+- `seoBlock` пишет абсолютные canonical, `hreflang="ru"`, `hreflang="et"`, `x-default`, теги
+  OG/Twitter и метатеги подтверждения; `/sitemap.xml` перечисляет обе локали каждой страницы с
+  `lastmod`, `/robots.txt` ссылается на карту.
 
 ## Путь данных одной страницы
 
@@ -175,6 +181,7 @@ node-postgres и sqlx — `db`. Kafka и NATS — `messaging`, Celery — `queue
 | Доказательства | `metric.Adopters`, `metric.ImpFiles` | строки `/api/scan` |
 | Экспорт | результат скана | `/api/export?format=csv\|sarif` |
 | Бейдж | метрики базы по сфере | `/badge.svg` |
+| Карточка Open Graph | `web/og-ru.png`, `web/og-et.png` | `/og-ru.png`, `/og-et.png` |
 | Публичная страница сферы | метрики базы | `/sphere/{slug}` и `/et/sphere/{slug}`, `/sitemap.xml` |
 | Страница технологии | `metric.Series`, `metric.Evidence` | `/sphere/{slug}/tech/{id}` |
 

@@ -891,6 +891,10 @@
     "Навигация",
     "Navigatsioon"
   ],
+  "nav.spheres": [
+    "Сферы",
+    "Valdkonnad"
+  ],
   "brand.back": [
     "← радар",
     "← radar"
@@ -936,12 +940,12 @@
     "Lõige {0} · andmed commit'ide ajaloost."
   ],
   "page.tech.title": [
-    "{0} — {1} — радар",
-    "{0} — {1} — radar"
+    "{0} ({1}) — {2} — радар",
+    "{0} ({1}) — {2} — radar"
   ],
   "page.tech.description": [
-    "Доля {0} в манифестах {1} → {2} и динамика за три года по истории коммитов.",
-    "{0} osakaal manifestides {1} → {2} ja kolme aasta dünaamika commit'ide ajaloo põhjal."
+    "Доля {0} ({1}) в манифестах сферы «{2}»: {3} → {4}, динамика за три года по истории коммитов.",
+    "{0} ({1}) osakaal valdkonna „{2}“ manifestides: {3} → {4}, kolme aasta dünaamika commit'ide ajaloo põhjal."
   ],
   "page.tech.eyebrow": [
     "технология · {0} · {1}",
